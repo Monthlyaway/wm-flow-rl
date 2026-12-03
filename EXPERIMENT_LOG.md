@@ -6,7 +6,7 @@
 - Python 3.12.13, PyTorch 2.7.1+cu128, CUDA runtime 12.8, NVIDIA driver 570.153.02.
 - Packages `gymnasium==1.4.0`, `mujoco==4.1.0`, `numpy==2.5.5`, `ogbench==1.2.2`.
 - Pure online off-policy training with the original simulator rewards. OGBench evaluates state observations conditioned on the episode goal and records the environment success flag. If a Gymnasium MuJoCo fallback appears, its episode return is measured on the native reward scale and is interpreted separately. Those tasks have no goal-success metric.
-- Repository HEAD at report generation `851cb8b`. The log's own subsequent commit is outside this snapshot. The run rows use the hashes captured by training.
+- Repository HEAD at report generation `e09c41d`. The log's own subsequent commit is outside this snapshot. The run rows use the hashes captured by training.
 - `cube-single-play-v0` budget per run in environment steps 20000.
 - Smoke `cube-single-play-v0` over 50 episodes recorded mean return 0.0 and success 0.0. [fql-h1](results/smoke/fql-h1.json)
 - Smoke `cube-single-play-v0` over 50 episodes recorded mean return 0.0 and success 0.0. [qf3-checkpoint-eval](results/smoke/qf3-checkpoint-eval.json)
@@ -25,6 +25,7 @@
 | [E03-s0](results/cube-single-play-v0/E03-s0.json) | 8f3964a | cube-single-play-v0 | WM-QF3 (H=4, δ=—, c=—, τ min=0.0, λ=1.0, WM warmup=0) | 0 | 0.0 / 0.0 | 0.0 | 3.123 | 0.066329088 | OK |
 | [E04-s0](results/cube-single-play-v0/E04-s0.json) | f7eaada | cube-single-play-v0 | WM-QF3 (H=4, δ=0.3, c=—, τ min=0.0, λ=1.0, WM warmup=0) | 0 | 0.0 / 0.0 | 0.0 | 3.102 | 0.066329088 | OK |
 | [E05-s0](results/cube-single-play-v0/E05-s0.json) | 851cb8b | cube-single-play-v0 | WM-QF3 (H=4, δ=0.3, c=10.0, τ min=0.0, λ=1.0, WM warmup=0) | 0 | 0.0 / 0.0 | 0.0 | 3.165 | 0.066329088 | OK |
+| [E06-s0](results/cube-single-play-v0/E06-s0.json) | e09c41d | cube-single-play-v0 | WM-QF3 (H=4, δ=0.3, c=3.0, τ min=0.0, λ=1.0, WM warmup=0) | 0 | 0.0 / 0.0 | 0.0 | 3.155 | 0.066329088 | OK |
 
 Wall time is converted from saved seconds and displayed to three decimal places. Missing measurements are shown as `—`. Run links contain the raw values.
 
@@ -41,12 +42,15 @@ Wall time is converted from saved seconds and displayed to three decimal places.
 | [E05-s0](results/cube-single-play-v0/E05-s0.json) at update 5000 | 0.003296338953077793 | 0.0044301836751401424 | 0.007073141634464264 / 0.013375024311244488 / 0.014783833175897598 | 0.5054687857627869 | 0.0 | 0.6254026889801025 |
 | [E05-s0](results/cube-single-play-v0/E05-s0.json) at update 10000 | 0.0007625730941072106 | 0.0013565461849793792 | 0.0034692271146923304 / 0.00596570922061801 / 0.007133677136152983 | 0.6382812857627869 | 0.0 | 0.7148116827011108 |
 | [E05-s0](results/cube-single-play-v0/E05-s0.json) at update 15000 | 0.001166371162980795 | 0.0012251947773620486 | 0.002356481971219182 / 0.0031001598108559847 / 0.0032221029978245497 | 0.617968738079071 | 0.0 | 0.7237252593040466 |
+| [E06-s0](results/cube-single-play-v0/E06-s0.json) at update 5000 | 0.003416655119508505 | 0.004482264164835215 | 0.0069643850438296795 / 0.011839202605187893 / 0.013075575232505798 | 0.5023437738418579 | 0.0 | 0.5995779633522034 |
+| [E06-s0](results/cube-single-play-v0/E06-s0.json) at update 10000 | 0.0007099249050952494 | 0.001340440008789301 | 0.003483001608401537 / 0.005824596155434847 / 0.0061553106643259525 | 0.6265625357627869 | 0.0 | 0.7618924379348755 |
+| [E06-s0](results/cube-single-play-v0/E06-s0.json) at update 15000 | 0.0008601053268648684 | 0.0009570555994287133 | 0.001976047409698367 / 0.003884778590872884 / 0.0043190596625208855 | 0.624218761920929 | 0.0 | 0.7953486442565918 |
 
 `grad_sim_agreement` reports the cosine between the world-model and critic gradients for the first action of each chunk.
 
 ## 4. Key Observations & Anomalies
 
-- `cube-single-play-v0` seed-zero runs still lacking a completed result E06, E07, E08.
+- `cube-single-play-v0` seed-zero runs still lacking a completed result E07, E08.
 - Every saved checkpoint from completed `cube-single-play-v0` runs is at the zero-return and zero-success floor, leaving learning performance inconclusive on that task.
 - `cube-single-play-v0` H1A. `E05` minus `E01` final `success_rate` has paired mean difference +0.0 (seed 0 +0.0). `E05` minus `E02` final `success_rate` has paired mean difference +0.0 (seed 0 +0.0).
 - `cube-single-play-v0` H1B. `E07` vs `E05` has no configuration-matched completed seed pair.
@@ -60,6 +64,7 @@ Wall time is converted from saved seconds and displayed to three decimal places.
 - `cube-single-play-v0` [E03-s0](results/cube-single-play-v0/E03-s0.json) at environment steps (return / success) 10000 → 0.0 / 0.0, 20000 → 0.0 / 0.0.
 - `cube-single-play-v0` [E04-s0](results/cube-single-play-v0/E04-s0.json) at environment steps (return / success) 10000 → 0.0 / 0.0, 20000 → 0.0 / 0.0.
 - `cube-single-play-v0` [E05-s0](results/cube-single-play-v0/E05-s0.json) at environment steps (return / success) 10000 → 0.0 / 0.0, 20000 → 0.0 / 0.0.
+- `cube-single-play-v0` [E06-s0](results/cube-single-play-v0/E06-s0.json) at environment steps (return / success) 10000 → 0.0 / 0.0, 20000 → 0.0 / 0.0.
 
 ## 5. Recommended Next Actions for Tomorrow Morning
 
