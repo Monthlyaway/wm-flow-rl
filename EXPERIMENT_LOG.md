@@ -11,7 +11,7 @@ The Cube offline gate passed at 68% FQL and 60% QF3. All eight horizon-screening
 - Packages `gymnasium==1.4.0`, `mujoco==4.1.0`, `numpy==2.5.5`, `ogbench==1.2.2`.
 - Offline OGBench uses the official train and validation splits and geometric future goals from the same trajectory. The relabeled reward is 1 on the task's native geometric success in the next state and 0 otherwise. Dense HalfCheetah uses native online rewards. The frozen harness evaluates 50 seeded episodes per checkpoint on either task. [OGBench protocol](https://github.com/seohongpark/ogbench#usage-for-offline-goal-conditioned-rl)
 - Offline chunk batches stay within physical episodes and the first relabeled goal hit. Dense online replay holds out complete episodes. The new actor, TD critic and bootstrap policy use the same action horizon within each variant.
-- Repository HEAD at report generation `152b5a6`. The log's own subsequent commit is outside this snapshot. The run rows use the hashes captured by training.
+- Repository HEAD at report generation `176c1b7`. The log's own subsequent commit is outside this snapshot. The run rows use the hashes captured by training.
 - The official Cube train and validation archives passed CRC and SHA-256 checks. [Cube manifest](results/validation/offline-dataset.json)
 - The official PointMaze archives were downloaded on Mac, checksum-verified, and uploaded to the server. [PointMaze manifest](results/validation/pointmaze-offline-dataset.json)
 - `cube-single-play-v0` budget per run in gradient updates 150000.
@@ -34,6 +34,7 @@ The Cube offline gate passed at 68% FQL and 60% QF3. All eight horizon-screening
 | [E02-s0](results/offline/cube-single-play-v0/E02-s0.json) | d01a537 | cube-single-play-v0 | QF3 (H=1, δ=0.3) | 0 | 0.6 / 0.6 | 0.6 | 5.215 | 0.035294208 | OK |
 | [E02-chunk-s0](results/offline/cube-single-play-v0/E02-chunk-s0.json) | 8e424db | cube-single-play-v0 | QF3 (H=4, δ=0.3) | 0 | 0.22 / 0.22 | 0.22 | 5.501 | 0.03621888 | OK |
 | [E02-chunk-s1](results/offline/cube-single-play-v0/E02-chunk-s1.json) | 5c53682 | cube-single-play-v0 | QF3 (H=4, δ=0.3) | 1 | 0.22 / 0.22 | 0.22 | 5.488 | 0.03621888 | OK |
+| [E02-chunk-s2](results/offline/cube-single-play-v0/E02-chunk-s2.json) | 176c1b7 | cube-single-play-v0 | QF3 (H=4, δ=0.3) | 2 | 0.46 / 0.46 | 0.46 | 5.483 | 0.03621888 | OK |
 | [E03-s0](results/offline/cube-single-play-v0/E03-s0.json) | e79bd78 | cube-single-play-v0 | WM-QF3 (H=4, δ=—, c=—, τ min=0.0, λ=1.0, WM warmup=10000) | 0 | 0.06 / 0.06 | 0.2 | 9.045 | 0.084045312 | OK |
 | [E04-s0](results/offline/cube-single-play-v0/E04-s0.json) | fd8a0bd | cube-single-play-v0 | WM-QF3 (H=4, δ=0.3, c=—, τ min=0.0, λ=1.0, WM warmup=10000) | 0 | 0.08 / 0.08 | 0.24 | 9.051 | 0.084045312 | OK |
 | [E04-s1](results/offline/cube-single-play-v0/E04-s1.json) | 855ce71 | cube-single-play-v0 | WM-QF3 (H=4, δ=0.3, c=—, τ min=0.0, λ=1.0, WM warmup=10000) | 1 | 0.08 / 0.08 | 0.18 | 9.010 | 0.084045312 | OK |
@@ -324,6 +325,7 @@ The observed sparse reward contrast was zero for all 128 paired states. These pe
 - `cube-single-play-v0` [E02-s0](results/offline/cube-single-play-v0/E02-s0.json) at environment steps (return / success) 25000 → 0.04 / 0.04, 50000 → 0.12 / 0.12, 75000 → 0.2 / 0.2, 100000 → 0.34 / 0.34, 125000 → 0.46 / 0.46, 150000 → 0.6 / 0.6.
 - `cube-single-play-v0` [E02-chunk-s0](results/offline/cube-single-play-v0/E02-chunk-s0.json) at environment steps (return / success) 25000 → 0.08 / 0.08, 50000 → 0.04 / 0.04, 75000 → 0.22 / 0.22, 100000 → 0.2 / 0.2, 125000 → 0.2 / 0.2, 150000 → 0.22 / 0.22.
 - `cube-single-play-v0` [E02-chunk-s1](results/offline/cube-single-play-v0/E02-chunk-s1.json) at environment steps (return / success) 25000 → 0.02 / 0.02, 50000 → 0.04 / 0.04, 75000 → 0.14 / 0.14, 100000 → 0.12 / 0.12, 125000 → 0.18 / 0.18, 150000 → 0.22 / 0.22.
+- `cube-single-play-v0` [E02-chunk-s2](results/offline/cube-single-play-v0/E02-chunk-s2.json) at environment steps (return / success) 25000 → 0.1 / 0.1, 50000 → 0.14 / 0.14, 75000 → 0.12 / 0.12, 100000 → 0.26 / 0.26, 125000 → 0.3 / 0.3, 150000 → 0.46 / 0.46.
 - `cube-single-play-v0` [E03-s0](results/offline/cube-single-play-v0/E03-s0.json) at environment steps (return / success) 25000 → 0.06 / 0.06, 50000 → 0.2 / 0.2, 75000 → 0.16 / 0.16, 100000 → 0.1 / 0.1, 125000 → 0.1 / 0.1, 150000 → 0.06 / 0.06.
 - `cube-single-play-v0` [E04-s0](results/offline/cube-single-play-v0/E04-s0.json) at environment steps (return / success) 25000 → 0.04 / 0.04, 50000 → 0.2 / 0.2, 75000 → 0.24 / 0.24, 100000 → 0.1 / 0.1, 125000 → 0.12 / 0.12, 150000 → 0.08 / 0.08.
 - `cube-single-play-v0` [E04-s1](results/offline/cube-single-play-v0/E04-s1.json) at environment steps (return / success) 25000 → 0.16 / 0.16, 50000 → 0.08 / 0.08, 75000 → 0.18 / 0.18, 100000 → 0.08 / 0.08, 125000 → 0.18 / 0.18, 150000 → 0.08 / 0.08.
