@@ -101,7 +101,8 @@ def render_system(root, head, runs):
             lines.append("- Packages " + ", ".join(f"`{name}=={version}`" for name, version in sorted(packages.items())) + ".")
     lines += [
         "- Offline OGBench uses the official train and validation splits and geometric future goals from the "
-        "same trajectory. The relabeled reward is 1 on next-state Cube success and 0 otherwise. Dense "
+        "same trajectory. The relabeled reward is 1 on the task's native geometric success in the next "
+        "state and 0 otherwise. Dense "
         "HalfCheetah uses native online rewards. The frozen harness evaluates 50 seeded episodes per "
         "checkpoint on either task. [OGBench protocol](https://github.com/seohongpark/ogbench#usage-for-offline-goal-conditioned-rl)",
         "- Offline chunk batches stay within physical episodes and the first relabeled goal hit. Dense "
@@ -111,8 +112,11 @@ def render_system(root, head, runs):
         "outside this snapshot. The run rows use the hashes captured by training.",
     ]
     if (root / "results" / "validation" / "offline-dataset.json").exists():
-        lines.append("- The official train and validation archives passed CRC and SHA-256 checks. "
-                     "[Dataset manifest](results/validation/offline-dataset.json)")
+        lines.append("- The official Cube train and validation archives passed CRC and SHA-256 checks. "
+                     "[Cube manifest](results/validation/offline-dataset.json)")
+    if (root / "results" / "validation" / "pointmaze-offline-dataset.json").exists():
+        lines.append("- The official PointMaze archives were downloaded on Mac, checksum-verified, and "
+                     "uploaded to the server. [PointMaze manifest](results/validation/pointmaze-offline-dataset.json)")
     for task in dict.fromkeys(run.task for run in runs):
         budgets = sorted({run.config["total_steps"] for run in runs
                           if run.task == task and run.config.get("total_steps") is not None})

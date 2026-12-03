@@ -24,6 +24,7 @@ class Schedule:
 
 
 OFFLINE = Schedule("offline", TASK1, "offline_train.py", 150_000, 25_000)
+POINTMAZE = "pointmaze-medium-navigate-v0"
 DENSE = Schedule("dense", "HalfCheetah-v5", "train.py", 200_000, 50_000)
 SCHEDULES = {"gate": OFFLINE, "offline-matrix": OFFLINE, "dense-matrix": DENSE}
 GATE_IDS = ("E01", "E02")
@@ -154,7 +155,10 @@ def run_one(schedule, variant, seed, args):
 def parse_args():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("stage", choices=SCHEDULES)
+    parser.add_argument("--task", choices=(TASK1, POINTMAZE))
     parser.add_argument("--expand", nargs=2, metavar=("WM_ID_1", "WM_ID_2"), choices=tuple(WM_VARIANTS))
+    parser.add_argument("--follow-up", nargs=2, metavar=("WM_ID_1", "WM_ID_2"), choices=tuple(WM_VARIANTS),
+                        help="Screen the two chunk baselines and these variants on PointMaze seed zero.")
     parser.add_argument("--batch-size", type=int, default=256)
     parser.add_argument("--hidden-dim", type=int, default=256)
     parser.add_argument("--flow-steps", type=int, default=10)
@@ -164,6 +168,11 @@ def parse_args():
         parser.error("Training dimensions and flow steps must be positive.")
     if args.expand and (args.stage == "gate" or args.expand[0] == args.expand[1]):
         parser.error("Expansion requires a matrix and two distinct WM variant IDs.")
+    if args.stage == "dense-matrix" and args.task is not None:
+        parser.error("The dense stage uses HalfCheetah-v5.")
+    if args.follow_up and (args.task != POINTMAZE or args.stage != "offline-matrix"
+                           or args.expand or len(set(args.follow_up)) != 2):
+        parser.error("A PointMaze seed-zero follow-up requires two distinct WM IDs.")
     return args
 
 
@@ -171,6 +180,8 @@ def main():
     args = parse_args()
     os.chdir(Path(__file__).resolve().parent)
     schedule = SCHEDULES[args.stage]
+    if args.task is not None:
+        schedule = replace(schedule, task=args.task)
     os.environ.setdefault("CUDA_VISIBLE_DEVICES", "0")
     os.environ.setdefault("MUJOCO_GL", "egl")
     os.environ.setdefault("OMP_NUM_THREADS", "1")
@@ -192,6 +203,9 @@ def main():
         seeds = (1, 2)
     elif args.stage == "gate":
         variants = [VARIANTS[name] for name in GATE_IDS]
+        seeds = (0,)
+    elif args.follow_up:
+        variants = [MATRIX_VARIANTS[name] for name in (*CHUNK_BASELINES, *args.follow_up)]
         seeds = (0,)
     else:
         variants = MATRIX_VARIANTS.values()

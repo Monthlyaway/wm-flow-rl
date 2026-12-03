@@ -1,4 +1,4 @@
-"""Official OGBench Cube train/validation data and future-goal relabeling."""
+"""Official OGBench state train/validation data and future-goal relabeling."""
 
 import numpy as np
 import torch
@@ -7,23 +7,27 @@ from envs import make_eval_env
 
 
 TASK = "cube-single-play-v0"
-BLOCK_QPOS = slice(14, 17)  # OGBench's official Cube reward relabeling slice.
-GOAL_TOLERANCE_METERS = 0.04
+POINTMAZE_TASK = "pointmaze-medium-navigate-v0"
+GOAL_GEOMETRY = {
+    TASK: (slice(14, 17), 3, 0.04),  # Cube object XYZ from OGBench's reward relabeler.
+    POINTMAZE_TASK: (slice(0, 2), 2, 1.0),  # PointMaze agent XY and simulator success radius.
+}
 
 
 class OfflineSampler:
     """Seeded transition and episode-safe action-chunk sampling."""
 
-    def __init__(self, data, device, seed, discount=0.99):
+    def __init__(self, data, device, seed, discount=0.99, *, task=TASK):
         if not 0 <= discount < 1:
             raise ValueError("Geometric future-goal discount must be in [0, 1).")
+        position_slice, position_dim, self.goal_tolerance = GOAL_GEOMETRY[task]
         self.observations = np.asarray(data["observations"], dtype=np.float32)
         self.actions = np.asarray(data["actions"], dtype=np.float32)
-        self.block_positions = np.ascontiguousarray(data["qpos"][:, BLOCK_QPOS])
+        self.achieved_positions = np.ascontiguousarray(data["qpos"][:, position_slice])
         valid = np.asarray(data["valids"], dtype=bool)
         size = len(self.observations)
         if (self.observations.ndim != 2 or self.actions.ndim != 2
-                or len(self.actions) != size or self.block_positions.shape != (size, 3)
+                or len(self.actions) != size or self.achieved_positions.shape != (size, position_dim)
                 or valid.shape != (size,) or size == 0 or valid[-1]):
             raise ValueError("Malformed OGBench compact state dataset or missing final-state marker.")
         self.indices = np.arange(size)
@@ -56,9 +60,9 @@ class OfflineSampler:
             starts = rng.choice(eligible, size=count, replace=True)
             ahead = rng.geometric(p=1 - self.discount, size=count)
             goals = starts + np.minimum(ahead, self.max_horizons[starts])
-            successors = self.block_positions[starts[:, None] + offsets]
-            distances = np.linalg.norm(successors - self.block_positions[goals, None], axis=-1)
-            hits = distances <= GOAL_TOLERANCE_METERS
+            successors = self.achieved_positions[starts[:, None] + offsets]
+            distances = np.linalg.norm(successors - self.achieved_positions[goals, None], axis=-1)
+            hits = distances <= self.goal_tolerance
             accepted = np.flatnonzero(~hits[:, :-1].any(axis=1))[:remaining]
             sampled_starts.append(starts[accepted])
             sampled_goals.append(goals[accepted])
@@ -98,8 +102,8 @@ class OfflineSampler:
 
 def make_offline_batches(task, device, seed, dataset_dir=None, *, discount=0.99):
     """Load distinct official train and validation splits plus the frozen evaluator."""
-    if task != TASK:
-        raise ValueError(f"Offline goal relabeling is configured for {TASK!r}, got {task!r}.")
+    if task not in GOAL_GEOMETRY:
+        raise ValueError(f"Offline goal relabeling does not support {task!r}.")
 
     import ogbench
 
@@ -108,9 +112,9 @@ def make_offline_batches(task, device, seed, dataset_dir=None, *, discount=0.99)
         task, compact_dataset=True, add_info=True, **directory
     )
     original_env.close()
-    train_sampler = OfflineSampler(train_data, device, seed, discount)
+    train_sampler = OfflineSampler(train_data, device, seed, discount, task=task)
     # The validation goal/anchor stream is common to all run seeds and methods.
-    val_sampler = OfflineSampler(val_data, device, [0, 1], discount)
+    val_sampler = OfflineSampler(val_data, device, [0, 1], discount, task=task)
     del train_data, val_data
     eval_env = make_eval_env(task)
     expected = (eval_env.goal_dim, eval_env.action_space.shape[0])

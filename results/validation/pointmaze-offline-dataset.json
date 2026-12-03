@@ -1,0 +1,30 @@
+[
+  {
+    "source": "https://rail.eecs.berkeley.edu/datasets/ogbench/pointmaze-medium-navigate-v0.npz",
+    "name": "pointmaze-medium-navigate-v0.npz",
+    "size_bytes": 20235437,
+    "sha256": "00bc93b9006b4a97cda425b112382960eea87f5f00166be4c485dc391356a443",
+    "crc_verified": true,
+    "members": [
+      "observations.npy",
+      "actions.npy",
+      "terminals.npy",
+      "qpos.npy",
+      "qvel.npy"
+    ]
+  },
+  {
+    "source": "https://rail.eecs.berkeley.edu/datasets/ogbench/pointmaze-medium-navigate-v0-val.npz",
+    "name": "pointmaze-medium-navigate-v0-val.npz",
+    "size_bytes": 2028978,
+    "sha256": "6bcfe4728293b3566ade704175bd144f6937ac8b54bfb6bd8038e3ead951a78e",
+    "crc_verified": true,
+    "members": [
+      "observations.npy",
+      "actions.npy",
+      "terminals.npy",
+      "qpos.npy",
+      "qvel.npy"
+    ]
+  }
+]
