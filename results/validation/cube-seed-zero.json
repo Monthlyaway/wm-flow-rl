@@ -1,0 +1,184 @@
+{
+  "seed_zero_complete": true,
+  "results": {
+    "E01-chunk": {
+      "status": "OK",
+      "git_hash": "d781bb6",
+      "evaluation_success_counts": {
+        "25000": 1,
+        "50000": 21,
+        "75000": 33,
+        "100000": 32,
+        "125000": 35,
+        "150000": 30
+      },
+      "final_success": 0.6,
+      "best_success": 0.7,
+      "wall_time_s": 347.37183542596176,
+      "peak_vram_gb": 0.0396416
+    },
+    "E02-chunk": {
+      "status": "OK",
+      "git_hash": "8e424db",
+      "evaluation_success_counts": {
+        "25000": 4,
+        "50000": 2,
+        "75000": 11,
+        "100000": 10,
+        "125000": 10,
+        "150000": 11
+      },
+      "final_success": 0.22,
+      "best_success": 0.22,
+      "wall_time_s": 330.06772440404166,
+      "peak_vram_gb": 0.03621888
+    },
+    "E03": {
+      "status": "OK",
+      "git_hash": "e79bd78",
+      "evaluation_success_counts": {
+        "25000": 3,
+        "50000": 10,
+        "75000": 8,
+        "100000": 5,
+        "125000": 5,
+        "150000": 3
+      },
+      "final_success": 0.06,
+      "best_success": 0.2,
+      "wall_time_s": 542.7084410969401,
+      "peak_vram_gb": 0.084045312,
+      "diag_cap_batches_with_triggers": 0,
+      "diag_max_cap_trigger_ratio": 0.0
+    },
+    "E04": {
+      "status": "OK",
+      "git_hash": "fd8a0bd",
+      "evaluation_success_counts": {
+        "25000": 2,
+        "50000": 10,
+        "75000": 12,
+        "100000": 5,
+        "125000": 6,
+        "150000": 4
+      },
+      "final_success": 0.08,
+      "best_success": 0.24,
+      "wall_time_s": 543.0471985319164,
+      "peak_vram_gb": 0.084045312,
+      "diag_cap_batches_with_triggers": 0,
+      "diag_max_cap_trigger_ratio": 0.0
+    },
+    "E05": {
+      "status": "OK",
+      "git_hash": "0617a3c",
+      "evaluation_success_counts": {
+        "25000": 3,
+        "50000": 11,
+        "75000": 10,
+        "100000": 4,
+        "125000": 10,
+        "150000": 3
+      },
+      "final_success": 0.06,
+      "best_success": 0.22,
+      "wall_time_s": 545.665520009934,
+      "peak_vram_gb": 0.084045312,
+      "diag_cap_batches_with_triggers": 30,
+      "diag_max_cap_trigger_ratio": 0.1875
+    },
+    "E06": {
+      "status": "OK",
+      "git_hash": "8d87207",
+      "evaluation_success_counts": {
+        "25000": 3,
+        "50000": 10,
+        "75000": 8,
+        "100000": 5,
+        "125000": 7,
+        "150000": 1
+      },
+      "final_success": 0.02,
+      "best_success": 0.2,
+      "wall_time_s": 546.0650199980009,
+      "peak_vram_gb": 0.084045312,
+      "diag_cap_batches_with_triggers": 30,
+      "diag_max_cap_trigger_ratio": 0.296875
+    },
+    "E07": {
+      "status": "OK",
+      "git_hash": "bb6c230",
+      "evaluation_success_counts": {
+        "25000": 6,
+        "50000": 10,
+        "75000": 9,
+        "100000": 4,
+        "125000": 8,
+        "150000": 3
+      },
+      "final_success": 0.06,
+      "best_success": 0.2,
+      "wall_time_s": 545.9696727349656,
+      "peak_vram_gb": 0.084045312,
+      "diag_cap_batches_with_triggers": 30,
+      "diag_max_cap_trigger_ratio": 0.1875
+    },
+    "E08": {
+      "status": "OK",
+      "git_hash": "603eeba",
+      "evaluation_success_counts": {
+        "25000": 6,
+        "50000": 3,
+        "75000": 3,
+        "100000": 4,
+        "125000": 5,
+        "150000": 7
+      },
+      "final_success": 0.14,
+      "best_success": 0.14,
+      "wall_time_s": 617.5297377259703,
+      "peak_vram_gb": 0.104082944,
+      "diag_cap_batches_with_triggers": 30,
+      "diag_max_cap_trigger_ratio": 0.21875
+    }
+  },
+  "expansion_rule": "An H4 WM variant and H4 QF3 differ by at least 5 of 50 successes in the same direction at two consecutive checkpoints.",
+  "expansion_evidence": [
+    {
+      "variant": "E03",
+      "updates": [
+        100000,
+        125000
+      ],
+      "success_episode_differences": [
+        -5,
+        -5
+      ],
+      "episodes_per_checkpoint": 50
+    },
+    {
+      "variant": "E03",
+      "updates": [
+        125000,
+        150000
+      ],
+      "success_episode_differences": [
+        -5,
+        -8
+      ],
+      "episodes_per_checkpoint": 50
+    }
+  ],
+  "ranked_wm": [
+    "E08",
+    "E04",
+    "E05",
+    "E07",
+    "E03",
+    "E06"
+  ],
+  "selected_for_expansion": [
+    "E08",
+    "E04"
+  ]
+}
