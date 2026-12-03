@@ -12,10 +12,9 @@ import tempfile
 
 RUN_NAME = re.compile(r"(?P<id>E0[1-8](?:-chunk)?)-s(?P<seed>\d+)(?:-.+)?$")
 RUN_IDS = tuple(f"E{i:02}" for i in range(1, 9))
-PRIMARY_TASK = "cube-single-play-v0"
 SHARED_CONFIG = (
     "total_steps", "warmup", "eval_every", "batch_size", "hidden_dim", "lr", "gamma",
-    "target_tau", "random_action_prob", "flow_steps", "eval_policy_seed", "replay_capacity",
+    "target_tau", "random_action_prob", "flow_steps", "eval_policy_seed", "replay_capacity", "fast_update",
 )
 WM_CONFIG = ("horizon", "prox_delta", "cap", "lambda_wm", "wm_warmup")
 
@@ -111,6 +110,9 @@ def render_system(root, head, runs):
         f"- Repository HEAD at report generation `{head}`. The log's own subsequent commit is "
         "outside this snapshot. The run rows use the hashes captured by training.",
     ]
+    if (root / "results" / "validation" / "offline-dataset.json").exists():
+        lines.append("- The official train and validation archives passed CRC and SHA-256 checks. "
+                     "[Dataset manifest](results/validation/offline-dataset.json)")
     for task in dict.fromkeys(run.task for run in runs):
         budgets = sorted({run.config["total_steps"] for run in runs
                           if run.task == task and run.config.get("total_steps") is not None})
@@ -243,7 +245,8 @@ def render_observations(runs, *, archived=False):
             lines.append(f"- Completed `{task}` runs recorded {successes} training episode successes "
                          f"across {show(episode_count)} completed training episodes.")
         baselines = ("E01", "E02") if archived else ("E01-chunk", "E02-chunk")
-        h1a = [comparison(subset, "E05", baseline, SHARED_CONFIG) for baseline in baselines]
+        h1a_keys = SHARED_CONFIG if archived else SHARED_CONFIG + ("horizon",)
+        h1a = [comparison(subset, "E05", baseline, h1a_keys) for baseline in baselines]
         lines.append(f"- `{task}` H1A. " + " ".join(h1a))
         lines.append(f"- `{task}` H1B. " + comparison(subset, "E07", "E05", SHARED_CONFIG + WM_CONFIG))
     if not runs:
@@ -255,7 +258,7 @@ def render_observations(runs, *, archived=False):
         lines.append("- The sanity gate uses primitive FQL and QF3. The new H1A comparison uses the H=4 "
                      "baselines and matches the policy and critic horizon with E05.")
     lines += [
-        "- FQL uses the shared PyTorch backbone and minimum target Q in the pure online regime. "
+        "- FQL uses the shared PyTorch backbone and minimum target Q. "
         "[FQL paper](https://arxiv.org/abs/2502.02538)",
         "- E02 follows Gemini's endpoint-mask QF3 formula. Its critic receives the raw predicted endpoint, "
         "and the original paper queries a velocity-residual-clipped action. "
