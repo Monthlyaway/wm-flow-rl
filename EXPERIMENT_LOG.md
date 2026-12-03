@@ -1,6 +1,6 @@
 # WM-QF3 experiment log
 
-Cube three-seed final success averaged 68.0% for FQL H=4, 30.0% for the endpoint-mask QF3 H=4, 16.7% for E08, and 12.0% for E04. The matched Cube comparison supports holding further scaling of the current WM implementation. [Protocol record](results/protocol_status.json)
+Cube three-seed final success was 102/150 for FQL H=4, 45/150 for the endpoint-mask QF3 H=4, 25/150 for E08 and 18/150 for E04. These results support holding further Cube scaling of the current WM implementation. On PointMaze seed 0, FQL was 40/50, QF3 was 34/50, E08 was 42/50 and E04 was 39/50. The PointMaze result supports a focused replication. [Protocol record](results/protocol_status.json)
 
 [Cube seed-zero learning curves](results/figures/cube-offline-curves.pdf)
 
@@ -11,7 +11,7 @@ Cube three-seed final success averaged 68.0% for FQL H=4, 30.0% for the endpoint
 - Packages `gymnasium==1.4.0`, `mujoco==4.1.0`, `numpy==2.5.5`, `ogbench==1.2.2`.
 - Offline OGBench uses the official train and validation splits and geometric future goals from the same trajectory. The relabeled reward is 1 on the task's native geometric success in the next state and 0 otherwise. Dense HalfCheetah uses native online rewards. The frozen harness evaluates 50 seeded episodes per checkpoint on either task. [OGBench protocol](https://github.com/seohongpark/ogbench#usage-for-offline-goal-conditioned-rl)
 - Offline chunk batches stay within physical episodes and the first relabeled goal hit. Dense online replay holds out complete episodes. The new actor, TD critic and bootstrap policy use the same action horizon within each variant.
-- Repository HEAD at report generation `b132a01`. The log's own subsequent commit is outside this snapshot. The run rows use the hashes captured by training.
+- Repository HEAD at report generation `e6a85c6`. The log's own subsequent commit is outside this snapshot. The run rows use the hashes captured by training.
 - The official Cube train and validation archives passed CRC and SHA-256 checks. [Cube manifest](results/validation/offline-dataset.json)
 - The official PointMaze archives were downloaded on Mac, checksum-verified, and uploaded to the server. [PointMaze manifest](results/validation/pointmaze-offline-dataset.json)
 - `cube-single-play-v0` budget per run in gradient updates 150000.
@@ -34,25 +34,31 @@ Cube three-seed final success averaged 68.0% for FQL H=4, 30.0% for the endpoint
 | cube | E02-chunk | 22.0% | 22.0% | 46.0% | 34.0% |
 | cube | E08 | 14.0% | 20.0% | 16.0% | 18.0% |
 | cube | E04 | 8.0% | 8.0% | 20.0% | 14.0% |
+| pointmaze | E01-chunk | 80.0% | — | — | — |
+| pointmaze | E02-chunk | 68.0% | — | — | — |
+| pointmaze | E08 | 84.0% | — | — | — |
+| pointmaze | E04 | 78.0% | — | — | — |
 
 Training seeds 1 and 2 are the Cube follow-up after selection on seed 0. A single PointMaze seed is exploratory. [Raw summary](results/validation/offline-follow-up.json)
 
+The separate E05 reduced-guidance trial recorded status `OK`. Best and final success were 20.0% and 4.0%. The original E05 run recorded 22.0% best and 6.0% final.
+
 | Run ID | Git Hash | Task | Algo & Key Config | Seed | Final Return / Success | Best Return | Wall Time (min) | Peak VRAM (GB) | Status (OK/NaN/Timeout) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [E01-s0](results/offline/cube-single-play-v0/E01-s0.json) | 5b56037 | cube-single-play-v0 | FQL (H=1) | 0 | 0.68 / 0.68 | 0.76 | 5.552 | 0.038337536 | OK |
-| [E01-chunk-s0](results/offline/cube-single-play-v0/E01-chunk-s0.json) | d781bb6 | cube-single-play-v0 | FQL (H=4) | 0 | 0.6 / 0.6 | 0.7 | 5.790 | 0.0396416 | OK |
+| [E01-s0](results/offline/cube-single-play-v0/E01-s0.json) | 5b56037 | cube-single-play-v0 | FQL (H=1) | 0 | 0.68 / 0.68 | 0.76 | 5.551 | 0.038337536 | OK |
+| [E01-chunk-s0](results/offline/cube-single-play-v0/E01-chunk-s0.json) | d781bb6 | cube-single-play-v0 | FQL (H=4) | 0 | 0.6 / 0.6 | 0.7 | 5.789 | 0.0396416 | OK |
 | [E01-chunk-s1](results/offline/cube-single-play-v0/E01-chunk-s1.json) | 754e830 | cube-single-play-v0 | FQL (H=4) | 1 | 0.74 / 0.74 | 0.74 | 5.760 | 0.0396416 | OK |
 | [E01-chunk-s2](results/offline/cube-single-play-v0/E01-chunk-s2.json) | 152b5a6 | cube-single-play-v0 | FQL (H=4) | 2 | 0.7 / 0.7 | 0.7 | 5.811 | 0.0396416 | OK |
-| [E02-s0](results/offline/cube-single-play-v0/E02-s0.json) | d01a537 | cube-single-play-v0 | QF3 (H=1, δ=0.3) | 0 | 0.6 / 0.6 | 0.6 | 5.215 | 0.035294208 | OK |
+| [E02-s0](results/offline/cube-single-play-v0/E02-s0.json) | d01a537 | cube-single-play-v0 | QF3 (H=1, δ=0.3) | 0 | 0.6 / 0.6 | 0.6 | 5.214 | 0.035294208 | OK |
 | [E02-chunk-s0](results/offline/cube-single-play-v0/E02-chunk-s0.json) | 8e424db | cube-single-play-v0 | QF3 (H=4, δ=0.3) | 0 | 0.22 / 0.22 | 0.22 | 5.501 | 0.03621888 | OK |
-| [E02-chunk-s1](results/offline/cube-single-play-v0/E02-chunk-s1.json) | 5c53682 | cube-single-play-v0 | QF3 (H=4, δ=0.3) | 1 | 0.22 / 0.22 | 0.22 | 5.488 | 0.03621888 | OK |
-| [E02-chunk-s2](results/offline/cube-single-play-v0/E02-chunk-s2.json) | 176c1b7 | cube-single-play-v0 | QF3 (H=4, δ=0.3) | 2 | 0.46 / 0.46 | 0.46 | 5.483 | 0.03621888 | OK |
+| [E02-chunk-s1](results/offline/cube-single-play-v0/E02-chunk-s1.json) | 5c53682 | cube-single-play-v0 | QF3 (H=4, δ=0.3) | 1 | 0.22 / 0.22 | 0.22 | 5.487 | 0.03621888 | OK |
+| [E02-chunk-s2](results/offline/cube-single-play-v0/E02-chunk-s2.json) | 176c1b7 | cube-single-play-v0 | QF3 (H=4, δ=0.3) | 2 | 0.46 / 0.46 | 0.46 | 5.482 | 0.03621888 | OK |
 | [E03-s0](results/offline/cube-single-play-v0/E03-s0.json) | e79bd78 | cube-single-play-v0 | WM-QF3 (H=4, δ=—, c=—, τ min=0.0, λ=1.0, WM warmup=10000) | 0 | 0.06 / 0.06 | 0.2 | 9.045 | 0.084045312 | OK |
-| [E04-s0](results/offline/cube-single-play-v0/E04-s0.json) | fd8a0bd | cube-single-play-v0 | WM-QF3 (H=4, δ=0.3, c=—, τ min=0.0, λ=1.0, WM warmup=10000) | 0 | 0.08 / 0.08 | 0.24 | 9.051 | 0.084045312 | OK |
+| [E04-s0](results/offline/cube-single-play-v0/E04-s0.json) | fd8a0bd | cube-single-play-v0 | WM-QF3 (H=4, δ=0.3, c=—, τ min=0.0, λ=1.0, WM warmup=10000) | 0 | 0.08 / 0.08 | 0.24 | 9.050 | 0.084045312 | OK |
 | [E04-s1](results/offline/cube-single-play-v0/E04-s1.json) | 855ce71 | cube-single-play-v0 | WM-QF3 (H=4, δ=0.3, c=—, τ min=0.0, λ=1.0, WM warmup=10000) | 1 | 0.08 / 0.08 | 0.18 | 9.010 | 0.084045312 | OK |
 | [E04-s2](results/offline/cube-single-play-v0/E04-s2.json) | 3f1f02a | cube-single-play-v0 | WM-QF3 (H=4, δ=0.3, c=—, τ min=0.0, λ=1.0, WM warmup=10000) | 2 | 0.2 / 0.2 | 0.3 | 9.034 | 0.084045312 | OK |
 | [E05-s0](results/offline/cube-single-play-v0/E05-s0.json) | 0617a3c | cube-single-play-v0 | WM-QF3 (H=4, δ=0.3, c=10.0, τ min=0.0, λ=1.0, WM warmup=10000) | 0 | 0.06 / 0.06 | 0.22 | 9.094 | 0.084045312 | OK |
-| [E05-s0-lambda01](results/offline/cube-single-play-v0/E05-s0-lambda01.json) | 4a98e1d | cube-single-play-v0 | WM-QF3 (H=4, δ=0.3, c=10.0, τ min=0.0, λ=0.1, WM warmup=10000) | 0 | 0.04 / 0.04 | 0.2 | 9.099 | 0.084045312 | OK |
+| [E05-s0-lambda01](results/offline/cube-single-play-v0/E05-s0-lambda01.json) | 4a98e1d | cube-single-play-v0 | WM-QF3 (H=4, δ=0.3, c=10.0, τ min=0.0, λ=0.1, WM warmup=10000) | 0 | 0.04 / 0.04 | 0.2 | 9.098 | 0.084045312 | OK |
 | [E06-s0](results/offline/cube-single-play-v0/E06-s0.json) | 8d87207 | cube-single-play-v0 | WM-QF3 (H=4, δ=0.3, c=3.0, τ min=0.0, λ=1.0, WM warmup=10000) | 0 | 0.02 / 0.02 | 0.2 | 9.101 | 0.084045312 | OK |
 | [E07-s0](results/offline/cube-single-play-v0/E07-s0.json) | bb6c230 | cube-single-play-v0 | WM-QF3 (H=4, δ=0.3, c=10.0, τ min=0.5, λ=1.0, WM warmup=10000) | 0 | 0.06 / 0.06 | 0.2 | 9.099 | 0.084045312 | OK |
 | [E08-s0](results/offline/cube-single-play-v0/E08-s0.json) | 603eeba | cube-single-play-v0 | WM-QF3 (H=8, δ=0.3, c=10.0, τ min=0.5, λ=1.0, WM warmup=10000) | 0 | 0.14 / 0.14 | 0.14 | 10.292 | 0.104082944 | OK |
@@ -60,10 +66,10 @@ Training seeds 1 and 2 are the Cube follow-up after selection on seed 0. A singl
 | [E08-s2](results/offline/cube-single-play-v0/E08-s2.json) | 7953aa8 | cube-single-play-v0 | WM-QF3 (H=8, δ=0.3, c=10.0, τ min=0.5, λ=1.0, WM warmup=10000) | 2 | 0.16 / 0.16 | 0.18 | 10.277 | 0.104082944 | OK |
 | [E01-chunk-s0](results/offline/pointmaze-medium-navigate-v0/E01-chunk-s0.json) | d4c6539 | pointmaze-medium-navigate-v0 | FQL (H=4) | 0 | 0.8 / 0.8 | 0.88 | 5.099 | 0.037202432 | OK |
 | [E02-chunk-s0](results/offline/pointmaze-medium-navigate-v0/E02-chunk-s0.json) | 7ad9f21 | pointmaze-medium-navigate-v0 | QF3 (H=4, δ=0.3) | 0 | 0.68 / 0.68 | 0.8 | 4.997 | 0.034458112 | OK |
-| [E04-s0](results/offline/pointmaze-medium-navigate-v0/E04-s0.json) | b132a01 | pointmaze-medium-navigate-v0 | WM-QF3 (H=4, δ=0.3, c=—, τ min=0.0, λ=1.0, WM warmup=10000) | 0 | 0.78 / 0.78 | 0.94 | 8.252 | 0.080838144 | OK |
-| [E08-s0](results/offline/pointmaze-medium-navigate-v0/E08-s0.json) | 0a0c66c | pointmaze-medium-navigate-v0 | WM-QF3 (H=8, δ=0.3, c=10.0, τ min=0.5, λ=1.0, WM warmup=10000) | 0 | 0.84 / 0.84 | 0.84 | 9.439 | 0.100081152 | OK |
+| [E04-s0](results/offline/pointmaze-medium-navigate-v0/E04-s0.json) | b132a01 | pointmaze-medium-navigate-v0 | WM-QF3 (H=4, δ=0.3, c=—, τ min=0.0, λ=1.0, WM warmup=10000) | 0 | 0.78 / 0.78 | 0.94 | 8.251 | 0.080838144 | OK |
+| [E08-s0](results/offline/pointmaze-medium-navigate-v0/E08-s0.json) | 0a0c66c | pointmaze-medium-navigate-v0 | WM-QF3 (H=8, δ=0.3, c=10.0, τ min=0.5, λ=1.0, WM warmup=10000) | 0 | 0.84 / 0.84 | 0.84 | 9.438 | 0.100081152 | OK |
 
-Wall time is converted from saved seconds and displayed to three decimal places. Peak VRAM is PyTorch peak allocated memory in decimal GB. Missing measurements are shown as `—`. Run links contain the raw values.
+Wall time is converted from saved seconds and truncated to three decimal places. Peak VRAM is PyTorch peak allocated memory in decimal GB. Missing measurements are shown as `—`. Run links contain the raw values.
 
 ## 3. Diagnostic Signals Table
 
@@ -470,9 +476,11 @@ Wall time is converted from saved seconds and displayed to three decimal places.
 | [cube-E05-s0](results/direct-probes/cube-E05-s0.json) | 2e8b1c6 | cube-single-play-v0 | 32 | 32 | 0 | 0.0 | 0.5428640876987532 |
 | [cube-E07-s0](results/direct-probes/cube-E07-s0.json) | 2e8b1c6 | cube-single-play-v0 | 32 | 32 | 0 | 0.0 | 0.5078663908390424 |
 | [cube-E08-s0](results/direct-probes/cube-E08-s0.json) | 2e8b1c6 | cube-single-play-v0 | 32 | 32 | 0 | 0.0 | 0.008279042973831007 |
+| [pointmaze-E04-s0](results/direct-probes/pointmaze-E04-s0.json) | ef95873 | pointmaze-medium-navigate-v0 | 32 | 32 | 0 | 0.0 | 1.1222557949613892 |
+| [pointmaze-E08-s0](results/direct-probes/pointmaze-E08-s0.json) | ef95873 | pointmaze-medium-navigate-v0 | 32 | 32 | 0 | 0.0 | 1.1282968547213832 |
 
 These checkpoint probes use independent simulator reset seeds and exact replayed initial states. The primary ratio compares the sparse reward contrast between the WM direction and a random direction with the model-predicted contrast. The critic-tail ratio adds learned continuation values. A zero sparse contrast can reflect limited reward support over the chunk.
-The observed sparse reward contrast was zero for all 128 paired states. These perturbations provide no direct evidence about the gradient's effect on success.
+The observed sparse reward contrast was zero for all 192 paired states. These perturbations provide no direct evidence about the gradient's effect on success.
 
 ## 4. Key Observations & Anomalies
 
@@ -516,8 +524,9 @@ The observed sparse reward contrast was zero for all 128 paired states. These pe
 
 ## 5. Recommended Next Actions for Tomorrow Morning
 
-- Finish the single reduced-guidance E05 diagnostic and inspect whether weaker model guidance restores its late-run success.
-- Complete the four registered PointMaze seed-zero runs to check whether the Cube ranking transfers.
+- For Cube, compare a horizon-matched CFM-only actor with the reported WM variants and the paper's clipped-query QF3. Use near-goal simulator states to obtain measurable sparse-reward contrasts before tuning the guidance.
+- For PointMaze, repeat the E04 early-checkpoint behavior and the E08 final result with paired training seeds. Include H=8 FQL and QF3 controls before attributing the E08 difference to WM gradients.
+- For the flow-time hypothesis, match guidance strength across time windows and measure action-mode coverage directly.
 - Expand the two chunk baselines and top two WM configurations to seeds 1 and 2 after clear seed-zero separation. A dense fallback provides a control task with a learning signal.
 - Before attributing a positive WM result to guidance, add the paper's clipped-query QF3 baseline. Match guidance strength when comparing flow-time gates and measure action-mode coverage directly.
 
@@ -530,14 +539,14 @@ Cube pure-online screening with a 20,000-environment-step budget.
 | Run ID | Git Hash | Task | Algo & Key Config | Seed | Final Return / Success | Best Return | Wall Time (min) | Peak VRAM (GB) | Status (OK/NaN/Timeout) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | [E01-s0](results/cube-single-play-v0/E01-s0.json) | 5dc5f66 | cube-single-play-v0 | FQL (H=1) | 0 | 0.0 / 0.0 | 0.0 | 1.922 | 0.038185472 | OK |
-| [E02-s0](results/cube-single-play-v0/E02-s0.json) | 9040e84 | cube-single-play-v0 | QF3 (H=1, δ=0.3) | 0 | 0.0 / 0.0 | 0.0 | 2.016 | 0.033327104 | OK |
+| [E02-s0](results/cube-single-play-v0/E02-s0.json) | 9040e84 | cube-single-play-v0 | QF3 (H=1, δ=0.3) | 0 | 0.0 / 0.0 | 0.0 | 2.015 | 0.033327104 | OK |
 | [E03-s0](results/cube-single-play-v0/E03-s0.json) | 8f3964a | cube-single-play-v0 | WM-QF3 (H=4, δ=—, c=—, τ min=0.0, λ=1.0, WM warmup=0) | 0 | 0.0 / 0.0 | 0.0 | 3.123 | 0.066329088 | OK |
 | [E04-s0](results/cube-single-play-v0/E04-s0.json) | f7eaada | cube-single-play-v0 | WM-QF3 (H=4, δ=0.3, c=—, τ min=0.0, λ=1.0, WM warmup=0) | 0 | 0.0 / 0.0 | 0.0 | 3.102 | 0.066329088 | OK |
-| [E05-s0](results/cube-single-play-v0/E05-s0.json) | 851cb8b | cube-single-play-v0 | WM-QF3 (H=4, δ=0.3, c=10.0, τ min=0.0, λ=1.0, WM warmup=0) | 0 | 0.0 / 0.0 | 0.0 | 3.165 | 0.066329088 | OK |
-| [E06-s0](results/cube-single-play-v0/E06-s0.json) | e09c41d | cube-single-play-v0 | WM-QF3 (H=4, δ=0.3, c=3.0, τ min=0.0, λ=1.0, WM warmup=0) | 0 | 0.0 / 0.0 | 0.0 | 3.155 | 0.066329088 | OK |
+| [E05-s0](results/cube-single-play-v0/E05-s0.json) | 851cb8b | cube-single-play-v0 | WM-QF3 (H=4, δ=0.3, c=10.0, τ min=0.0, λ=1.0, WM warmup=0) | 0 | 0.0 / 0.0 | 0.0 | 3.164 | 0.066329088 | OK |
+| [E06-s0](results/cube-single-play-v0/E06-s0.json) | e09c41d | cube-single-play-v0 | WM-QF3 (H=4, δ=0.3, c=3.0, τ min=0.0, λ=1.0, WM warmup=0) | 0 | 0.0 / 0.0 | 0.0 | 3.154 | 0.066329088 | OK |
 | [E07-s0](results/cube-single-play-v0/E07-s0.json) | 9410727 | cube-single-play-v0 | WM-QF3 (H=4, δ=0.3, c=10.0, τ min=0.5, λ=1.0, WM warmup=0) | 0 | — / — | — | — | — | Interrupted: protocol pivot |
 
-Wall time is converted from saved seconds and displayed to three decimal places. Peak VRAM is PyTorch peak allocated memory in decimal GB. Missing measurements are shown as `—`. Run links contain the raw values.
+Wall time is converted from saved seconds and truncated to three decimal places. Peak VRAM is PyTorch peak allocated memory in decimal GB. Missing measurements are shown as `—`. Run links contain the raw values.
 
 ### Archived observations and failures
 

@@ -139,40 +139,96 @@
   },
   "pointmaze": {
     "E01-chunk": {
-      "training_seeds": [],
-      "final_success_by_seed": {},
-      "mean_final_success": null,
+      "training_seeds": [
+        0
+      ],
+      "final_success_by_seed": {
+        "0": 0.8
+      },
+      "mean_final_success": 0.8,
       "two_confirmatory_seeds_mean": null,
-      "mean_checkpoint_success_by_seed": {},
-      "source": {},
+      "mean_checkpoint_success_by_seed": {
+        "0": 0.7433333333333333
+      },
+      "source": {
+        "0": {
+          "git_hash": "d4c6539",
+          "result": "offline/pointmaze-medium-navigate-v0/E01-chunk-s0.json"
+        }
+      },
       "failed": {}
     },
     "E02-chunk": {
-      "training_seeds": [],
-      "final_success_by_seed": {},
-      "mean_final_success": null,
+      "training_seeds": [
+        0
+      ],
+      "final_success_by_seed": {
+        "0": 0.68
+      },
+      "mean_final_success": 0.68,
       "two_confirmatory_seeds_mean": null,
-      "mean_checkpoint_success_by_seed": {},
-      "source": {},
+      "mean_checkpoint_success_by_seed": {
+        "0": 0.6433333333333334
+      },
+      "source": {
+        "0": {
+          "git_hash": "7ad9f21",
+          "result": "offline/pointmaze-medium-navigate-v0/E02-chunk-s0.json"
+        }
+      },
       "failed": {}
     },
     "E08": {
-      "training_seeds": [],
-      "final_success_by_seed": {},
-      "mean_final_success": null,
+      "training_seeds": [
+        0
+      ],
+      "final_success_by_seed": {
+        "0": 0.84
+      },
+      "mean_final_success": 0.84,
       "two_confirmatory_seeds_mean": null,
-      "mean_checkpoint_success_by_seed": {},
-      "source": {},
+      "mean_checkpoint_success_by_seed": {
+        "0": 0.7399999999999999
+      },
+      "source": {
+        "0": {
+          "git_hash": "0a0c66c",
+          "result": "offline/pointmaze-medium-navigate-v0/E08-s0.json"
+        }
+      },
       "failed": {}
     },
     "E04": {
-      "training_seeds": [],
-      "final_success_by_seed": {},
-      "mean_final_success": null,
+      "training_seeds": [
+        0
+      ],
+      "final_success_by_seed": {
+        "0": 0.78
+      },
+      "mean_final_success": 0.78,
       "two_confirmatory_seeds_mean": null,
-      "mean_checkpoint_success_by_seed": {},
-      "source": {},
+      "mean_checkpoint_success_by_seed": {
+        "0": 0.8300000000000001
+      },
+      "source": {
+        "0": {
+          "git_hash": "b132a01",
+          "result": "offline/pointmaze-medium-navigate-v0/E04-s0.json"
+        }
+      },
       "failed": {}
     }
+  },
+  "lower_guidance": {
+    "status": "OK",
+    "settings": {
+      "wm_warmup": 10000,
+      "lambda_wm": 0.1
+    },
+    "original_final": 0.06,
+    "original_best": 0.22,
+    "trial_final": 0.04,
+    "trial_best": 0.2,
+    "source": "offline/cube-single-play-v0/E05-s0-lambda01.json"
   }
 }

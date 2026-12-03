@@ -1,5 +1,5 @@
 {
-  "stage": "reduced-guidance-and-pointmaze",
+  "stage": "completed",
   "gate": {
     "E01": {
       "git_hash": "5b56037",
@@ -16,10 +16,11 @@
       "result": "results/offline/cube-single-play-v0/E02-s0.json"
     }
   },
-  "summary": "Cube three-seed final success averaged 68.0% for FQL H=4, 30.0% for the endpoint-mask QF3 H=4, 16.7% for E08, and 12.0% for E04. The matched Cube comparison supports holding further scaling of the current WM implementation.",
+  "summary": "Cube three-seed final success was 102/150 for FQL H=4, 45/150 for the endpoint-mask QF3 H=4, 25/150 for E08 and 18/150 for E04. These results support holding further Cube scaling of the current WM implementation. On PointMaze seed 0, FQL was 40/50, QF3 was 34/50, E08 was 42/50 and E04 was 39/50. The PointMaze result supports a focused replication.",
   "next_steps": [
-    "Finish the single reduced-guidance E05 diagnostic and inspect whether weaker model guidance restores its late-run success.",
-    "Complete the four registered PointMaze seed-zero runs to check whether the Cube ranking transfers."
+    "For Cube, compare a horizon-matched CFM-only actor with the reported WM variants and the paper's clipped-query QF3. Use near-goal simulator states to obtain measurable sparse-reward contrasts before tuning the guidance.",
+    "For PointMaze, repeat the E04 early-checkpoint behavior and the E08 final result with paired training seeds. Include H=8 FQL and QF3 controls before attributing the E08 difference to WM gradients.",
+    "For the flow-time hypothesis, match guidance strength across time windows and measure action-mode coverage directly."
   ],
   "selection": [
     "E08",
