@@ -37,7 +37,7 @@ MATRIX_VARIANTS = CHUNK_BASELINES | WM_VARIANTS
 
 
 def configuration(schedule, variant, seed, args):
-    return {
+    settings = {
         "task": schedule.task,
         "algo": variant.algo,
         "seed": seed,
@@ -53,6 +53,9 @@ def configuration(schedule, variant, seed, args):
         "flow_steps": args.flow_steps,
         "fast_update": args.fast_update,
     }
+    if args.diagnose:
+        settings["lambda_wm"] = 0.1
+    return settings
 
 
 def training_command(schedule, config, result, checkpoint):
@@ -110,7 +113,8 @@ def commit_result(result, summary, trace, events, name):
 
 
 def run_one(schedule, variant, seed, args):
-    name = f"{variant.run_id}-s{seed}"
+    suffix = "-lambda01" if args.diagnose else ""
+    name = f"{variant.run_id}-s{seed}{suffix}"
     label = f"{schedule.regime} {schedule.task} {name}"
     result_base = Path("results") / schedule.regime / schedule.task / name
     result = result_base.with_suffix(".json")
@@ -144,7 +148,8 @@ def run_one(schedule, variant, seed, args):
     events = [event for event in events if isinstance(event, dict)]
     if summary is None:
         summary = failure_summary(status, message, source, config, events, errors, elapsed)
-    summary.update(run_id=variant.run_id, regime=schedule.regime, stage=args.stage, attempt=0, stdout=str(stdout))
+    summary.update(run_id=variant.run_id, regime=schedule.regime, stage=args.stage,
+                   attempt=int(args.diagnose is not None), stdout=str(stdout))
     commit_result(result, summary, trace, events, label)
     print(f"Finished {label}: {summary['status']} {summary.get('final')}", flush=True)
     if summary["status"] == "GPU contention":
@@ -159,6 +164,8 @@ def parse_args():
     parser.add_argument("--expand", nargs=2, metavar=("WM_ID_1", "WM_ID_2"), choices=tuple(WM_VARIANTS))
     parser.add_argument("--follow-up", nargs=2, metavar=("WM_ID_1", "WM_ID_2"), choices=tuple(WM_VARIANTS),
                         help="Screen the two chunk baselines and these variants on PointMaze seed zero.")
+    parser.add_argument("--diagnose", choices=("E05", "E07"),
+                        help="Run one Cube seed-zero diagnostic with WM guidance weight reduced to 0.1.")
     parser.add_argument("--batch-size", type=int, default=256)
     parser.add_argument("--hidden-dim", type=int, default=256)
     parser.add_argument("--flow-steps", type=int, default=10)
@@ -173,6 +180,8 @@ def parse_args():
     if args.follow_up and (args.task != POINTMAZE or args.stage != "offline-matrix"
                            or args.expand or len(set(args.follow_up)) != 2):
         parser.error("A PointMaze seed-zero follow-up requires two distinct WM IDs.")
+    if args.diagnose and (args.stage != "offline-matrix" or args.task == POINTMAZE or args.follow_up or args.expand):
+        parser.error("The reduced-guidance diagnostic runs separately on Cube seed zero.")
     return args
 
 
@@ -206,6 +215,9 @@ def main():
         seeds = (0,)
     elif args.follow_up:
         variants = [MATRIX_VARIANTS[name] for name in (*CHUNK_BASELINES, *args.follow_up)]
+        seeds = (0,)
+    elif args.diagnose:
+        variants = [MATRIX_VARIANTS[args.diagnose]]
         seeds = (0,)
     else:
         variants = MATRIX_VARIANTS.values()
