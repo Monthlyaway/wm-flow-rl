@@ -200,8 +200,8 @@ def run_loop(config, device, train_env, eval_env, started):
     emit("done", git_hash=source_hash, result=str(config.result), wall_time_s=result["wall_time_s"])
 
 
-def parse_args():
-    parser = argparse.ArgumentParser(description="Pure online flow-policy training")
+def argument_parser(description):
+    parser = argparse.ArgumentParser(description=description)
     parser.add_argument("--algo", choices=("fql", "qf3", "wm_qf3"), required=True)
     parser.add_argument("--task", default="cube-single-play-v0")
     parser.add_argument("--device", default="cuda")
@@ -232,15 +232,18 @@ def parse_args():
     parser.add_argument("--cap", type=float)
     parser.add_argument("--tau-min", type=float, default=0.0)
     parser.add_argument("--cpu-threads", type=int, default=1)
-    config = parser.parse_args()
+    return parser
+
+
+def validate_args(parser, config, *, online):
     positive = (config.total_steps, config.eval_every, config.diagnostic_every, config.progress_every,
                 config.batch_size, config.horizon, config.replay_capacity, config.cpu_threads)
-    if min(positive) <= 0 or config.warmup < 0 or config.total_steps <= config.warmup:
-        parser.error("Positive schedules and total-steps > warmup >= 0 are required")
+    if min(positive) <= 0 or config.warmup < 0 or config.wm_warmup < 0:
+        parser.error("Positive schedules and nonnegative warmups are required")
+    if online and config.total_steps <= config.warmup:
+        parser.error("Online total-steps must exceed the random-action warmup")
     if not 0 <= config.random_action_prob <= 1 or not 0 <= config.tau_min <= 1:
         parser.error("Gate and exploration probabilities must be within [0, 1]")
-    if config.algo != "wm_qf3" and config.horizon != 1:
-        parser.error("The benchmark FQL and QF3 baselines use horizon 1")
     if config.algo == "wm_qf3" and config.horizon < 2:
         parser.error("WM-QF3 requires a multi-step action chunk")
     if config.replay_capacity // 5 < config.horizon:
@@ -249,4 +252,5 @@ def parse_args():
 
 
 if __name__ == "__main__":
-    train(parse_args())
+    parser = argument_parser("Pure online flow-policy training")
+    train(validate_args(parser, parser.parse_args(), online=True))
