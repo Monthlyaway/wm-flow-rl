@@ -180,6 +180,8 @@ def render_followup(root):
     for task in ("cube", "pointmaze"):
         for method, result in summary[task].items():
             rates = result["final_success_by_seed"]
+            if not rates and not result["failed"]:
+                continue
             lines.append(row(
                 task, method, *(percent(rates.get(str(seed))) for seed in range(3)),
                 percent(result["two_confirmatory_seeds_mean"]),
