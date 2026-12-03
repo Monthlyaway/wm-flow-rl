@@ -1,0 +1,178 @@
+{
+  "cube": {
+    "E01-chunk": {
+      "training_seeds": [
+        0,
+        1,
+        2
+      ],
+      "final_success_by_seed": {
+        "0": 0.6,
+        "1": 0.74,
+        "2": 0.7
+      },
+      "mean_final_success": 0.68,
+      "two_confirmatory_seeds_mean": 0.72,
+      "mean_checkpoint_success_by_seed": {
+        "0": 0.5066666666666667,
+        "1": 0.54,
+        "2": 0.4366666666666667
+      },
+      "source": {
+        "0": {
+          "git_hash": "d781bb6",
+          "result": "offline/cube-single-play-v0/E01-chunk-s0.json"
+        },
+        "1": {
+          "git_hash": "754e830",
+          "result": "offline/cube-single-play-v0/E01-chunk-s1.json"
+        },
+        "2": {
+          "git_hash": "152b5a6",
+          "result": "offline/cube-single-play-v0/E01-chunk-s2.json"
+        }
+      },
+      "failed": {}
+    },
+    "E02-chunk": {
+      "training_seeds": [
+        0,
+        1,
+        2
+      ],
+      "final_success_by_seed": {
+        "0": 0.22,
+        "1": 0.22,
+        "2": 0.46
+      },
+      "mean_final_success": 0.3,
+      "two_confirmatory_seeds_mean": 0.34,
+      "mean_checkpoint_success_by_seed": {
+        "0": 0.16,
+        "1": 0.12,
+        "2": 0.23
+      },
+      "source": {
+        "0": {
+          "git_hash": "8e424db",
+          "result": "offline/cube-single-play-v0/E02-chunk-s0.json"
+        },
+        "1": {
+          "git_hash": "5c53682",
+          "result": "offline/cube-single-play-v0/E02-chunk-s1.json"
+        },
+        "2": {
+          "git_hash": "176c1b7",
+          "result": "offline/cube-single-play-v0/E02-chunk-s2.json"
+        }
+      },
+      "failed": {}
+    },
+    "E08": {
+      "training_seeds": [
+        0,
+        1,
+        2
+      ],
+      "final_success_by_seed": {
+        "0": 0.14,
+        "1": 0.2,
+        "2": 0.16
+      },
+      "mean_final_success": 0.16666666666666666,
+      "two_confirmatory_seeds_mean": 0.18,
+      "mean_checkpoint_success_by_seed": {
+        "0": 0.09333333333333334,
+        "1": 0.16,
+        "2": 0.12
+      },
+      "source": {
+        "0": {
+          "git_hash": "603eeba",
+          "result": "offline/cube-single-play-v0/E08-s0.json"
+        },
+        "1": {
+          "git_hash": "09618e0",
+          "result": "offline/cube-single-play-v0/E08-s1.json"
+        },
+        "2": {
+          "git_hash": "7953aa8",
+          "result": "offline/cube-single-play-v0/E08-s2.json"
+        }
+      },
+      "failed": {}
+    },
+    "E04": {
+      "training_seeds": [
+        0,
+        1,
+        2
+      ],
+      "final_success_by_seed": {
+        "0": 0.08,
+        "1": 0.08,
+        "2": 0.2
+      },
+      "mean_final_success": 0.12,
+      "two_confirmatory_seeds_mean": 0.14,
+      "mean_checkpoint_success_by_seed": {
+        "0": 0.13,
+        "1": 0.12666666666666668,
+        "2": 0.14666666666666667
+      },
+      "source": {
+        "0": {
+          "git_hash": "fd8a0bd",
+          "result": "offline/cube-single-play-v0/E04-s0.json"
+        },
+        "1": {
+          "git_hash": "855ce71",
+          "result": "offline/cube-single-play-v0/E04-s1.json"
+        },
+        "2": {
+          "git_hash": "3f1f02a",
+          "result": "offline/cube-single-play-v0/E04-s2.json"
+        }
+      },
+      "failed": {}
+    }
+  },
+  "pointmaze": {
+    "E01-chunk": {
+      "training_seeds": [],
+      "final_success_by_seed": {},
+      "mean_final_success": null,
+      "two_confirmatory_seeds_mean": null,
+      "mean_checkpoint_success_by_seed": {},
+      "source": {},
+      "failed": {}
+    },
+    "E02-chunk": {
+      "training_seeds": [],
+      "final_success_by_seed": {},
+      "mean_final_success": null,
+      "two_confirmatory_seeds_mean": null,
+      "mean_checkpoint_success_by_seed": {},
+      "source": {},
+      "failed": {}
+    },
+    "E08": {
+      "training_seeds": [],
+      "final_success_by_seed": {},
+      "mean_final_success": null,
+      "two_confirmatory_seeds_mean": null,
+      "mean_checkpoint_success_by_seed": {},
+      "source": {},
+      "failed": {}
+    },
+    "E04": {
+      "training_seeds": [],
+      "final_success_by_seed": {},
+      "mean_final_success": null,
+      "two_confirmatory_seeds_mean": null,
+      "mean_checkpoint_success_by_seed": {},
+      "source": {},
+      "failed": {}
+    }
+  }
+}

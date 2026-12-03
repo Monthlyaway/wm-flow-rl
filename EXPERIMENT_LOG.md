@@ -1,6 +1,6 @@
 # WM-QF3 experiment log
 
-The Cube offline gate passed at 68% FQL and 60% QF3. All eight horizon-screening runs completed. On seed zero, both matched baselines finished above every WM variant. E08 and E04 ranked highest among WM variants and are selected for seeds 1 and 2. [Protocol record](results/protocol_status.json)
+Cube three-seed final success averaged 68.0% for FQL H=4, 30.0% for the endpoint-mask QF3 H=4, 16.7% for E08, and 12.0% for E04. The matched Cube comparison supports holding further scaling of the current WM implementation. [Protocol record](results/protocol_status.json)
 
 [Cube seed-zero learning curves](results/figures/cube-offline-curves.pdf)
 
@@ -11,7 +11,7 @@ The Cube offline gate passed at 68% FQL and 60% QF3. All eight horizon-screening
 - Packages `gymnasium==1.4.0`, `mujoco==4.1.0`, `numpy==2.5.5`, `ogbench==1.2.2`.
 - Offline OGBench uses the official train and validation splits and geometric future goals from the same trajectory. The relabeled reward is 1 on the task's native geometric success in the next state and 0 otherwise. Dense HalfCheetah uses native online rewards. The frozen harness evaluates 50 seeded episodes per checkpoint on either task. [OGBench protocol](https://github.com/seohongpark/ogbench#usage-for-offline-goal-conditioned-rl)
 - Offline chunk batches stay within physical episodes and the first relabeled goal hit. Dense online replay holds out complete episodes. The new actor, TD critic and bootstrap policy use the same action horizon within each variant.
-- Repository HEAD at report generation `3f1f02a`. The log's own subsequent commit is outside this snapshot. The run rows use the hashes captured by training.
+- Repository HEAD at report generation `cec1e28`. The log's own subsequent commit is outside this snapshot. The run rows use the hashes captured by training.
 - The official Cube train and validation archives passed CRC and SHA-256 checks. [Cube manifest](results/validation/offline-dataset.json)
 - The official PointMaze archives were downloaded on Mac, checksum-verified, and uploaded to the server. [PointMaze manifest](results/validation/pointmaze-offline-dataset.json)
 - `cube-single-play-v0` budget per run in gradient updates 150000.
@@ -24,6 +24,17 @@ The Cube offline gate passed at 68% FQL and 60% QF3. All eight horizon-screening
 - Smoke `cube-single-play-v0` over 50 episodes recorded mean return 0.0 and success 0.0. [wm_qf3-h8](results/smoke/wm_qf3-h8.json)
 
 ## 2. Master Results Table
+
+### Final success by training seed
+
+| Task | Configuration | Seed 0 | Seed 1 | Seed 2 | Seed 1–2 mean |
+| --- | --- | --- | --- | --- | --- |
+| cube | E01-chunk | 60.0% | 74.0% | 70.0% | 72.0% |
+| cube | E02-chunk | 22.0% | 22.0% | 46.0% | 34.0% |
+| cube | E08 | 14.0% | 20.0% | 16.0% | 18.0% |
+| cube | E04 | 8.0% | 8.0% | 20.0% | 14.0% |
+
+Training seeds 1 and 2 are the Cube follow-up after selection on seed 0. A single PointMaze seed is exploratory. [Raw summary](results/validation/offline-follow-up.json)
 
 | Run ID | Git Hash | Task | Algo & Key Config | Seed | Final Return / Success | Best Return | Wall Time (min) | Peak VRAM (GB) | Status (OK/NaN/Timeout) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -375,7 +386,7 @@ The observed sparse reward contrast was zero for all 128 paired states. These pe
 - The sanity gate uses primitive FQL and QF3. The new H1A comparison uses the H=4 baselines and matches the policy and critic horizon with E05.
 - FQL uses the shared PyTorch backbone and minimum target Q. [FQL paper](https://arxiv.org/abs/2502.02538)
 - E02 follows Gemini's endpoint-mask QF3 formula. Its critic receives the raw predicted endpoint, and the original paper queries a velocity-residual-clipped action. [QF3 paper, §3](https://qf3-rl.github.io/data/qf3.pdf#page=5)
-- The flow-time comparison changes both the time window and total guidance strength. It measures the effect of applying the gate in this implementation. Mode selection was not measured.
+- The flow-time comparison changes both the time window and total guidance strength. It measures the effect of applying the gate in this implementation. A test of mode selection would require an action-diversity measurement.
 - WM-QF3 acts on the first action of each sampled chunk and replans at every environment step. The world model rolls out primitive transitions and the return tail uses a target critic with the terminal action held fixed. [MAC chunk model](https://openreview.net/forum?id=WXGb9unEHo)
 
 ### Saved evaluation checkpoints
@@ -401,9 +412,8 @@ The observed sparse reward contrast was zero for all 128 paired states. These pe
 
 ## 5. Recommended Next Actions for Tomorrow Morning
 
-- Confirm the WM deficits on training seeds 1 and 2 with the same fixed offline split, budget and evaluation.
-- Test E05 once with WM guidance weight 0.1. Its default run went from 22% best to 6% final despite active filters.
-- Use the same two baselines and the selected WM variants for a seed-zero PointMaze follow-up.
+- Finish the single reduced-guidance E05 diagnostic and inspect whether weaker model guidance restores its late-run success.
+- Complete the four registered PointMaze seed-zero runs to check whether the Cube ranking transfers.
 - Expand the two chunk baselines and top two WM configurations to seeds 1 and 2 after clear seed-zero separation. A dense fallback provides a control task with a learning signal.
 - Before attributing a positive WM result to guidance, add the paper's clipped-query QF3 baseline. Match guidance strength when comparing flow-time gates and measure action-mode coverage directly.
 
@@ -427,7 +437,7 @@ Wall time is converted from saved seconds and displayed to three decimal places.
 
 ### Archived observations and failures
 
-- `cube-single-play-v0` seed-zero runs still lacking a completed result E07, E08.
+- The protocol pivot closed the archived `cube-single-play-v0` screen before completion of E07, E08.
 - Every saved checkpoint from completed `cube-single-play-v0` runs is at the zero-return and zero-success floor, leaving learning performance inconclusive on that task.
 - Completed `cube-single-play-v0` runs recorded 0 training episode successes across 600 completed training episodes.
 - `cube-single-play-v0` H1A. `E05` minus `E01` final `success_rate` has paired mean difference +0.0 (seed 0 +0.0). `E05` minus `E02` final `success_rate` has paired mean difference +0.0 (seed 0 +0.0).
@@ -435,7 +445,7 @@ Wall time is converted from saved seconds and displayed to three decimal places.
 - Archived E01 and E02 use primitive-action policies, so H1A changed both gradient source and action representation in the previous protocol.
 - FQL uses the shared PyTorch backbone and minimum target Q. [FQL paper](https://arxiv.org/abs/2502.02538)
 - E02 follows Gemini's endpoint-mask QF3 formula. Its critic receives the raw predicted endpoint, and the original paper queries a velocity-residual-clipped action. [QF3 paper, §3](https://qf3-rl.github.io/data/qf3.pdf#page=5)
-- The flow-time comparison changes both the time window and total guidance strength. It measures the effect of applying the gate in this implementation. Mode selection was not measured.
+- The flow-time comparison changes both the time window and total guidance strength. It measures the effect of applying the gate in this implementation. A test of mode selection would require an action-diversity measurement.
 - WM-QF3 acts on the first action of each sampled chunk and replans at every environment step. The world model rolls out primitive transitions and the return tail uses a target critic with the terminal action held fixed. [MAC chunk model](https://openreview.net/forum?id=WXGb9unEHo)
 
 ### Failed or interrupted runs

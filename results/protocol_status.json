@@ -1,5 +1,5 @@
 {
-  "stage": "cube-multi-seed-expansion",
+  "stage": "reduced-guidance-and-pointmaze",
   "gate": {
     "E01": {
       "git_hash": "5b56037",
@@ -16,11 +16,10 @@
       "result": "results/offline/cube-single-play-v0/E02-s0.json"
     }
   },
-  "summary": "The Cube offline gate passed at 68% FQL and 60% QF3. All eight horizon-screening runs completed. On seed zero, both matched baselines finished above every WM variant. E08 and E04 ranked highest among WM variants and are selected for seeds 1 and 2.",
+  "summary": "Cube three-seed final success averaged 68.0% for FQL H=4, 30.0% for the endpoint-mask QF3 H=4, 16.7% for E08, and 12.0% for E04. The matched Cube comparison supports holding further scaling of the current WM implementation.",
   "next_steps": [
-    "Confirm the WM deficits on training seeds 1 and 2 with the same fixed offline split, budget and evaluation.",
-    "Test E05 once with WM guidance weight 0.1. Its default run went from 22% best to 6% final despite active filters.",
-    "Use the same two baselines and the selected WM variants for a seed-zero PointMaze follow-up."
+    "Finish the single reduced-guidance E05 diagnostic and inspect whether weaker model guidance restores its late-run success.",
+    "Complete the four registered PointMaze seed-zero runs to check whether the Cube ranking transfers."
   ],
   "selection": [
     "E08",
