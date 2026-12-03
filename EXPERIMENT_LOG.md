@@ -11,7 +11,7 @@ Cube three-seed final success averaged 68.0% for FQL H=4, 30.0% for the endpoint
 - Packages `gymnasium==1.4.0`, `mujoco==4.1.0`, `numpy==2.5.5`, `ogbench==1.2.2`.
 - Offline OGBench uses the official train and validation splits and geometric future goals from the same trajectory. The relabeled reward is 1 on the task's native geometric success in the next state and 0 otherwise. Dense HalfCheetah uses native online rewards. The frozen harness evaluates 50 seeded episodes per checkpoint on either task. [OGBench protocol](https://github.com/seohongpark/ogbench#usage-for-offline-goal-conditioned-rl)
 - Offline chunk batches stay within physical episodes and the first relabeled goal hit. Dense online replay holds out complete episodes. The new actor, TD critic and bootstrap policy use the same action horizon within each variant.
-- Repository HEAD at report generation `7ad9f21`. The log's own subsequent commit is outside this snapshot. The run rows use the hashes captured by training.
+- Repository HEAD at report generation `0a0c66c`. The log's own subsequent commit is outside this snapshot. The run rows use the hashes captured by training.
 - The official Cube train and validation archives passed CRC and SHA-256 checks. [Cube manifest](results/validation/offline-dataset.json)
 - The official PointMaze archives were downloaded on Mac, checksum-verified, and uploaded to the server. [PointMaze manifest](results/validation/pointmaze-offline-dataset.json)
 - `cube-single-play-v0` budget per run in gradient updates 150000.
@@ -60,6 +60,7 @@ Training seeds 1 and 2 are the Cube follow-up after selection on seed 0. A singl
 | [E08-s2](results/offline/cube-single-play-v0/E08-s2.json) | 7953aa8 | cube-single-play-v0 | WM-QF3 (H=8, δ=0.3, c=10.0, τ min=0.5, λ=1.0, WM warmup=10000) | 2 | 0.16 / 0.16 | 0.18 | 10.277 | 0.104082944 | OK |
 | [E01-chunk-s0](results/offline/pointmaze-medium-navigate-v0/E01-chunk-s0.json) | d4c6539 | pointmaze-medium-navigate-v0 | FQL (H=4) | 0 | 0.8 / 0.8 | 0.88 | 5.099 | 0.037202432 | OK |
 | [E02-chunk-s0](results/offline/pointmaze-medium-navigate-v0/E02-chunk-s0.json) | 7ad9f21 | pointmaze-medium-navigate-v0 | QF3 (H=4, δ=0.3) | 0 | 0.68 / 0.68 | 0.8 | 4.997 | 0.034458112 | OK |
+| [E08-s0](results/offline/pointmaze-medium-navigate-v0/E08-s0.json) | 0a0c66c | pointmaze-medium-navigate-v0 | WM-QF3 (H=8, δ=0.3, c=10.0, τ min=0.5, λ=1.0, WM warmup=10000) | 0 | 0.84 / 0.84 | 0.84 | 9.439 | 0.100081152 | OK |
 
 Wall time is converted from saved seconds and displayed to three decimal places. Peak VRAM is PyTorch peak allocated memory in decimal GB. Missing measurements are shown as `—`. Run links contain the raw values.
 
@@ -397,6 +398,36 @@ Wall time is converted from saved seconds and displayed to three decimal places.
 | [E08-s2](results/offline/cube-single-play-v0/E08-s2.json) at update 140000 | 0.00029286352219060063 | 0.0026957872323691845 | 0.012417866848409176 / 0.475777268409729 / 1.1721755266189575 | 0.944531261920929 | 0.09375 | 0.0039674267172813416 |
 | [E08-s2](results/offline/cube-single-play-v0/E08-s2.json) at update 145000 | 0.00036631367402151227 | 0.0021901328582316637 | 0.013211546465754509 / 0.47214770317077637 / 4.5593485832214355 | 0.960156261920929 | 0.109375 | -0.023985281586647034 |
 | [E08-s2](results/offline/cube-single-play-v0/E08-s2.json) at update 150000 | 0.00045769711141474545 | 0.0030954082030802965 | 0.009751386940479279 / 0.8766201138496399 / 7.232070446014404 | 0.94140625 | 0.203125 | 0.34748968482017517 |
+| [E08-s0](results/offline/pointmaze-medium-navigate-v0/E08-s0.json) at update 5000 | 0.0005839039804413915 | 0.013670406304299831 | 0.029989274218678474 / 0.13522173464298248 / 3.0870516300201416 | 0.5078125 | 0.015625 | 0.8789185881614685 |
+| [E08-s0](results/offline/pointmaze-medium-navigate-v0/E08-s0.json) at update 10000 | 0.00023297446023207158 | 0.011903699487447739 | 0.03404664993286133 / 0.1340598165988922 / 1.0456511974334717 | 0.5859375 | 0.046875 | 0.9146154522895813 |
+| [E08-s0](results/offline/pointmaze-medium-navigate-v0/E08-s0.json) at update 15000 | 0.00021613940771203488 | 0.00859830342233181 | 0.02758941613137722 / 0.0786023959517479 / 2.8099703788757324 | 0.5986328125 | 0.015625 | 0.9443944096565247 |
+| [E08-s0](results/offline/pointmaze-medium-navigate-v0/E08-s0.json) at update 20000 | 0.00012113868433516473 | 0.005261748097836971 | 0.03071291744709015 / 0.1177239865064621 / 0.21543823182582855 | 0.5 | 0.0 | 0.9197103381156921 |
+| [E08-s0](results/offline/pointmaze-medium-navigate-v0/E08-s0.json) at update 25000 | 8.872940088622272e-05 | 0.0032059052027761936 | 0.032104600220918655 / 0.1748000979423523 / 3.098924160003662 | 0.5986328125 | 0.046875 | 0.8817958235740662 |
+| [E08-s0](results/offline/pointmaze-medium-navigate-v0/E08-s0.json) at update 30000 | 0.00013689365005120635 | 0.004756229929625988 | 0.02825714834034443 / 0.12070796638727188 / 0.19896572828292847 | 0.58984375 | 0.0 | 0.9059090614318848 |
+| [E08-s0](results/offline/pointmaze-medium-navigate-v0/E08-s0.json) at update 35000 | 5.507973401108757e-05 | 0.002625791821628809 | 0.02897581458091736 / 0.10218993574380875 / 0.18339698016643524 | 0.55078125 | 0.0 | 0.9372791647911072 |
+| [E08-s0](results/offline/pointmaze-medium-navigate-v0/E08-s0.json) at update 40000 | 0.00011033148621208966 | 0.0033577969297766685 | 0.029415864497423172 / 0.17799240350723267 / 2.08225417137146 | 0.5751953125 | 0.015625 | 0.7726781964302063 |
+| [E08-s0](results/offline/pointmaze-medium-navigate-v0/E08-s0.json) at update 45000 | 8.394040924031287e-05 | 0.0036605317145586014 | 0.03524278476834297 / 0.14982850849628448 / 4.588481426239014 | 0.6630859375 | 0.03125 | 0.9224788546562195 |
+| [E08-s0](results/offline/pointmaze-medium-navigate-v0/E08-s0.json) at update 50000 | 4.946051194565371e-05 | 0.002060818951576948 | 0.02851659618318081 / 0.12485339492559433 / 0.33622461557388306 | 0.5791015625 | 0.015625 | 0.9191495180130005 |
+| [E08-s0](results/offline/pointmaze-medium-navigate-v0/E08-s0.json) at update 55000 | 5.8741621614899486e-05 | 0.0026139910332858562 | 0.03102174960076809 / 0.12355827540159225 / 4.405452728271484 | 0.5791015625 | 0.03125 | 0.8598089218139648 |
+| [E08-s0](results/offline/pointmaze-medium-navigate-v0/E08-s0.json) at update 60000 | 0.00010907324030995369 | 0.002806194592267275 | 0.031405285000801086 / 0.12394065409898758 / 0.8962012529373169 | 0.615234375 | 0.015625 | 0.8601592779159546 |
+| [E08-s0](results/offline/pointmaze-medium-navigate-v0/E08-s0.json) at update 65000 | 4.336569691076875e-05 | 0.0019171696621924639 | 0.027745937928557396 / 0.1632891148328781 / 3.836374282836914 | 0.5888671875 | 0.03125 | 0.9189054369926453 |
+| [E08-s0](results/offline/pointmaze-medium-navigate-v0/E08-s0.json) at update 70000 | 0.00021932096569798887 | 0.002713235095143318 | 0.02345866709947586 / 0.07321049273014069 / 0.1938849687576294 | 0.58203125 | 0.0 | 0.9413079023361206 |
+| [E08-s0](results/offline/pointmaze-medium-navigate-v0/E08-s0.json) at update 75000 | 3.199101411155425e-05 | 0.0023662569001317024 | 0.02784961462020874 / 0.10708138346672058 / 2.781925916671753 | 0.646484375 | 0.015625 | 0.8841583728790283 |
+| [E08-s0](results/offline/pointmaze-medium-navigate-v0/E08-s0.json) at update 80000 | 5.2534342103172094e-05 | 0.0017039049416780472 | 0.02966688945889473 / 0.08662138134241104 / 0.15931209921836853 | 0.5166015625 | 0.0 | 0.9027029275894165 |
+| [E08-s0](results/offline/pointmaze-medium-navigate-v0/E08-s0.json) at update 85000 | 6.0942296840948984e-05 | 0.0026414531748741865 | 0.026982381939888 / 0.0865333154797554 / 0.2843824028968811 | 0.56640625 | 0.0 | 0.9509695172309875 |
+| [E08-s0](results/offline/pointmaze-medium-navigate-v0/E08-s0.json) at update 90000 | 6.750532338628545e-05 | 0.002114520175382495 | 0.028410689905285835 / 0.15698842704296112 / 2.588235855102539 | 0.560546875 | 0.015625 | 0.9097256064414978 |
+| [E08-s0](results/offline/pointmaze-medium-navigate-v0/E08-s0.json) at update 95000 | 5.654627602780238e-05 | 0.0013355270493775606 | 0.028056032955646515 / 0.13998647034168243 / 2.1052870750427246 | 0.5263671875 | 0.015625 | 0.9439409971237183 |
+| [E08-s0](results/offline/pointmaze-medium-navigate-v0/E08-s0.json) at update 100000 | 3.272652975283563e-05 | 0.0012656954349949956 | 0.028378093615174294 / 0.18578441441059113 / 7.942872524261475 | 0.5966796875 | 0.046875 | 0.9004572629928589 |
+| [E08-s0](results/offline/pointmaze-medium-navigate-v0/E08-s0.json) at update 105000 | 2.823753129632678e-05 | 0.0015200187917798758 | 0.023620227351784706 / 0.08977773785591125 / 0.3960437774658203 | 0.5712890625 | 0.015625 | 0.904105544090271 |
+| [E08-s0](results/offline/pointmaze-medium-navigate-v0/E08-s0.json) at update 110000 | 5.6126926210708916e-05 | 0.0016802875325083733 | 0.029853923246264458 / 0.16280174255371094 / 6.359747886657715 | 0.599609375 | 0.03125 | 0.8788189888000488 |
+| [E08-s0](results/offline/pointmaze-medium-navigate-v0/E08-s0.json) at update 115000 | 2.1733721951022744e-05 | 0.0013739893911406398 | 0.029101205989718437 / 0.14302946627140045 / 5.186556339263916 | 0.56640625 | 0.03125 | 0.9382342100143433 |
+| [E08-s0](results/offline/pointmaze-medium-navigate-v0/E08-s0.json) at update 120000 | 3.287062281742692e-05 | 0.0013648273888975382 | 0.030106205493211746 / 0.21033179759979248 / 4.1940016746521 | 0.61328125 | 0.046875 | 0.8972406983375549 |
+| [E08-s0](results/offline/pointmaze-medium-navigate-v0/E08-s0.json) at update 125000 | 2.6002589947893284e-05 | 0.0023314543068408966 | 0.028010759502649307 / 0.1984681934118271 / 10.288817405700684 | 0.5869140625 | 0.046875 | 0.902899980545044 |
+| [E08-s0](results/offline/pointmaze-medium-navigate-v0/E08-s0.json) at update 130000 | 2.228522498626262e-05 | 0.0009991006227210164 | 0.035152073949575424 / 0.11845462769269943 / 4.8577165603637695 | 0.5634765625 | 0.015625 | 0.821260929107666 |
+| [E08-s0](results/offline/pointmaze-medium-navigate-v0/E08-s0.json) at update 135000 | 2.3031880118651316e-05 | 0.0008427610155194998 | 0.03261407092213631 / 0.17037402093410492 / 5.1246867179870605 | 0.6279296875 | 0.015625 | 0.7293994426727295 |
+| [E08-s0](results/offline/pointmaze-medium-navigate-v0/E08-s0.json) at update 140000 | 2.15110103454208e-05 | 0.001046536024659872 | 0.028266290202736855 / 0.11469364911317825 / 13.537623405456543 | 0.576171875 | 0.046875 | 0.9346390962600708 |
+| [E08-s0](results/offline/pointmaze-medium-navigate-v0/E08-s0.json) at update 145000 | 2.3250977392308414e-05 | 0.0012686892878264189 | 0.028241142630577087 / 0.11498777568340302 / 2.425293207168579 | 0.60546875 | 0.015625 | 0.8866826295852661 |
+| [E08-s0](results/offline/pointmaze-medium-navigate-v0/E08-s0.json) at update 150000 | 1.5106143109733239e-05 | 0.0006829093908891082 | 0.03398673236370087 / 0.08885066956281662 / 0.4993937611579895 | 0.6533203125 | 0.0 | 0.8442749977111816 |
 
 `grad_sim_agreement` in the new matrix reports the cosine between the world-model and critic gradients over the full action chunk. The archived runs used first-action gradients. Norms are measured before filtering. Cap triggers are measured after proximity masking and before the flow-time gate.
 
@@ -417,7 +448,7 @@ The observed sparse reward contrast was zero for all 128 paired states. These pe
 - `cube-single-play-v0` completed seed-zero configurations E01, E01-chunk, E02, E02-chunk, E03, E04, E05, E06, E07, E08.
 - `cube-single-play-v0` H1A. `E05` minus `E01-chunk` final `success_rate` has paired mean difference -0.54 (seed 0 -0.54). `E05` minus `E02-chunk` final `success_rate` has paired mean difference -0.16 (seed 0 -0.16).
 - `cube-single-play-v0` H1B. `E07` minus `E05` final `success_rate` has paired mean difference +0.0 (seed 0 +0.0).
-- `pointmaze-medium-navigate-v0` completed seed-zero configurations E01-chunk, E02-chunk.
+- `pointmaze-medium-navigate-v0` completed seed-zero configurations E01-chunk, E02-chunk, E08.
 - `pointmaze-medium-navigate-v0` H1A. `E05` vs `E01-chunk` has no configuration-matched completed seed pair. `E05` vs `E02-chunk` has no configuration-matched completed seed pair.
 - `pointmaze-medium-navigate-v0` H1B. `E07` vs `E05` has no configuration-matched completed seed pair.
 - The sanity gate uses primitive FQL and QF3. The new H1A comparison uses the H=4 baselines and matches the policy and critic horizon with E05.
@@ -449,6 +480,7 @@ The observed sparse reward contrast was zero for all 128 paired states. These pe
 - `cube-single-play-v0` [E08-s2](results/offline/cube-single-play-v0/E08-s2.json) at environment steps (return / success) 25000 → 0.0 / 0.0, 50000 → 0.18 / 0.18, 75000 → 0.08 / 0.08, 100000 → 0.18 / 0.18, 125000 → 0.12 / 0.12, 150000 → 0.16 / 0.16.
 - `pointmaze-medium-navigate-v0` [E01-chunk-s0](results/offline/pointmaze-medium-navigate-v0/E01-chunk-s0.json) at environment steps (return / success) 25000 → 0.64 / 0.64, 50000 → 0.88 / 0.88, 75000 → 0.7 / 0.7, 100000 → 0.68 / 0.68, 125000 → 0.76 / 0.76, 150000 → 0.8 / 0.8.
 - `pointmaze-medium-navigate-v0` [E02-chunk-s0](results/offline/pointmaze-medium-navigate-v0/E02-chunk-s0.json) at environment steps (return / success) 25000 → 0.56 / 0.56, 50000 → 0.62 / 0.62, 75000 → 0.72 / 0.72, 100000 → 0.8 / 0.8, 125000 → 0.48 / 0.48, 150000 → 0.68 / 0.68.
+- `pointmaze-medium-navigate-v0` [E08-s0](results/offline/pointmaze-medium-navigate-v0/E08-s0.json) at environment steps (return / success) 25000 → 0.7 / 0.7, 50000 → 0.64 / 0.64, 75000 → 0.72 / 0.72, 100000 → 0.8 / 0.8, 125000 → 0.74 / 0.74, 150000 → 0.84 / 0.84.
 
 ## 5. Recommended Next Actions for Tomorrow Morning
 
