@@ -174,6 +174,13 @@ def main():
     os.environ.setdefault("CUDA_VISIBLE_DEVICES", "0")
     os.environ.setdefault("MUJOCO_GL", "egl")
     os.environ.setdefault("OMP_NUM_THREADS", "1")
+    if args.stage == "offline-matrix":
+        for run_id in GATE_IDS:
+            path = Path("results") / OFFLINE.regime / OFFLINE.task / f"{run_id}-s0.json"
+            result = json.loads(path.read_text()) if path.exists() else {}
+            success = (result.get("final") or {}).get("success_rate")
+            if result.get("status") != "OK" or success is None or success <= 0.05:
+                raise SystemExit(f"Offline matrix requires final success >5% in {path}. Measured {success}.")
     if args.expand:
         selected = [*CHUNK_BASELINES, *args.expand]
         base = Path("results") / schedule.regime / schedule.task
