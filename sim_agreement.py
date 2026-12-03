@@ -2,6 +2,7 @@
 
 import argparse
 import hashlib
+import io
 import json
 from pathlib import Path
 
@@ -9,7 +10,7 @@ import numpy as np
 import torch
 
 from envs import make_eval_env
-from train import build_agent, git_hash, write_json
+from train import Policy, build_agent, git_hash, write_json
 
 
 STATES = 32
@@ -17,6 +18,7 @@ EPSILON = 0.05
 MIN_DENOMINATOR = 1e-8
 FIRST_SEED = 4_000_000_000  # Training draws reset seeds below 2**31.
 MAX_PREFIX_STEPS = 96
+REFERENCE_SEED_OFFSET = 3 * 2**32
 
 
 def integration_state(env):
@@ -29,13 +31,37 @@ def integration_state(env):
     return state
 
 
+def reset_to_goal(env, seed, goal):
+    options = {"task_id": goal} if goal is not None else None
+    observation, _ = env.reset(seed=seed, options=options)
+    return observation
+
+
 def replay_prefix(env, seed, goal, actions):
-    observation, _ = env.reset(seed=seed, options={"task_id": goal} if goal is not None else None)
+    observation = reset_to_goal(env, seed, goal)
     for action in actions:
         observation, _, terminated, truncated, _ = env.step(action)
         if terminated or truncated:
             return None
     return observation.copy(), integration_state(env)
+
+
+def policy_prefix(env, seed, goal, steps, policy):
+    """Collect a bounded policy prefix ending at a state that can still be stepped."""
+    observation = reset_to_goal(env, seed, goal)
+    action_space = env.action_space
+    actions = np.empty((steps, *action_space.shape), dtype=np.float32)
+    start = (observation.copy(), integration_state(env))
+    for step in range(steps):
+        action = np.asarray(policy(observation), dtype=np.float32)
+        if action.shape != action_space.shape or not np.isfinite(action).all():
+            raise ValueError(f"Invalid reference action for reset seed {seed}: {action!r}")
+        actions[step] = np.clip(action, action_space.low, action_space.high)
+        observation, _, terminated, truncated, _ = env.step(actions[step])
+        if terminated or truncated:
+            return actions[:step], start
+        start = (observation.copy(), integration_state(env))
+    return actions, start
 
 
 def simulate(env, actions, gamma):
@@ -82,14 +108,26 @@ def contrast(branches, sim_key, model_key):
     }
 
 
-def probe_state(env, agent, seed, goal):
+def probe_state(env, agent, seed, goal, reference_policy_factory=None):
     low, high = env.action_space.low, env.action_space.high
     rng = np.random.default_rng(seed)
     prefix_steps = int(rng.integers(MAX_PREFIX_STEPS + 1))
-    prefix = rng.uniform(low, high, (prefix_steps, agent.action_dim)).astype(np.float32)
-    initial = replay_prefix(env, seed, goal, prefix)
-    if initial is None:
-        return {"status": "terminated_in_prefix", "reset_seed": seed, "goal_id": goal, "prefix_steps": prefix_steps}
+    prefix_metadata = {}
+    if reference_policy_factory is None:
+        prefix = rng.uniform(low, high, (prefix_steps, agent.action_dim)).astype(np.float32)
+        initial = replay_prefix(env, seed, goal, prefix)
+        if initial is None:
+            return {"status": "terminated_in_prefix", "reset_seed": seed, "goal_id": goal, "prefix_steps": prefix_steps}
+    else:
+        policy_seed = seed + REFERENCE_SEED_OFFSET
+        policy = reference_policy_factory(policy_seed)
+        prefix, initial = policy_prefix(env, seed, goal, prefix_steps, policy)
+        prefix_metadata = {
+            "requested_prefix_steps": prefix_steps,
+            "reference_policy_seed": policy_seed,
+            "prefix_shortened_at_episode_end": len(prefix) < prefix_steps,
+            "prefix_actions_sha256": hashlib.sha256(prefix.tobytes()).hexdigest(),
+        }
 
     observation = torch.from_numpy(initial[0]).unsqueeze(0)
     reference = rng.uniform(low, high, (agent.horizon, agent.action_dim)).astype(np.float32)
@@ -109,7 +147,8 @@ def probe_state(env, agent, seed, goal):
     row = {
         "reset_seed": seed,
         "goal_id": goal,
-        "prefix_steps": prefix_steps,
+        "prefix_steps": len(prefix),
+        **prefix_metadata,
         "flow_time": float(tau.item()),
         "raw_gradient_norm": gradient_norm,
         "base_clipped_coordinates": int(np.count_nonzero(base != endpoint_np)),
@@ -169,13 +208,13 @@ def summarize(rows, key):
     }
 
 
-def probe(env, agent):
+def probe(env, agent, reference_policy_factory=None):
     rows = []
     rejected = []
     goal_count = getattr(env, "goal_count", 0)
     for seed in range(FIRST_SEED, FIRST_SEED + STATES * 4):
         goal = len(rows) % goal_count + 1 if goal_count else None
-        row = probe_state(env, agent, seed, goal)
+        row = probe_state(env, agent, seed, goal, reference_policy_factory)
         if row["status"] == "terminated_in_prefix":
             rejected.append(row)
             continue
@@ -184,11 +223,17 @@ def probe(env, agent):
             break
     if len(rows) != STATES:
         raise RuntimeError(f"Only {len(rows)} valid simulator starts after {STATES * 4} reset seeds")
+    prefix_method = "Uniform normalized actions over a seeded 0-96 step prefix, round-robin goals when applicable"
+    if reference_policy_factory is not None:
+        prefix_method = (
+            "Reference-checkpoint policy over a seeded 0-96 step prefix, clipped to action bounds and shortened "
+            "to the last nonterminal state if needed, with round-robin goals when applicable"
+        )
     return {
         "protocol": {
             "state_count": STATES,
             "first_reset_seed": FIRST_SEED,
-            "prefix_policy": "Uniform normalized actions over a seeded 0-96 step prefix, round-robin goals when applicable",
+            "prefix_policy": prefix_method,
             "source_state_verification": "Exact observation and MuJoCo integration state equality after the same seeded reset and action prefix",
             "nominal_action_chunk": "CFM endpoint for a seeded uniform action reference, clipped to the action bounds",
             "perturbation": "Unfiltered WM action gradient or matched Gaussian unit direction, then clip each perturbed chunk to action bounds",
@@ -210,6 +255,8 @@ def probe(env, agent):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--checkpoint", type=Path, required=True)
+    parser.add_argument("--reference-checkpoint", type=Path,
+                        help="CPU policy checkpoint used to generate shared simulator prefixes.")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     torch.set_num_threads(1)
@@ -217,14 +264,36 @@ def main():
     config = argparse.Namespace(**checkpoint["config"])
     if config.algo != "wm_qf3":
         parser.error("Direct world-model agreement requires a WM-QF3 checkpoint.")
-    agent = build_agent(config, checkpoint["obs_dim"], checkpoint["action_dim"], torch.device("cpu"))
+    device = torch.device("cpu")
+    agent = build_agent(config, checkpoint["obs_dim"], checkpoint["action_dim"], device)
     agent.load_state_dict(checkpoint["agent"])
     agent.eval()
+    reference_policy_factory = None
+    reference_metadata = {}
+    if args.reference_checkpoint is not None:
+        reference_bytes = args.reference_checkpoint.read_bytes()
+        reference = torch.load(io.BytesIO(reference_bytes), map_location=device, weights_only=True)
+        reference_config = argparse.Namespace(**reference["config"])
+        if (reference_config.task != config.task or reference["obs_dim"] != checkpoint["obs_dim"]
+                or reference["action_dim"] != checkpoint["action_dim"]):
+            parser.error("Reference and WM checkpoints must use the same task and observation/action dimensions.")
+        reference_agent = build_agent(reference_config, reference["obs_dim"], reference["action_dim"], device)
+        reference_agent.load_state_dict(reference["agent"])
+        reference_agent.eval()
+
+        def reference_policy_factory(seed):
+            return Policy(reference_agent, device, seed)
+
+        reference_metadata = {
+            "reference_checkpoint": str(args.reference_checkpoint),
+            "reference_checkpoint_sha256": hashlib.sha256(reference_bytes).hexdigest(),
+        }
     env = make_eval_env(config.task)
     try:
-        result = probe(env, agent)
+        result = probe(env, agent, reference_policy_factory)
         result.update(task=config.task, checkpoint=str(args.checkpoint), probe_git_hash=git_hash(),
-                      checkpoint_sha256=hashlib.sha256(args.checkpoint.read_bytes()).hexdigest())
+                      checkpoint_sha256=hashlib.sha256(args.checkpoint.read_bytes()).hexdigest(),
+                      **reference_metadata)
         write_json(args.output, result)
         print(json.dumps({key: value for key, value in result.items() if key.endswith("summary")}, allow_nan=False))
     finally:
