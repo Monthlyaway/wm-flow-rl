@@ -1,6 +1,6 @@
 # WM-QF3 experiment log
 
-The sparse pure-online Cube screen is archived. The active protocol uses official offline OGBench data and requires both primitive baseline runs to clear 5% final success before any offline WM matrix. [Protocol record](results/protocol_status.json)
+Both primitive offline baselines cleared the Cube gate after the full budget. FQL finished at 68% and QF3 at 60%. The active matrix matches the two baselines to the WM H=4 action horizon. [Protocol record](results/protocol_status.json)
 
 ## 1. System & Environment Summary
 
@@ -9,7 +9,7 @@ The sparse pure-online Cube screen is archived. The active protocol uses officia
 - Packages `gymnasium==1.4.0`, `mujoco==4.1.0`, `numpy==2.5.5`, `ogbench==1.2.2`.
 - Offline OGBench uses the official train and validation splits and geometric future goals from the same trajectory. The relabeled reward is 1 on next-state Cube success and 0 otherwise. Dense HalfCheetah uses native online rewards. The frozen harness evaluates 50 seeded episodes per checkpoint on either task. [OGBench protocol](https://github.com/seohongpark/ogbench#usage-for-offline-goal-conditioned-rl)
 - Offline chunk batches stay within physical episodes and the first relabeled goal hit. Dense online replay holds out complete episodes. The new actor, TD critic and bootstrap policy use the same action horizon within each variant.
-- Repository HEAD at report generation `6a3451b`. The log's own subsequent commit is outside this snapshot. The run rows use the hashes captured by training.
+- Repository HEAD at report generation `bbcdb2a`. The log's own subsequent commit is outside this snapshot. The run rows use the hashes captured by training.
 - The official train and validation archives passed CRC and SHA-256 checks. [Dataset manifest](results/validation/offline-dataset.json)
 - `cube-single-play-v0` budget per run in gradient updates 150000.
 - Smoke `cube-single-play-v0` over 50 episodes recorded mean return 0.0 and success 0.0. [fql-h1](results/smoke/fql-h1.json)
@@ -54,8 +54,8 @@ Wall time is converted from saved seconds and displayed to three decimal places.
 
 ## 5. Recommended Next Actions for Tomorrow Morning
 
-- Complete the 150,000-update FQL and QF3 gate on the common relabeled Cube data.
-- If the gate remains at or below 5% after the bounded troubleshooting period, run the 200,000-step dense HalfCheetah action-chunk screen.
+- Complete E01-chunk, E02-chunk, and E03–E08 on the same official offline Cube splits.
+- For multi-seed expansion, look for a same-direction success gap of at least 10 percentage points over two consecutive checkpoints between an H=4 WM variant and the matched QF3 baseline. Rank WM candidates by final success, then by mean checkpoint success.
 - Expand the two chunk baselines and top two WM configurations to seeds 1 and 2 after clear seed-zero separation. A dense fallback provides a control task with a learning signal.
 - Before attributing a positive WM result to guidance, add the paper's clipped-query QF3 baseline. Match guidance strength when comparing flow-time gates and measure action-mode coverage directly.
 

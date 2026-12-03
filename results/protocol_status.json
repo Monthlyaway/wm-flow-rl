@@ -1,8 +1,24 @@
 {
-  "stage": "offline-baseline-gate",
-  "summary": "The sparse pure-online Cube screen is archived. The active protocol uses official offline OGBench data and requires both primitive baseline runs to clear 5% final success before any offline WM matrix.",
+  "stage": "offline-seed-zero-matrix",
+  "gate": {
+    "E01": {
+      "git_hash": "5b56037",
+      "success_rate": 0.68,
+      "best_return": 0.76,
+      "updates": 150000,
+      "result": "results/offline/cube-single-play-v0/E01-s0.json"
+    },
+    "E02": {
+      "git_hash": "d01a537",
+      "success_rate": 0.6,
+      "best_return": 0.6,
+      "updates": 150000,
+      "result": "results/offline/cube-single-play-v0/E02-s0.json"
+    }
+  },
+  "summary": "Both primitive offline baselines cleared the Cube gate after the full budget. FQL finished at 68% and QF3 at 60%. The active matrix matches the two baselines to the WM H=4 action horizon.",
   "next_steps": [
-    "Complete the 150,000-update FQL and QF3 gate on the common relabeled Cube data.",
-    "If the gate remains at or below 5% after the bounded troubleshooting period, run the 200,000-step dense HalfCheetah action-chunk screen."
+    "Complete E01-chunk, E02-chunk, and E03\u2013E08 on the same official offline Cube splits.",
+    "For multi-seed expansion, look for a same-direction success gap of at least 10 percentage points over two consecutive checkpoints between an H=4 WM variant and the matched QF3 baseline. Rank WM candidates by final success, then by mean checkpoint success."
   ]
 }
