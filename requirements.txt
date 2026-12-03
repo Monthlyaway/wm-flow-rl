@@ -1,0 +1,6 @@
+--extra-index-url https://download.pytorch.org/whl/cu128
+torch==2.7.1+cu128
+ogbench==1.2.2
+gymnasium==1.4.0
+mujoco==4.1.0
+numpy==2.5.5
