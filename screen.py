@@ -111,7 +111,10 @@ def run_one(task, variant, seed, config, attempt=0):
         name += f"-attempt{attempt}"
     filebase = Path("results") / task / name
     result = filebase.with_suffix(".json")
-    if result.exists():
+    archived = subprocess.run(
+        ["git", "cat-file", "-e", f"HEAD:{result.as_posix()}"], capture_output=True,
+    ).returncode == 0
+    if archived:
         return json.loads(result.read_text())
     filebase.parent.mkdir(parents=True, exist_ok=True)
     rawdir = Path(".raw") / task
@@ -132,13 +135,16 @@ def run_one(task, variant, seed, config, attempt=0):
     if variant.cap is not None:
         command.extend(("--cap", str(variant.cap)))
     command.extend(("--tau-min", str(variant.tau_min)))
-    print(f"Starting {task} {name} ({source})", flush=True)
     started = time.monotonic()
-    status, message = launch(command, stdout)
-    events, errors = read_events(stdout)
-    if status == "OK" and result.exists():
+    if result.exists():
+        print(f"Recovering uncommitted result for {task} {name}", flush=True)
         summary = json.loads(result.read_text())
     else:
+        print(f"Starting {task} {name} ({source})", flush=True)
+        status, message = launch(command, stdout)
+        summary = json.loads(result.read_text()) if status == "OK" and result.exists() else None
+    events, errors = read_events(stdout)
+    if summary is None:
         if status == "OK":
             status, message = "Error", "Training returned success without a result JSON"
         error_lines = [message, *errors]
