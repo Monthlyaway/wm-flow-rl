@@ -2,22 +2,39 @@
 
 ## 1. System & Environment Summary
 
-Running on the SSH alias `5090-edge-11` in `/home/agiuser/wm-flow-rl`. The primary benchmark is OGBench and the planned regime is pure online off-policy learning with original simulator rewards and no offline dataset. See the environment probe and evaluation JSON under `results/` for measured settings.
+- Host `5090gpu-edge-11`. GPU NVIDIA GeForce RTX 5090 with 32607 MiB reported by `nvidia-smi`. [System probe](results/system.json)
+- Python 3.12.13, PyTorch 2.7.1+cu128, CUDA runtime 12.8, NVIDIA driver 570.153.02.
+- Packages `gymnasium==1.4.0`, `mujoco==4.1.0`, `numpy==2.5.5`, `ogbench==1.2.2`.
+- Pure online off-policy training with the original simulator rewards. OGBench evaluates state observations conditioned on the episode goal and records the environment success flag. If a Gymnasium MuJoCo fallback appears, its episode return is measured on the native reward scale and is interpreted separately. Those tasks have no goal-success metric.
+- Repository HEAD at report generation `b894088`. The log's own subsequent commit is outside this snapshot. The run rows use the hashes captured by training.
+- Smoke `cube-single-play-v0` over 50 episodes recorded mean return 0.0 and success 0.0. [fql-h1](results/smoke/fql-h1.json)
+- Smoke `cube-single-play-v0` over 50 episodes recorded mean return 0.0 and success 0.0. [qf3-checkpoint-eval](results/smoke/qf3-checkpoint-eval.json)
+- Smoke `cube-single-play-v0` over 50 episodes recorded mean return 0.0 and success 0.0. [qf3-h1](results/smoke/qf3-h1.json)
+- Smoke `cube-single-play-v0` over 50 episodes recorded mean return 0.0 and success 0.0. [random-cube](results/smoke/random-cube.json)
+- Smoke `pointmaze-medium-navigate-v0` over 50 episodes recorded mean return 0.0 and success 0.0. [random-pointmaze](results/smoke/random-pointmaze.json)
+- Smoke `cube-single-play-v0` over 50 episodes recorded mean return 0.0 and success 0.0. [wm_qf3-h4](results/smoke/wm_qf3-h4.json)
+- Smoke `cube-single-play-v0` over 50 episodes recorded mean return 0.0 and success 0.0. [wm_qf3-h8](results/smoke/wm_qf3-h8.json)
 
 ## 2. Master Results Table
 
 | Run ID | Git Hash | Task | Algo & Key Config | Seed | Final Return / Success | Best Return | Wall Time (min) | Peak VRAM (GB) | Status (OK/NaN/Timeout) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 
+Wall time is converted from saved seconds and displayed to three decimal places. Missing measurements are shown as `—`. Run links contain the raw values.
+
 ## 3. Diagnostic Signals Table
 
 | Run ID | wm_mse_1step | wm_mse_Hstep | grad_norm_p50 / p95 / max | prox_keep_ratio | cap_trigger_ratio | grad_sim_agreement |
 | --- | --- | --- | --- | --- | --- | --- |
 
+`grad_sim_agreement` reports the cosine between the world-model and critic gradients for the first action of each chunk.
+
 ## 4. Key Observations & Anomalies
 
-- Repository initialized. H1A and H1B have yet to be evaluated.
+- No main experiment JSON is present. H1A and H1B have yet to be measured.
+- H1A changes both the gradient source and the action representation. WM-QF3 uses a chunk policy, while the baseline runs use primitive-action policies. The paired results are preliminary screening evidence.
+- FQL is the shared-backbone, minimum target-Q implementation in the pure online regime. QF3 denotes the replay-proximity-filtered critic gradient specified in the study plan.
 
 ## 5. Recommended Next Actions for Tomorrow Morning
 
-- Update after the seed-zero screening.
+- Complete the seed-zero screen before interpreting either hypothesis.
