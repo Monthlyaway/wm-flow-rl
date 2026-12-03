@@ -3,6 +3,7 @@
 import argparse
 from dataclasses import dataclass
 import json
+import math
 from pathlib import Path
 import re
 import statistics
@@ -154,13 +155,14 @@ def render_results(runs):
                 ("c", "cap"), ("τ min", "tau_min"), ("λ", "lambda_wm"), ("WM warmup", "wm_warmup"),
             ))
         seconds = run.data.get("wall_time_s")
+        minutes = math.floor(seconds * 1000 / 60) / 1000 if seconds is not None else None
         lines.append(row(
             run.link, run.data.get("git_hash"), run.task, f"{show(algorithm)} ({', '.join(terms)})", run.seed,
             f"{show(run.final.get('mean_return'))} / {show(run.final.get('success_rate'))}",
-            run.data.get("best_return"), f"{seconds / 60:.3f}" if seconds is not None else None,
+            run.data.get("best_return"), f"{minutes:.3f}" if minutes is not None else None,
             run.data.get("peak_vram_gb"), run.status,
         ))
-    return lines + ["", "Wall time is converted from saved seconds and displayed to three decimal places. "
+    return lines + ["", "Wall time is converted from saved seconds and truncated to three decimal places. "
                     "Peak VRAM is PyTorch peak allocated memory in decimal GB. "
                     "Missing measurements are shown as `—`. Run links contain the raw values."]
 
