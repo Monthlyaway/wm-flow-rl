@@ -102,7 +102,7 @@ def probe_state(env, agent, seed, goal):
         base = np.clip(endpoint_np, low, high)
         base_tensor = torch.from_numpy(base).unsqueeze(0)
         _, terminal_states = model_rollout(agent, observation, base_tensor)
-        terminal_actions = agent.act(terminal_states, generator=torch.Generator().manual_seed(tail_seed))
+        terminal_actions = agent.sample_chunk(terminal_states, generator=torch.Generator().manual_seed(tail_seed))
 
     gradient = agent._return_gradient(observation, base_tensor, torch.Generator().manual_seed(tail_seed))[0].numpy()
     gradient_norm = float(np.linalg.norm(gradient))
@@ -198,7 +198,7 @@ def probe(env, agent):
             "ratio": "(sim gradient branch - sim random branch) / (model gradient branch - model random branch)",
             "min_abs_denominator": MIN_DENOMINATOR,
             "reward_ratio": "Discounted environment rewards vs learned reward predictions over the chunk; sparse zero contrasts are counted",
-            "hybrid_ratio": "Adds discounted target Q at the resulting terminal state with identical per-ensemble tail actions drawn at the nominal model endpoint; zero simulator tail after an episode ends",
+            "hybrid_ratio": "Adds discounted chunk target Q at the resulting terminal state with identical per-ensemble tail action chunks drawn at the nominal model endpoint; zero simulator tail after an episode ends",
         },
         "reward_contrast_summary": summarize(rows, "reward_contrast"),
         "hybrid_contrast_summary": summarize(rows, "hybrid_contrast"),

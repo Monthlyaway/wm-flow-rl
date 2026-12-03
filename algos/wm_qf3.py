@@ -23,7 +23,7 @@ def filter_gradient(gradient, endpoint, reference, tau, prox_delta, cap, tau_min
 
 class Agent(ActorCritic):
     def __init__(self, obs_dim, action_dim, config, device):
-        super().__init__(obs_dim, action_dim, config, device)
+        super().__init__(obs_dim, action_dim, config, device, critic_horizon=config.horizon)
         self.horizon = config.horizon
         self.action_dim = action_dim
         self.flow_steps = config.flow_steps
@@ -44,8 +44,11 @@ class Agent(ActorCritic):
         diag_seed = getattr(config, "seed", 0) + 2107
         self.diagnostic_generator = torch.Generator(device=device).manual_seed(diag_seed)
 
+    def sample_chunk(self, obs, generator=None):
+        return self.flow.sample(obs, self.flow_steps, generator=generator)
+
     def act(self, obs, generator=None):
-        return self.flow.sample(obs, self.flow_steps, generator=generator)[:, :self.action_dim]
+        return self.sample_chunk(obs, generator)[:, :self.action_dim]
 
     def _return_gradient(self, obs, endpoint, generator=None):
         actions = endpoint.detach().requires_grad_(True)
@@ -58,8 +61,8 @@ class Agent(ActorCritic):
             discount *= self.gamma
 
         terminal_states = states.flatten(end_dim=1)
-        # Differentiate the tail Q through the predicted state, holding the sampled action fixed.
-        terminal_actions = self.act(terminal_states.detach(), generator=generator)
+        # Differentiate tail Q through the predicted state, holding the next chunk fixed.
+        terminal_actions = self.sample_chunk(terminal_states.detach(), generator=generator)
         tail_q = self.target_critic.minimum(terminal_states, terminal_actions)
         member_returns = total_return + discount * tail_q.reshape_as(total_return)
         return torch.autograd.grad(member_returns.mean(dim=0).sum(), actions)[0]
@@ -73,7 +76,8 @@ class Agent(ActorCritic):
     def update(self, batch):
         chunk_obs = batch["chunk_obs"]
         chunk_actions = batch["chunk_actions"]
-        next_actions = self.act(batch["next_obs"])
+        critic_batch = self.critic_batch(batch)
+        next_actions = self.sample_chunk(critic_batch["next_obs"])
 
         state_mse, reward_mse = self.world_model.loss(
             batch["obs"], batch["actions"], batch["next_obs"], batch["rewards"]
@@ -96,7 +100,7 @@ class Agent(ActorCritic):
         self.actor_optimizer.zero_grad(set_to_none=True)
         actor_loss.backward()
         self.actor_optimizer.step()
-        critic_loss = self.update_critic(batch, next_actions)
+        critic_loss = self.update_critic(critic_batch, next_actions)
         self.updates += 1
 
         return {
@@ -122,10 +126,12 @@ class Agent(ActorCritic):
             raw_gradient, endpoint, chunk_actions, tau, self.prox_delta, self.cap, self.tau_min
         )
         norms = torch.linalg.vector_norm(raw_gradient.flatten(start_dim=1), dim=1)
-        first_actions = endpoint[:32, 0].detach().requires_grad_(True)
-        q_values = self.critic.minimum(chunk_obs[:32], first_actions)
-        q_gradient = torch.autograd.grad(q_values.sum(), first_actions)[0]
-        agreement = F.cosine_similarity(raw_gradient[:32, 0], q_gradient, dim=-1).mean()
+        q_actions = endpoint[:32].flatten(start_dim=1).detach().requires_grad_(True)
+        q_values = self.critic.minimum(chunk_obs[:32], q_actions)
+        q_gradient = torch.autograd.grad(q_values.sum(), q_actions)[0]
+        agreement = F.cosine_similarity(
+            raw_gradient[:32].flatten(start_dim=1), q_gradient, dim=-1
+        ).mean()
 
         return {
             "wm_mse_1step": step_mse[0],
