@@ -13,24 +13,30 @@ class Agent(ActorCritic):
     """FQL with a behavioral flow teacher and a Q-optimized one-step actor."""
 
     def __init__(self, obs_dim: int, action_dim: int, config, device):
-        super().__init__(obs_dim, action_dim, config, device)
+        horizon = getattr(config, "horizon", 1)
+        super().__init__(obs_dim, action_dim, config, device, critic_horizon=horizon)
         self.action_dim = action_dim
+        self.chunk_dim = action_dim * horizon
         self.flow_steps = config.flow_steps
         self.distillation_weight = config.fql_alpha
-        self.flow = FlowPolicy(obs_dim, action_dim, config.hidden_dim).to(device)
-        self.actor = mlp(obs_dim + action_dim, action_dim, config.hidden_dim).to(device)
+        self.flow = FlowPolicy(obs_dim, self.chunk_dim, config.hidden_dim).to(device)
+        self.actor = mlp(obs_dim + self.chunk_dim, self.chunk_dim, config.hidden_dim).to(device)
         self.actor_optimizer = torch.optim.Adam(chain(self.flow.parameters(), self.actor.parameters()), lr=config.lr)
 
     @torch.no_grad()
-    def act(self, obs: torch.Tensor, generator: torch.Generator | None = None) -> torch.Tensor:
-        noise = action_noise(obs, self.action_dim, generator)
+    def _sample_chunk(self, obs: torch.Tensor, generator: torch.Generator | None = None) -> torch.Tensor:
+        noise = action_noise(obs, self.chunk_dim, generator)
         return self.actor(torch.cat((obs, noise), dim=-1)).clamp(-1, 1)
 
+    def act(self, obs: torch.Tensor, generator: torch.Generator | None = None) -> torch.Tensor:
+        return self._sample_chunk(obs, generator)[:, :self.action_dim]
+
     def update(self, batch: dict[str, torch.Tensor]) -> dict[str, torch.Tensor]:
+        batch = self.critic_batch(batch)
         obs = batch["obs"]
-        next_actions = self.act(batch["next_obs"])
+        next_actions = self._sample_chunk(batch["next_obs"])
         cfm_loss, _, _ = conditional_flow_loss(self.flow, obs, batch["actions"])
-        noise = action_noise(obs, self.action_dim)
+        noise = action_noise(obs, self.chunk_dim)
         with torch.no_grad():
             teacher_actions = self.flow.integrate(obs, noise, self.flow_steps)
 
