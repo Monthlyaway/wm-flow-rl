@@ -187,10 +187,14 @@ def render_diagnostics(root, runs):
         lines += ["", "### Paired simulator perturbations", ""]
         lines += table(("Checkpoint", "Probe Git Hash", "Task", "Exact pairs", "Supported reward denominators",
                         "Nonzero realized reward contrasts", "Median reward ratio", "Median critic-tail ratio"))
+        pairs = 0
+        nonzero = 0
         for path in probes:
             probe = read(path)
             reward = probe["reward_contrast_summary"]
             hybrid = probe["hybrid_contrast_summary"]
+            pairs += reward["paired_states"]
+            nonzero += reward["nonzero_realized_delta_states"]
             lines.append(row(
                 f"[{path.stem}]({path.relative_to(root).as_posix()})", probe["probe_git_hash"], probe["task"],
                 reward["paired_states"], reward["denominator_supported_states"],
@@ -201,6 +205,9 @@ def render_diagnostics(root, runs):
                   "states. The primary ratio compares the sparse reward contrast between the WM direction and "
                   "a random direction with the model-predicted contrast. The critic-tail ratio adds learned "
                   "continuation values. A zero sparse contrast can reflect limited reward support over the chunk."]
+        if pairs and not nonzero:
+            lines.append(f"The observed sparse reward contrast was zero for all {pairs} paired states. "
+                         "These perturbations provide no direct evidence about the gradient's effect on success.")
     return lines
 
 
@@ -319,6 +326,8 @@ def report(root, head):
     overview = ["# WM-QF3 experiment log"]
     if status.get("summary"):
         overview += ["", status["summary"] + " [Protocol record](results/protocol_status.json)"]
+    if (root / "results" / "figures" / "cube-offline-curves.pdf").exists():
+        overview += ["", "[Cube seed-zero learning curves](results/figures/cube-offline-curves.pdf)"]
     archive = ["## Archive", "", "Cube pure-online screening with a 20,000-environment-step budget."]
     archive += ["", "### Archived pure-online results", "", *render_results(archived)[2:]]
     archive += ["", "### Archived observations and failures", "", *render_observations(archived, archived=True)[2:]]
