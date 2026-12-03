@@ -9,7 +9,8 @@ The sparse pure-online Cube screen is archived. The active protocol uses officia
 - Packages `gymnasium==1.4.0`, `mujoco==4.1.0`, `numpy==2.5.5`, `ogbench==1.2.2`.
 - Offline OGBench uses the official train and validation splits and geometric future goals from the same trajectory. The relabeled reward is 1 on next-state Cube success and 0 otherwise. Dense HalfCheetah uses native online rewards. The frozen harness evaluates 50 seeded episodes per checkpoint on either task. [OGBench protocol](https://github.com/seohongpark/ogbench#usage-for-offline-goal-conditioned-rl)
 - Offline chunk batches stay within physical episodes and the first relabeled goal hit. Dense online replay holds out complete episodes. The new actor, TD critic and bootstrap policy use the same action horizon within each variant.
-- Repository HEAD at report generation `5b56037`. The log's own subsequent commit is outside this snapshot. The run rows use the hashes captured by training.
+- Repository HEAD at report generation `6a3451b`. The log's own subsequent commit is outside this snapshot. The run rows use the hashes captured by training.
+- The official train and validation archives passed CRC and SHA-256 checks. [Dataset manifest](results/validation/offline-dataset.json)
 - `cube-single-play-v0` budget per run in gradient updates 150000.
 - Smoke `cube-single-play-v0` over 50 episodes recorded mean return 0.0 and success 0.0. [fql-h1](results/smoke/fql-h1.json)
 - Smoke `cube-single-play-v0` over 50 episodes recorded mean return 0.0 and success 0.0. [qf3-checkpoint-eval](results/smoke/qf3-checkpoint-eval.json)
@@ -24,6 +25,7 @@ The sparse pure-online Cube screen is archived. The active protocol uses officia
 | Run ID | Git Hash | Task | Algo & Key Config | Seed | Final Return / Success | Best Return | Wall Time (min) | Peak VRAM (GB) | Status (OK/NaN/Timeout) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | [E01-s0](results/offline/cube-single-play-v0/E01-s0.json) | 5b56037 | cube-single-play-v0 | FQL (H=1) | 0 | 0.68 / 0.68 | 0.76 | 5.552 | 0.038337536 | OK |
+| [E02-s0](results/offline/cube-single-play-v0/E02-s0.json) | d01a537 | cube-single-play-v0 | QF3 (H=1, δ=0.3) | 0 | 0.6 / 0.6 | 0.6 | 5.215 | 0.035294208 | OK |
 
 Wall time is converted from saved seconds and displayed to three decimal places. Peak VRAM is PyTorch peak allocated memory in decimal GB. Missing measurements are shown as `—`. Run links contain the raw values.
 
@@ -36,11 +38,11 @@ Wall time is converted from saved seconds and displayed to three decimal places.
 
 ## 4. Key Observations & Anomalies
 
-- `cube-single-play-v0` completed seed-zero configurations E01.
+- `cube-single-play-v0` completed seed-zero configurations E01, E02.
 - `cube-single-play-v0` H1A. `E05` vs `E01-chunk` has no configuration-matched completed seed pair. `E05` vs `E02-chunk` has no configuration-matched completed seed pair.
 - `cube-single-play-v0` H1B. `E07` vs `E05` has no configuration-matched completed seed pair.
 - The sanity gate uses primitive FQL and QF3. The new H1A comparison uses the H=4 baselines and matches the policy and critic horizon with E05.
-- FQL uses the shared PyTorch backbone and minimum target Q in the pure online regime. [FQL paper](https://arxiv.org/abs/2502.02538)
+- FQL uses the shared PyTorch backbone and minimum target Q. [FQL paper](https://arxiv.org/abs/2502.02538)
 - E02 follows Gemini's endpoint-mask QF3 formula. Its critic receives the raw predicted endpoint, and the original paper queries a velocity-residual-clipped action. [QF3 paper, §3](https://qf3-rl.github.io/data/qf3.pdf#page=5)
 - The flow-time comparison changes both the time window and total guidance strength. It measures the effect of applying the gate in this implementation. Mode selection was not measured.
 - WM-QF3 acts on the first action of each sampled chunk and replans at every environment step. The world model rolls out primitive transitions and the return tail uses a target critic with the terminal action held fixed. [MAC chunk model](https://openreview.net/forum?id=WXGb9unEHo)
@@ -48,6 +50,7 @@ Wall time is converted from saved seconds and displayed to three decimal places.
 ### Saved evaluation checkpoints
 
 - `cube-single-play-v0` [E01-s0](results/offline/cube-single-play-v0/E01-s0.json) at environment steps (return / success) 25000 → 0.02 / 0.02, 50000 → 0.22 / 0.22, 75000 → 0.4 / 0.4, 100000 → 0.76 / 0.76, 125000 → 0.64 / 0.64, 150000 → 0.68 / 0.68.
+- `cube-single-play-v0` [E02-s0](results/offline/cube-single-play-v0/E02-s0.json) at environment steps (return / success) 25000 → 0.04 / 0.04, 50000 → 0.12 / 0.12, 75000 → 0.2 / 0.2, 100000 → 0.34 / 0.34, 125000 → 0.46 / 0.46, 150000 → 0.6 / 0.6.
 
 ## 5. Recommended Next Actions for Tomorrow Morning
 
@@ -82,7 +85,7 @@ Wall time is converted from saved seconds and displayed to three decimal places.
 - `cube-single-play-v0` H1A. `E05` minus `E01` final `success_rate` has paired mean difference +0.0 (seed 0 +0.0). `E05` minus `E02` final `success_rate` has paired mean difference +0.0 (seed 0 +0.0).
 - `cube-single-play-v0` H1B. `E07` vs `E05` has no configuration-matched completed seed pair.
 - Archived E01 and E02 use primitive-action policies, so H1A changed both gradient source and action representation in the previous protocol.
-- FQL uses the shared PyTorch backbone and minimum target Q in the pure online regime. [FQL paper](https://arxiv.org/abs/2502.02538)
+- FQL uses the shared PyTorch backbone and minimum target Q. [FQL paper](https://arxiv.org/abs/2502.02538)
 - E02 follows Gemini's endpoint-mask QF3 formula. Its critic receives the raw predicted endpoint, and the original paper queries a velocity-residual-clipped action. [QF3 paper, §3](https://qf3-rl.github.io/data/qf3.pdf#page=5)
 - The flow-time comparison changes both the time window and total guidance strength. It measures the effect of applying the gate in this implementation. Mode selection was not measured.
 - WM-QF3 acts on the first action of each sampled chunk and replans at every environment step. The world model rolls out primitive transitions and the return tail uses a target critic with the terminal action held fixed. [MAC chunk model](https://openreview.net/forum?id=WXGb9unEHo)
