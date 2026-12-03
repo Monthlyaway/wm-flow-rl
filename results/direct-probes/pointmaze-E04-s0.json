@@ -1,0 +1,4588 @@
+{
+  "checkpoint": ".raw/offline/pointmaze-medium-navigate-v0/E04-s0.pt",
+  "checkpoint_sha256": "3a81df5af3a09f9de057f9dd49172b280260fa3141002c352ad66a76be5f93c6",
+  "hybrid_contrast_summary": {
+    "denominator_supported_states": 32,
+    "mean_sim_to_model_delta_ratio": 1.1638313550910722,
+    "median_sim_to_model_delta_ratio": 1.1222557949613892,
+    "negative_realized_delta_states": 0,
+    "nonzero_realized_delta_states": 32,
+    "paired_states": 32,
+    "positive_realized_delta_states": 32
+  },
+  "probe_git_hash": "ef95873",
+  "protocol": {
+    "discount": 0.99,
+    "epsilon": 0.05,
+    "first_reset_seed": 4000000000,
+    "horizon": 4,
+    "hybrid_ratio": "Adds discounted chunk target Q at the resulting terminal state with identical per-ensemble tail action chunks drawn at the nominal model endpoint; zero simulator tail after an episode ends",
+    "min_abs_denominator": 1e-08,
+    "nominal_action_chunk": "CFM endpoint for a seeded uniform action reference, clipped to the action bounds",
+    "perturbation": "Unfiltered WM action gradient or matched Gaussian unit direction, then clip each perturbed chunk to action bounds",
+    "prefix_policy": "Reference-checkpoint policy over a seeded 0-96 step prefix, clipped to action bounds and shortened to the last nonterminal state if needed, with round-robin goals when applicable",
+    "ratio": "(sim gradient branch - sim random branch) / (model gradient branch - model random branch)",
+    "reward_ratio": "Discounted environment rewards vs learned reward predictions over the chunk; sparse zero contrasts are counted",
+    "source_state_verification": "Exact observation and MuJoCo integration state equality after the same seeded reset and action prefix",
+    "state_count": 32
+  },
+  "reference_checkpoint": ".raw/offline/pointmaze-medium-navigate-v0/E01-chunk-s0.pt",
+  "reference_checkpoint_sha256": "a6e83ddc979c6352afdcf653b143428a931fc4be78ac6c96b8c4c637cbc7c2b4",
+  "rejected_prefixes": [],
+  "reward_contrast_summary": {
+    "denominator_supported_states": 32,
+    "mean_sim_to_model_delta_ratio": 0.0,
+    "median_sim_to_model_delta_ratio": 0.0,
+    "negative_realized_delta_states": 0,
+    "nonzero_realized_delta_states": 0,
+    "paired_states": 32,
+    "positive_realized_delta_states": 0
+  },
+  "samples": [
+    {
+      "base_clipped_coordinates": 0,
+      "branches": {
+        "base": {
+          "actions": [
+            [
+              0.29512572288513184,
+              0.5871278047561646
+            ],
+            [
+              -0.6305248141288757,
+              0.06767374277114868
+            ],
+            [
+              -0.1525760143995285,
+              -0.09917686134576797
+            ],
+            [
+              -0.9071937799453735,
+              0.30927127599716187
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.0,
+          "sim_hybrid_return": 0.11310266195150367,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.1209653335406529,
+          "wm_reward_return": 0.007855686359107494
+        },
+        "gradient": {
+          "actions": [
+            [
+              0.3121422827243805,
+              0.6061926484107971
+            ],
+            [
+              -0.6146877408027649,
+              0.0862913653254509
+            ],
+            [
+              -0.13586510717868805,
+              -0.08053722977638245
+            ],
+            [
+              -0.8912883996963501,
+              0.32850325107574463
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.05000000819563866,
+          "sim_hybrid_return": 0.11367897205793939,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.12147689545157886,
+          "wm_reward_return": 0.007834896445274353
+        },
+        "random": {
+          "actions": [
+            [
+              0.28495803475379944,
+              0.5958415865898132
+            ],
+            [
+              -0.6398209929466248,
+              0.08020564913749695
+            ],
+            [
+              -0.19463370740413666,
+              -0.09007471054792404
+            ],
+            [
+              -0.9187498092651367,
+              0.2996806502342224
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.05000000074505806,
+          "sim_hybrid_return": 0.11289206012854434,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.12079764088406324,
+          "wm_reward_return": 0.00788105372339487
+        }
+      },
+      "flow_time": 0.9953643679618835,
+      "goal_id": 1,
+      "hybrid_contrast": {
+        "model_delta": 0.000679254567515622,
+        "ratio": 1.1584933941234783,
+        "sim_delta": 0.0007869119293950483
+      },
+      "prefix_actions_sha256": "d2ac5118440eb749868f9167ca483e8a421b3a69805f7f8a91359fbb1baf342f",
+      "prefix_shortened_at_episode_end": false,
+      "prefix_steps": 92,
+      "raw_gradient_norm": 0.010213145054876804,
+      "reference_actions": [
+        [
+          0.2943316698074341,
+          0.5865833163261414
+        ],
+        [
+          -0.6316568851470947,
+          0.06286696344614029
+        ],
+        [
+          -0.14592255651950836,
+          -0.09690453857183456
+        ],
+        [
+          -0.9137290120124817,
+          0.3109031319618225
+        ]
+      ],
+      "reference_policy_seed": 16884901888,
+      "requested_prefix_steps": 92,
+      "reset_seed": 4000000000,
+      "reward_contrast": {
+        "model_delta": -4.615727812051773e-05,
+        "ratio": -0.0,
+        "sim_delta": 0.0
+      },
+      "status": "measured"
+    },
+    {
+      "base_clipped_coordinates": 0,
+      "branches": {
+        "base": {
+          "actions": [
+            [
+              0.4487847685813904,
+              0.4410330057144165
+            ],
+            [
+              0.13053376972675323,
+              -0.003849208354949951
+            ],
+            [
+              0.5529912710189819,
+              0.22716093063354492
+            ],
+            [
+              0.4470116198062897,
+              0.24344173073768616
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.0,
+          "sim_hybrid_return": 0.007132547451880476,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.023671359829970127,
+          "wm_reward_return": 0.016257205978035927
+        },
+        "gradient": {
+          "actions": [
+            [
+              0.45858126878738403,
+              0.4195979833602905
+            ],
+            [
+              0.13952715694904327,
+              -0.027048908174037933
+            ],
+            [
+              0.5640879273414612,
+              0.2041454166173935
+            ],
+            [
+              0.4581194221973419,
+              0.22000612318515778
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.04999999329447746,
+          "sim_hybrid_return": 0.007304403524264395,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.0237937759746251,
+          "wm_reward_return": 0.016245529055595398
+        },
+        "random": {
+          "actions": [
+            [
+              0.47152572870254517,
+              0.44445905089378357
+            ],
+            [
+              0.14063234627246857,
+              0.0023196018300950527
+            ],
+            [
+              0.5519589781761169,
+              0.25409403443336487
+            ],
+            [
+              0.4154984951019287,
+              0.23288047313690186
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.04999999329447746,
+          "sim_hybrid_return": 0.00709292631098797,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.023640255313307493,
+          "wm_reward_return": 0.01625705324113369
+        }
+      },
+      "flow_time": 0.5113445520401001,
+      "goal_id": 2,
+      "hybrid_contrast": {
+        "model_delta": 0.00015352066131760558,
+        "ratio": 1.3775162995091466,
+        "sim_delta": 0.000211477213276425
+      },
+      "prefix_actions_sha256": "8b398e194db1dd723a9069769e051e082da7496ed111abb1e783d14f99f42569",
+      "prefix_shortened_at_episode_end": false,
+      "prefix_steps": 29,
+      "raw_gradient_norm": 0.002447910141199827,
+      "reference_actions": [
+        [
+          0.023510346189141273,
+          0.4522116780281067
+        ],
+        [
+          -0.7713854312896729,
+          -0.9350207448005676
+        ],
+        [
+          0.9658435583114624,
+          0.6399056911468506
+        ],
+        [
+          -0.05740293860435486,
+          0.3765372931957245
+        ]
+      ],
+      "reference_policy_seed": 16884901889,
+      "requested_prefix_steps": 29,
+      "reset_seed": 4000000001,
+      "reward_contrast": {
+        "model_delta": -1.1524185538291931e-05,
+        "ratio": -0.0,
+        "sim_delta": 0.0
+      },
+      "status": "measured"
+    },
+    {
+      "base_clipped_coordinates": 0,
+      "branches": {
+        "base": {
+          "actions": [
+            [
+              -0.7427332401275635,
+              0.7488055229187012
+            ],
+            [
+              -0.6737158298492432,
+              0.2534741461277008
+            ],
+            [
+              -0.4161655008792877,
+              0.1678076833486557
+            ],
+            [
+              -0.7219542264938354,
+              0.34272366762161255
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.0,
+          "sim_hybrid_return": 0.27611380488553317,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.3034724493059797,
+          "wm_reward_return": 0.0008078136597760022
+        },
+        "gradient": {
+          "actions": [
+            [
+              -0.7656084299087524,
+              0.7381353974342346
+            ],
+            [
+              -0.6964018940925598,
+              0.24268265068531036
+            ],
+            [
+              -0.4383200705051422,
+              0.15705952048301697
+            ],
+            [
+              -0.7445674538612366,
+              0.33204418420791626
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.04999997094273567,
+          "sim_hybrid_return": 0.2762705717695847,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.30510534294746827,
+          "wm_reward_return": 0.000832358084153384
+        },
+        "random": {
+          "actions": [
+            [
+              -0.7292850017547607,
+              0.7377998232841492
+            ],
+            [
+              -0.6936395168304443,
+              0.225190207362175
+            ],
+            [
+              -0.42129582166671753,
+              0.15828049182891846
+            ],
+            [
+              -0.6923421025276184,
+              0.3400556147098541
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.049999989569187164,
+          "sim_hybrid_return": 0.27566136810037045,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.30356622039600983,
+          "wm_reward_return": 0.0007950027356855571
+        }
+      },
+      "flow_time": 0.603875994682312,
+      "goal_id": 3,
+      "hybrid_contrast": {
+        "model_delta": 0.0015391225514584383,
+        "ratio": 0.39581232088177404,
+        "sim_delta": 0.0006092036692142422
+      },
+      "prefix_actions_sha256": "dac6cf234acc1e6af07a360564a74fde3e68c17ed63339b8aae093ae45cf0efb",
+      "prefix_shortened_at_episode_end": false,
+      "prefix_steps": 55,
+      "raw_gradient_norm": 0.03259273245930672,
+      "reference_actions": [
+        [
+          -0.8602555394172668,
+          0.5673234462738037
+        ],
+        [
+          0.6491286158561707,
+          -0.6621001362800598
+        ],
+        [
+          0.9889963865280151,
+          -0.3968461751937866
+        ],
+        [
+          -0.9841429591178894,
+          -0.3751284182071686
+        ]
+      ],
+      "reference_policy_seed": 16884901890,
+      "requested_prefix_steps": 55,
+      "reset_seed": 4000000002,
+      "reward_contrast": {
+        "model_delta": 3.735534846782684e-05,
+        "ratio": 0.0,
+        "sim_delta": 0.0
+      },
+      "status": "measured"
+    },
+    {
+      "base_clipped_coordinates": 0,
+      "branches": {
+        "base": {
+          "actions": [
+            [
+              0.4270228147506714,
+              -0.31423261761665344
+            ],
+            [
+              0.2691834568977356,
+              -0.3776493966579437
+            ],
+            [
+              0.4139263927936554,
+              -0.36041608452796936
+            ],
+            [
+              0.3494889736175537,
+              -0.3011970818042755
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.0,
+          "sim_hybrid_return": 0.05000277800959032,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.05484733483481299,
+          "wm_reward_return": 0.00480141444131732
+        },
+        "gradient": {
+          "actions": [
+            [
+              0.4051494896411896,
+              -0.325013667345047
+            ],
+            [
+              0.24650102853775024,
+              -0.388443261384964
+            ],
+            [
+              0.39124584197998047,
+              -0.37103626132011414
+            ],
+            [
+              0.32627421617507935,
+              -0.31159934401512146
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.050000011920928955,
+          "sim_hybrid_return": 0.05034068135586161,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.05515141890646427,
+          "wm_reward_return": 0.004799161106348038
+        },
+        "random": {
+          "actions": [
+            [
+              0.4300140142440796,
+              -0.3444756865501404
+            ],
+            [
+              0.26413974165916443,
+              -0.3551075756549835
+            ],
+            [
+              0.4444330036640167,
+              -0.35194191336631775
+            ],
+            [
+              0.34832391142845154,
+              -0.30744320154190063
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.04999999329447746,
+          "sim_hybrid_return": 0.04992718937528103,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.05478017511808384,
+          "wm_reward_return": 0.004803326912224293
+        }
+      },
+      "flow_time": 0.16665786504745483,
+      "goal_id": 4,
+      "hybrid_contrast": {
+        "model_delta": 0.00037124378838043065,
+        "ratio": 1.1138017483994984,
+        "sim_delta": 0.000413491980580577
+      },
+      "prefix_actions_sha256": "09e9cbad8fa71631cf78fbbdce100b351c15d9dee497a3abfc0983b0e03f999d",
+      "prefix_shortened_at_episode_end": false,
+      "prefix_steps": 17,
+      "raw_gradient_norm": 0.006055179983377457,
+      "reference_actions": [
+        [
+          -0.8608187437057495,
+          0.7630510330200195
+        ],
+        [
+          0.7857055068016052,
+          -0.7737807035446167
+        ],
+        [
+          0.8389272689819336,
+          0.725090742111206
+        ],
+        [
+          0.7197087407112122,
+          -0.22984817624092102
+        ]
+      ],
+      "reference_policy_seed": 16884901891,
+      "requested_prefix_steps": 17,
+      "reset_seed": 4000000003,
+      "reward_contrast": {
+        "model_delta": -4.165805876255035e-06,
+        "ratio": -0.0,
+        "sim_delta": 0.0
+      },
+      "status": "measured"
+    },
+    {
+      "base_clipped_coordinates": 0,
+      "branches": {
+        "base": {
+          "actions": [
+            [
+              -0.21278904378414154,
+              -0.5365326404571533
+            ],
+            [
+              -0.5086491703987122,
+              -0.5894375443458557
+            ],
+            [
+              -0.5787603259086609,
+              -0.595870852470398
+            ],
+            [
+              -0.5408849120140076,
+              -0.37161606550216675
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.0,
+          "sim_hybrid_return": 0.0007469067149149038,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.006074546655928492,
+          "wm_reward_return": 0.005518648307770491
+        },
+        "gradient": {
+          "actions": [
+            [
+              -0.23041394352912903,
+              -0.5207147598266602
+            ],
+            [
+              -0.5277599096298218,
+              -0.5736880302429199
+            ],
+            [
+              -0.5986467003822327,
+              -0.5800430774688721
+            ],
+            [
+              -0.5611687302589417,
+              -0.35523101687431335
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.04999999329447746,
+          "sim_hybrid_return": 0.001007869928451106,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.0063254715700903534,
+          "wm_reward_return": 0.005528096109628677
+        },
+        "random": {
+          "actions": [
+            [
+              -0.218550905585289,
+              -0.543907105922699
+            ],
+            [
+              -0.523201048374176,
+              -0.6100960373878479
+            ],
+            [
+              -0.5803931951522827,
+              -0.5571196675300598
+            ],
+            [
+              -0.5572910904884338,
+              -0.3709803521633148
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.04999999701976776,
+          "sim_hybrid_return": 0.0008397138562877319,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.006167543410784544,
+          "wm_reward_return": 0.005525808781385422
+        }
+      },
+      "flow_time": 0.5328532457351685,
+      "goal_id": 5,
+      "hybrid_contrast": {
+        "model_delta": 0.00015792815930580975,
+        "ratio": 1.0647630726687514,
+        "sim_delta": 0.00016815607216337405
+      },
+      "prefix_actions_sha256": "868934aa8b64c924ffdf49fd4eaa09fda802acffc639fd95bb132938234c41d8",
+      "prefix_shortened_at_episode_end": false,
+      "prefix_steps": 60,
+      "raw_gradient_norm": 0.004996636416763067,
+      "reference_actions": [
+        [
+          -0.4762280583381653,
+          -0.9329696297645569
+        ],
+        [
+          -0.8868327736854553,
+          -0.8831567168235779
+        ],
+        [
+          -0.45340195298194885,
+          -0.3655130863189697
+        ],
+        [
+          0.11997795850038528,
+          -0.8398169279098511
+        ]
+      ],
+      "reference_policy_seed": 16884901892,
+      "requested_prefix_steps": 60,
+      "reset_seed": 4000000004,
+      "reward_contrast": {
+        "model_delta": 2.2873282432556152e-06,
+        "ratio": 0.0,
+        "sim_delta": 0.0
+      },
+      "status": "measured"
+    },
+    {
+      "base_clipped_coordinates": 0,
+      "branches": {
+        "base": {
+          "actions": [
+            [
+              0.4584890902042389,
+              -0.5643346309661865
+            ],
+            [
+              0.07695592939853668,
+              -0.8639709949493408
+            ],
+            [
+              -0.0859866812825203,
+              0.5719445943832397
+            ],
+            [
+              -0.7421014904975891,
+              -0.7822107672691345
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.0,
+          "sim_hybrid_return": 0.048692961492787706,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.0621468663348354,
+          "wm_reward_return": 0.012907224707305431
+        },
+        "gradient": {
+          "actions": [
+            [
+              0.467545747756958,
+              -0.5418774485588074
+            ],
+            [
+              0.08512819558382034,
+              -0.8417467474937439
+            ],
+            [
+              -0.07791107147932053,
+              0.5983664393424988
+            ],
+            [
+              -0.7357657551765442,
+              -0.7587698698043823
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.04999997466802597,
+          "sim_hybrid_return": 0.048913397030990236,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.06231848080074552,
+          "wm_reward_return": 0.012891046702861786
+        },
+        "random": {
+          "actions": [
+            [
+              0.4695540964603424,
+              -0.5763301849365234
+            ],
+            [
+              0.1016514003276825,
+              -0.8743575811386108
+            ],
+            [
+              -0.09511049091815948,
+              0.5926814079284668
+            ],
+            [
+              -0.7660490870475769,
+              -0.8029273748397827
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.04999999701976776,
+          "sim_hybrid_return": 0.04865045250320479,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.062122507064331506,
+          "wm_reward_return": 0.012919201515614986
+        }
+      },
+      "flow_time": 0.7017576098442078,
+      "goal_id": 1,
+      "hybrid_contrast": {
+        "model_delta": 0.00019597373641401516,
+        "ratio": 1.341733502646244,
+        "sim_delta": 0.00026294452778544836
+      },
+      "prefix_actions_sha256": "0890f0867a3888bd175af4d61b44f126e8476755d8318948b278be5f4ef6f947",
+      "prefix_shortened_at_episode_end": false,
+      "prefix_steps": 57,
+      "raw_gradient_norm": 0.003423774614930153,
+      "reference_actions": [
+        [
+          0.6608967781066895,
+          -0.017963619902729988
+        ],
+        [
+          0.20498821139335632,
+          -0.9538640379905701
+        ],
+        [
+          -0.0961233600974083,
+          0.8213008642196655
+        ],
+        [
+          -0.6541524529457092,
+          -0.8670526742935181
+        ]
+      ],
+      "reference_policy_seed": 16884901893,
+      "requested_prefix_steps": 57,
+      "reset_seed": 4000000005,
+      "reward_contrast": {
+        "model_delta": -2.815481275320053e-05,
+        "ratio": -0.0,
+        "sim_delta": 0.0
+      },
+      "status": "measured"
+    },
+    {
+      "base_clipped_coordinates": 0,
+      "branches": {
+        "base": {
+          "actions": [
+            [
+              0.0932503491640091,
+              0.65040123462677
+            ],
+            [
+              0.35488975048065186,
+              0.37030142545700073
+            ],
+            [
+              0.4662802219390869,
+              0.5426744222640991
+            ],
+            [
+              0.29461854696273804,
+              0.30911970138549805
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.0,
+          "sim_hybrid_return": 0.010531595012170086,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.02674870359999216,
+          "wm_reward_return": 0.015613224357366562
+        },
+        "gradient": {
+          "actions": [
+            [
+              0.10172511637210846,
+              0.6292018294334412
+            ],
+            [
+              0.36518532037734985,
+              0.3475032448768616
+            ],
+            [
+              0.47761785984039307,
+              0.5198938250541687
+            ],
+            [
+              0.3056654632091522,
+              0.2849644422531128
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.05000000819563866,
+          "sim_hybrid_return": 0.010684010441441546,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.02685394724658846,
+          "wm_reward_return": 0.015597808174788952
+        },
+        "random": {
+          "actions": [
+            [
+              0.11860868334770203,
+              0.6388558149337769
+            ],
+            [
+              0.3369690477848053,
+              0.37319329380989075
+            ],
+            [
+              0.4435606598854065,
+              0.5484259128570557
+            ],
+            [
+              0.3016568422317505,
+              0.33732160925865173
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.04999999701976776,
+          "sim_hybrid_return": 0.010491444253426054,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.02671603714359575,
+          "wm_reward_return": 0.015612290240824223
+        }
+      },
+      "flow_time": 0.47538310289382935,
+      "goal_id": 2,
+      "hybrid_contrast": {
+        "model_delta": 0.00013791010299270962,
+        "ratio": 1.3963167587922958,
+        "sim_delta": 0.00019256618801549198
+      },
+      "prefix_actions_sha256": "b833da020a521ddbb3de4a30b092482157398f9c1f83a8c9fbbd94b7f86e1915",
+      "prefix_shortened_at_episode_end": false,
+      "prefix_steps": 53,
+      "raw_gradient_norm": 0.0021031645592302084,
+      "reference_actions": [
+        [
+          -0.39279577136039734,
+          0.09512588381767273
+        ],
+        [
+          0.42624086141586304,
+          0.1503964364528656
+        ],
+        [
+          0.46923473477363586,
+          -0.5001012086868286
+        ],
+        [
+          0.7900248765945435,
+          -0.3329226076602936
+        ]
+      ],
+      "reference_policy_seed": 16884901894,
+      "requested_prefix_steps": 53,
+      "reset_seed": 4000000006,
+      "reward_contrast": {
+        "model_delta": -1.4482066035270691e-05,
+        "ratio": -0.0,
+        "sim_delta": 0.0
+      },
+      "status": "measured"
+    },
+    {
+      "base_clipped_coordinates": 0,
+      "branches": {
+        "base": {
+          "actions": [
+            [
+              0.6262479424476624,
+              0.8696620464324951
+            ],
+            [
+              0.16569450497627258,
+              0.5879597663879395
+            ],
+            [
+              0.5028610229492188,
+              0.04202026128768921
+            ],
+            [
+              0.5173765420913696,
+              0.6904680728912354
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.0,
+          "sim_hybrid_return": 0.21733054619298575,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.220686559228321,
+          "wm_reward_return": 0.0017112776404246688
+        },
+        "gradient": {
+          "actions": [
+            [
+              0.602229654788971,
+              0.8614049553871155
+            ],
+            [
+              0.14203128218650818,
+              0.5801830887794495
+            ],
+            [
+              0.47925710678100586,
+              0.034428671002388
+            ],
+            [
+              0.49368324875831604,
+              0.6828281879425049
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.04999999701976776,
+          "sim_hybrid_return": 0.2191255642317657,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.222433094390191,
+          "wm_reward_return": 0.001673358492553234
+        },
+        "random": {
+          "actions": [
+            [
+              0.6090751886367798,
+              0.8615938425064087
+            ],
+            [
+              0.17574933171272278,
+              0.6305186152458191
+            ],
+            [
+              0.4981778860092163,
+              0.04403417184948921
+            ],
+            [
+              0.5042684078216553,
+              0.6850059032440186
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.05000000819563866,
+          "sim_hybrid_return": 0.2175860223933649,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.2209354295525898,
+          "wm_reward_return": 0.0017046574503183365
+        }
+      },
+      "flow_time": 0.7029685378074646,
+      "goal_id": 3,
+      "hybrid_contrast": {
+        "model_delta": 0.0014976648376011925,
+        "ratio": 1.027961530342602,
+        "sim_delta": 0.0015395418384008264
+      },
+      "prefix_actions_sha256": "102eeef827a2f6b8e15150886ac4b2b16198599e00b18e4f8870b98f6131811f",
+      "prefix_shortened_at_episode_end": false,
+      "prefix_steps": 47,
+      "raw_gradient_norm": 0.03490661084651947,
+      "reference_actions": [
+        [
+          0.658210277557373,
+          0.7960266470909119
+        ],
+        [
+          0.23626326024532318,
+          0.3184339106082916
+        ],
+        [
+          0.9697861075401306,
+          0.15841718018054962
+        ],
+        [
+          0.12720555067062378,
+          0.6311076283454895
+        ]
+      ],
+      "reference_policy_seed": 16884901895,
+      "requested_prefix_steps": 47,
+      "reset_seed": 4000000007,
+      "reward_contrast": {
+        "model_delta": -3.1298957765102386e-05,
+        "ratio": -0.0,
+        "sim_delta": 0.0
+      },
+      "status": "measured"
+    },
+    {
+      "base_clipped_coordinates": 0,
+      "branches": {
+        "base": {
+          "actions": [
+            [
+              -0.21460580825805664,
+              0.2430516481399536
+            ],
+            [
+              -0.06444323062896729,
+              0.11571502685546875
+            ],
+            [
+              -0.14904522895812988,
+              0.12237727642059326
+            ],
+            [
+              -0.2119300365447998,
+              0.13855993747711182
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.0,
+          "sim_hybrid_return": 0.0937300568404705,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.09746986829064785,
+          "wm_reward_return": 0.004478993359953165
+        },
+        "gradient": {
+          "actions": [
+            [
+              -0.23914434015750885,
+              0.23975196480751038
+            ],
+            [
+              -0.08897048234939575,
+              0.11236728727817535
+            ],
+            [
+              -0.17392055690288544,
+              0.11909365653991699
+            ],
+            [
+              -0.23711565136909485,
+              0.13535064458847046
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.04999999701976776,
+          "sim_hybrid_return": 0.09431604320819355,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.09801584683622837,
+          "wm_reward_return": 0.0044892276637256145
+        },
+        "random": {
+          "actions": [
+            [
+              -0.1766769289970398,
+              0.2509184777736664
+            ],
+            [
+              -0.08353941887617111,
+              0.11913123726844788
+            ],
+            [
+              -0.1541939675807953,
+              0.14166125655174255
+            ],
+            [
+              -0.19942322373390198,
+              0.14682890474796295
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.04999999329447746,
+          "sim_hybrid_return": 0.09354546354821987,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.0973014910363087,
+          "wm_reward_return": 0.004479721654206514
+        }
+      },
+      "flow_time": 0.012894868850708008,
+      "goal_id": 4,
+      "hybrid_contrast": {
+        "model_delta": 0.000714355799919672,
+        "ratio": 1.0787056814829956,
+        "sim_delta": 0.0007705796599736803
+      },
+      "prefix_actions_sha256": "09f7b150cce0889ece5d28d55a7b93c9d1fa0a91ac99f4a60f13e7108eeed5c6",
+      "prefix_shortened_at_episode_end": false,
+      "prefix_steps": 26,
+      "raw_gradient_norm": 0.01088284607976675,
+      "reference_actions": [
+        [
+          0.9167736172676086,
+          0.8670159578323364
+        ],
+        [
+          0.2808627784252167,
+          0.15912213921546936
+        ],
+        [
+          0.26898854970932007,
+          0.44707345962524414
+        ],
+        [
+          0.7960495948791504,
+          -0.656781792640686
+        ]
+      ],
+      "reference_policy_seed": 16884901896,
+      "requested_prefix_steps": 26,
+      "reset_seed": 4000000008,
+      "reward_contrast": {
+        "model_delta": 9.50600951910019e-06,
+        "ratio": 0.0,
+        "sim_delta": 0.0
+      },
+      "status": "measured"
+    },
+    {
+      "base_clipped_coordinates": 0,
+      "branches": {
+        "base": {
+          "actions": [
+            [
+              -0.41388824582099915,
+              -0.3355364501476288
+            ],
+            [
+              -0.6227989792823792,
+              -0.14278718829154968
+            ],
+            [
+              0.22195851802825928,
+              0.2641834020614624
+            ],
+            [
+              -0.13281306624412537,
+              -0.015509746968746185
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.0,
+          "sim_hybrid_return": 0.021397715267558487,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.025774558263138216,
+          "wm_reward_return": 0.004770889412611723
+        },
+        "gradient": {
+          "actions": [
+            [
+              -0.4319539964199066,
+              -0.31897419691085815
+            ],
+            [
+              -0.6418021321296692,
+              -0.12586387991905212
+            ],
+            [
+              0.2047700136899948,
+              0.2819312810897827
+            ],
+            [
+              -0.1513434797525406,
+              0.0017527565360069275
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.05000000074505806,
+          "sim_hybrid_return": 0.021727028426987975,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.026089149005418866,
+          "wm_reward_return": 0.004780776333063841
+        },
+        "random": {
+          "actions": [
+            [
+              -0.43764132261276245,
+              -0.3404218554496765
+            ],
+            [
+              -0.5925226211547852,
+              -0.15708790719509125
+            ],
+            [
+              0.2172519713640213,
+              0.27714625000953674
+            ],
+            [
+              -0.14768235385417938,
+              -0.03498980402946472
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.04999999701976776,
+          "sim_hybrid_return": 0.02136866501270251,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.025747277727138026,
+          "wm_reward_return": 0.004770495928823948
+        }
+      },
+      "flow_time": 0.517216145992279,
+      "goal_id": 5,
+      "hybrid_contrast": {
+        "model_delta": 0.0003418712782808399,
+        "ratio": 1.0482407767261344,
+        "sim_delta": 0.000358363414285464
+      },
+      "prefix_actions_sha256": "8dcfeed4c8a69143db88bf5ef7433595c1f199511db949e375f60ba1c51ffc8a",
+      "prefix_shortened_at_episode_end": false,
+      "prefix_steps": 55,
+      "raw_gradient_norm": 0.006280201021581888,
+      "reference_actions": [
+        [
+          -0.8218717575073242,
+          -0.2571568787097931
+        ],
+        [
+          -0.6522036790847778,
+          -0.2742319405078888
+        ],
+        [
+          -0.03230661898851395,
+          0.8931261897087097
+        ],
+        [
+          -0.01618712954223156,
+          0.046458128839731216
+        ]
+      ],
+      "reference_policy_seed": 16884901897,
+      "requested_prefix_steps": 55,
+      "reset_seed": 4000000009,
+      "reward_contrast": {
+        "model_delta": 1.028040423989296e-05,
+        "ratio": 0.0,
+        "sim_delta": 0.0
+      },
+      "status": "measured"
+    },
+    {
+      "base_clipped_coordinates": 0,
+      "branches": {
+        "base": {
+          "actions": [
+            [
+              -0.8866358399391174,
+              0.5831968784332275
+            ],
+            [
+              -0.9811482429504395,
+              -0.8992804884910583
+            ],
+            [
+              0.42780229449272156,
+              0.024558231234550476
+            ],
+            [
+              -0.5242232084274292,
+              0.5443989038467407
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.0,
+          "sim_hybrid_return": 0.06890622400964878,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.08003241292766212,
+          "wm_reward_return": 0.010634839534759521
+        },
+        "gradient": {
+          "actions": [
+            [
+              -0.8708328008651733,
+              0.6016442775726318
+            ],
+            [
+              -0.9651708602905273,
+              -0.883097231388092
+            ],
+            [
+              0.4474369287490845,
+              0.04258377104997635
+            ],
+            [
+              -0.506537139415741,
+              0.5636225342750549
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.050000011920928955,
+          "sim_hybrid_return": 0.06925664494541085,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.08032153265790239,
+          "wm_reward_return": 0.010608464479446411
+        },
+        "random": {
+          "actions": [
+            [
+              -0.8971736431121826,
+              0.6034308671951294
+            ],
+            [
+              -0.9876481294631958,
+              -0.9067294597625732
+            ],
+            [
+              0.4483203887939453,
+              0.039357151836156845
+            ],
+            [
+              -0.5162804126739502,
+              0.5787313580513
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.05000000819563866,
+          "sim_hybrid_return": 0.0690779919614949,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.08020007321188688,
+          "wm_reward_return": 0.010647565126419067
+        }
+      },
+      "flow_time": 0.8965405821800232,
+      "goal_id": 1,
+      "hybrid_contrast": {
+        "model_delta": 0.00012145944601550662,
+        "ratio": 1.4708858781814433,
+        "sim_delta": 0.00017865298391595008
+      },
+      "prefix_actions_sha256": "1cc1302839e0299e0f7469b71d158a520a771c93cfda99ba927cb7d4ce4c1e38",
+      "prefix_shortened_at_episode_end": false,
+      "prefix_steps": 71,
+      "raw_gradient_norm": 0.005768194328993559,
+      "reference_actions": [
+        [
+          -0.8627581000328064,
+          0.49647679924964905
+        ],
+        [
+          -0.9280718564987183,
+          -0.9243375658988953
+        ],
+        [
+          0.44152992963790894,
+          -0.05677272006869316
+        ],
+        [
+          -0.08501186966896057,
+          0.39381125569343567
+        ]
+      ],
+      "reference_policy_seed": 16884901898,
+      "requested_prefix_steps": 71,
+      "reset_seed": 4000000010,
+      "reward_contrast": {
+        "model_delta": -3.910064697265625e-05,
+        "ratio": -0.0,
+        "sim_delta": 0.0
+      },
+      "status": "measured"
+    },
+    {
+      "base_clipped_coordinates": 2,
+      "branches": {
+        "base": {
+          "actions": [
+            [
+              1.0,
+              0.6881847381591797
+            ],
+            [
+              -0.3142023980617523,
+              -0.44228294491767883
+            ],
+            [
+              -0.08560159057378769,
+              -0.15452688932418823
+            ],
+            [
+              0.690765380859375,
+              1.0
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.0,
+          "sim_hybrid_return": 0.01666534000474496,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.032354755235235635,
+          "wm_reward_return": 0.015398086048662663
+        },
+        "gradient": {
+          "actions": [
+            [
+              1.0,
+              0.6676262617111206
+            ],
+            [
+              -0.3090622127056122,
+              -0.4678589105606079
+            ],
+            [
+              -0.07867112755775452,
+              -0.17956797778606415
+            ],
+            [
+              0.7023452520370483,
+              0.9787458181381226
+            ]
+          ],
+          "clipped_coordinates": 1,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.0486222542822361,
+          "sim_hybrid_return": 0.016794382467818857,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.03244661411516843,
+          "wm_reward_return": 0.015387453138828278
+        },
+        "random": {
+          "actions": [
+            [
+              0.9928162097930908,
+              0.6817889213562012
+            ],
+            [
+              -0.33490440249443054,
+              -0.436660498380661
+            ],
+            [
+              -0.08334999531507492,
+              -0.11394791305065155
+            ],
+            [
+              0.6999593377113342,
+              1.0
+            ]
+          ],
+          "clipped_coordinates": 1,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.04784297198057175,
+          "sim_hybrid_return": 0.016606131949593497,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.0323124501276599,
+          "wm_reward_return": 0.015402738004922867
+        }
+      },
+      "flow_time": 0.8984575271606445,
+      "goal_id": 2,
+      "hybrid_contrast": {
+        "model_delta": 0.00013416398750852598,
+        "ratio": 1.4031374716959442,
+        "sim_delta": 0.00018825051822535938
+      },
+      "prefix_actions_sha256": "f9253e17d191e3146dce2047ea89e7223507a34d03a4612af98bcd69d2d8e086",
+      "prefix_shortened_at_episode_end": false,
+      "prefix_steps": 50,
+      "raw_gradient_norm": 0.0019389851950109005,
+      "reference_actions": [
+        [
+          0.9565772414207458,
+          0.6625407338142395
+        ],
+        [
+          -0.3462263345718384,
+          -0.39312487840652466
+        ],
+        [
+          -0.0048042056150734425,
+          -0.31873562932014465
+        ],
+        [
+          0.5030167698860168,
+          0.9264821410179138
+        ]
+      ],
+      "reference_policy_seed": 16884901899,
+      "requested_prefix_steps": 50,
+      "reset_seed": 4000000011,
+      "reward_contrast": {
+        "model_delta": -1.5284866094589233e-05,
+        "ratio": -0.0,
+        "sim_delta": 0.0
+      },
+      "status": "measured"
+    },
+    {
+      "base_clipped_coordinates": 0,
+      "branches": {
+        "base": {
+          "actions": [
+            [
+              0.525565505027771,
+              -0.12368734925985336
+            ],
+            [
+              0.11808741092681885,
+              -0.08384086191654205
+            ],
+            [
+              0.29647296667099,
+              -0.029739201068878174
+            ],
+            [
+              0.2337595671415329,
+              0.09171193838119507
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.0,
+          "sim_hybrid_return": 0.21596584981556832,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.21716860906973554,
+          "wm_reward_return": 0.0008572193910367787
+        },
+        "gradient": {
+          "actions": [
+            [
+              0.5024765729904175,
+              -0.1337479203939438
+            ],
+            [
+              0.09503661096096039,
+              -0.09381131082773209
+            ],
+            [
+              0.2735942602157593,
+              -0.0395842082798481
+            ],
+            [
+              0.21095886826515198,
+              0.08198019862174988
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.050000011920928955,
+          "sim_hybrid_return": 0.21767924944922937,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.2188416675786188,
+          "wm_reward_return": 0.0008481114055030048
+        },
+        "random": {
+          "actions": [
+            [
+              0.5488871335983276,
+              -0.11831026524305344
+            ],
+            [
+              0.10564970225095749,
+              -0.05957021564245224
+            ],
+            [
+              0.30393508076667786,
+              -0.045931823551654816
+            ],
+            [
+              0.20574001967906952,
+              0.10068126022815704
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.05000000074505806,
+          "sim_hybrid_return": 0.21596743866912288,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.21716364027654825,
+          "wm_reward_return": 0.0008576183463446796
+        }
+      },
+      "flow_time": 0.45653384923934937,
+      "goal_id": 3,
+      "hybrid_contrast": {
+        "model_delta": 0.0016780273020705616,
+        "ratio": 1.0201328536158139,
+        "sim_delta": 0.0017118107801064875
+      },
+      "prefix_actions_sha256": "f0e8a50ad29c623f53b2453ae68e72eff05f803aeade915428681873f165d811",
+      "prefix_shortened_at_episode_end": false,
+      "prefix_steps": 92,
+      "raw_gradient_norm": 0.03339966759085655,
+      "reference_actions": [
+        [
+          0.4651741087436676,
+          0.317691832780838
+        ],
+        [
+          -0.9686575531959534,
+          -0.050001151859760284
+        ],
+        [
+          -0.19263270497322083,
+          -0.22090011835098267
+        ],
+        [
+          0.4503050446510315,
+          0.5655491948127747
+        ]
+      ],
+      "reference_policy_seed": 16884901900,
+      "requested_prefix_steps": 92,
+      "reset_seed": 4000000012,
+      "reward_contrast": {
+        "model_delta": -9.506940841674805e-06,
+        "ratio": -0.0,
+        "sim_delta": 0.0
+      },
+      "status": "measured"
+    },
+    {
+      "base_clipped_coordinates": 0,
+      "branches": {
+        "base": {
+          "actions": [
+            [
+              0.008647821843624115,
+              -0.10981065034866333
+            ],
+            [
+              -0.0295102596282959,
+              0.029075652360916138
+            ],
+            [
+              0.059906840324401855,
+              0.017959117889404297
+            ],
+            [
+              -0.04804086685180664,
+              0.025819450616836548
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.0,
+          "sim_hybrid_return": 0.04001914512942809,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.04631846237108107,
+          "wm_reward_return": 0.006312278565019369
+        },
+        "gradient": {
+          "actions": [
+            [
+              -0.010193662717938423,
+              -0.1257222443819046
+            ],
+            [
+              -0.04897225648164749,
+              0.013628577813506126
+            ],
+            [
+              0.04023056477308273,
+              0.002627350389957428
+            ],
+            [
+              -0.06856874376535416,
+              0.010626488365232944
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.05000000819563866,
+          "sim_hybrid_return": 0.040262597573177995,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.04653726966149002,
+          "wm_reward_return": 0.006317431572824717
+        },
+        "random": {
+          "actions": [
+            [
+              -0.0011844299733638763,
+              -0.08999955654144287
+            ],
+            [
+              -0.03511291742324829,
+              0.044152241200208664
+            ],
+            [
+              0.06294361501932144,
+              0.003408358432352543
+            ],
+            [
+              -0.009644050151109695,
+              0.03336215019226074
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.05000000447034836,
+          "sim_hybrid_return": 0.039927288638679385,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.04623210540532369,
+          "wm_reward_return": 0.006306745577603579
+        }
+      },
+      "flow_time": 0.20813322067260742,
+      "goal_id": 4,
+      "hybrid_contrast": {
+        "model_delta": 0.0003051642561663348,
+        "ratio": 1.098781812493283,
+        "sim_delta": 0.0003353089344986099
+      },
+      "prefix_actions_sha256": "5612f60fe8c99fd89a5ff89a22b3b5b1c90c542b21e08560cfe304dba8dc6a3f",
+      "prefix_shortened_at_episode_end": false,
+      "prefix_steps": 53,
+      "raw_gradient_norm": 0.004360945895314217,
+      "reference_actions": [
+        [
+          -0.1906892955303192,
+          0.6063448190689087
+        ],
+        [
+          -0.5507734417915344,
+          -0.7551983594894409
+        ],
+        [
+          -0.5502479672431946,
+          0.9191503524780273
+        ],
+        [
+          0.26863929629325867,
+          0.2827867269515991
+        ]
+      ],
+      "reference_policy_seed": 16884901901,
+      "requested_prefix_steps": 53,
+      "reset_seed": 4000000013,
+      "reward_contrast": {
+        "model_delta": 1.0685995221138e-05,
+        "ratio": 0.0,
+        "sim_delta": 0.0
+      },
+      "status": "measured"
+    },
+    {
+      "base_clipped_coordinates": 0,
+      "branches": {
+        "base": {
+          "actions": [
+            [
+              0.19592905044555664,
+              -0.1270047426223755
+            ],
+            [
+              0.05837300419807434,
+              -0.039484117180109024
+            ],
+            [
+              0.018159091472625732,
+              -0.04408358410000801
+            ],
+            [
+              -0.35430383682250977,
+              -0.010306401178240776
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.0,
+          "sim_hybrid_return": 0.027247841849018687,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.029752599659391362,
+          "wm_reward_return": 0.0029424261301755905
+        },
+        "gradient": {
+          "actions": [
+            [
+              0.17810329794883728,
+              -0.11071136593818665
+            ],
+            [
+              0.03986944258213043,
+              -0.023078925907611847
+            ],
+            [
+              -0.0007983334362506866,
+              -0.027677251026034355
+            ],
+            [
+              -0.3744673728942871,
+              0.006129419431090355
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.04999999701976776,
+          "sim_hybrid_return": 0.02763956224170277,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.030130275869876388,
+          "wm_reward_return": 0.0029472585301846266
+        },
+        "random": {
+          "actions": [
+            [
+              0.19561409950256348,
+              -0.10232504457235336
+            ],
+            [
+              0.04955423250794411,
+              -0.020203782245516777
+            ],
+            [
+              0.03675643354654312,
+              -0.07588934898376465
+            ],
+            [
+              -0.3535568416118622,
+              -0.0011803023517131805
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.05000000074505806,
+          "sim_hybrid_return": 0.027272592537330016,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.02977501467921458,
+          "wm_reward_return": 0.0029414037708193064
+        }
+      },
+      "flow_time": 0.38722509145736694,
+      "goal_id": 5,
+      "hybrid_contrast": {
+        "model_delta": 0.00035526119066180833,
+        "ratio": 1.0329574803516617,
+        "sim_delta": 0.0003669697043727528
+      },
+      "prefix_actions_sha256": "7c1ed14e75edef3f04cc871ab08cf7ee31dc4afb6233dab118427a6dbadb9d02",
+      "prefix_shortened_at_episode_end": false,
+      "prefix_steps": 65,
+      "raw_gradient_norm": 0.0075336964800953865,
+      "reference_actions": [
+        [
+          0.7097158432006836,
+          0.44815945625305176
+        ],
+        [
+          -0.4104543924331665,
+          0.6082425713539124
+        ],
+        [
+          0.9982176423072815,
+          -0.138509601354599
+        ],
+        [
+          -0.8727919459342957,
+          0.25550270080566406
+        ]
+      ],
+      "reference_policy_seed": 16884901902,
+      "requested_prefix_steps": 65,
+      "reset_seed": 4000000014,
+      "reward_contrast": {
+        "model_delta": 5.854759365320206e-06,
+        "ratio": 0.0,
+        "sim_delta": 0.0
+      },
+      "status": "measured"
+    },
+    {
+      "base_clipped_coordinates": 0,
+      "branches": {
+        "base": {
+          "actions": [
+            [
+              -0.06146283447742462,
+              -0.37985721230506897
+            ],
+            [
+              0.6918925642967224,
+              -0.6601680517196655
+            ],
+            [
+              0.8456850051879883,
+              0.13003820180892944
+            ],
+            [
+              -0.2769143879413605,
+              0.528925895690918
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.0,
+          "sim_hybrid_return": 0.020358868062541634,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.03588657631097196,
+          "wm_reward_return": 0.015261340886354446
+        },
+        "gradient": {
+          "actions": [
+            [
+              -0.06939759105443954,
+              -0.35710570216178894
+            ],
+            [
+              0.6869210004806519,
+              -0.6375440359115601
+            ],
+            [
+              0.8417145013809204,
+              0.15496978163719177
+            ],
+            [
+              -0.2841112017631531,
+              0.5552641153335571
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.049999985843896866,
+          "sim_hybrid_return": 0.020560106742875853,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.03605350250439188,
+          "wm_reward_return": 0.015264722518622875
+        },
+        "random": {
+          "actions": [
+            [
+              -0.08002185821533203,
+              -0.3763144314289093
+            ],
+            [
+              0.6795467734336853,
+              -0.6993141770362854
+            ],
+            [
+              0.8454477190971375,
+              0.1209065318107605
+            ],
+            [
+              -0.29461392760276794,
+              0.5210863947868347
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.050000015646219254,
+          "sim_hybrid_return": 0.020264955724119262,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.035826598622252494,
+          "wm_reward_return": 0.015278385020792484
+        }
+      },
+      "flow_time": 0.7043240666389465,
+      "goal_id": 1,
+      "hybrid_contrast": {
+        "model_delta": 0.0002269038821393829,
+        "ratio": 1.3007755353224173,
+        "sim_delta": 0.00029515101875659047
+      },
+      "prefix_actions_sha256": "eec04ee82fd986af2fad3ff65d0f19f19a6de0e1a0ba26aee8f7c2b60b00dd67",
+      "prefix_shortened_at_episode_end": false,
+      "prefix_steps": 33,
+      "raw_gradient_norm": 0.0033403916750103235,
+      "reference_actions": [
+        [
+          -0.14968915283679962,
+          -0.19746612012386322
+        ],
+        [
+          0.13174548745155334,
+          -0.5135149359703064
+        ],
+        [
+          0.8979350328445435,
+          0.5165651440620422
+        ],
+        [
+          -0.1024523451924324,
+          0.9773057699203491
+        ]
+      ],
+      "reference_policy_seed": 16884901903,
+      "requested_prefix_steps": 33,
+      "reset_seed": 4000000015,
+      "reward_contrast": {
+        "model_delta": -1.366250216960907e-05,
+        "ratio": -0.0,
+        "sim_delta": 0.0
+      },
+      "status": "measured"
+    },
+    {
+      "base_clipped_coordinates": 0,
+      "branches": {
+        "base": {
+          "actions": [
+            [
+              0.7183573246002197,
+              -0.7777117490768433
+            ],
+            [
+              -0.6050941944122314,
+              -0.7108141183853149
+            ],
+            [
+              0.5543640851974487,
+              -0.7008175849914551
+            ],
+            [
+              0.6666203737258911,
+              -0.687686562538147
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.0,
+          "sim_hybrid_return": 0.014601321723252245,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.029938215468984834,
+          "wm_reward_return": 0.016242513433098793
+        },
+        "gradient": {
+          "actions": [
+            [
+              0.7264317274093628,
+              -0.8010842204093933
+            ],
+            [
+              -0.6015968918800354,
+              -0.7343766093254089
+            ],
+            [
+              0.5625782608985901,
+              -0.7248181700706482
+            ],
+            [
+              0.6756514310836792,
+              -0.7121006846427917
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.05000000819563866,
+          "sim_hybrid_return": 0.014764678413206403,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.030068412907778105,
+          "wm_reward_return": 0.016245851293206215
+        },
+        "random": {
+          "actions": [
+            [
+              0.6844261288642883,
+              -0.7835296988487244
+            ],
+            [
+              -0.6005051732063293,
+              -0.7303383350372314
+            ],
+            [
+              0.5422554016113281,
+              -0.6906405687332153
+            ],
+            [
+              0.6749759912490845,
+              -0.712029218673706
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.05000001937150955,
+          "sim_hybrid_return": 0.014640952705016991,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.02997296171797135,
+          "wm_reward_return": 0.016246847808361053
+        }
+      },
+      "flow_time": 0.7401223182678223,
+      "goal_id": 2,
+      "hybrid_contrast": {
+        "model_delta": 9.545118980675699e-05,
+        "ratio": 1.2962196536250297,
+        "sim_delta": 0.0001237257081894115
+      },
+      "prefix_actions_sha256": "27dcd2cbb0730a9340a1771bf92ca34f41490e2223ded8597925707b7e712c24",
+      "prefix_shortened_at_episode_end": false,
+      "prefix_steps": 57,
+      "raw_gradient_norm": 0.0025956090539693832,
+      "reference_actions": [
+        [
+          0.957690417766571,
+          -0.14313551783561707
+        ],
+        [
+          -0.6950253248214722,
+          -0.6108899116516113
+        ],
+        [
+          0.7268913984298706,
+          -0.7480389475822449
+        ],
+        [
+          0.7855139374732971,
+          -0.3975812494754791
+        ]
+      ],
+      "reference_policy_seed": 16884901904,
+      "requested_prefix_steps": 57,
+      "reset_seed": 4000000016,
+      "reward_contrast": {
+        "model_delta": -9.96515154838562e-07,
+        "ratio": -0.0,
+        "sim_delta": 0.0
+      },
+      "status": "measured"
+    },
+    {
+      "base_clipped_coordinates": 0,
+      "branches": {
+        "base": {
+          "actions": [
+            [
+              0.7186844348907471,
+              0.9162775874137878
+            ],
+            [
+              -0.3938279449939728,
+              -0.956912636756897
+            ],
+            [
+              -0.3279467225074768,
+              0.6742962598800659
+            ],
+            [
+              -0.708294153213501,
+              -0.9527998566627502
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.0,
+          "sim_hybrid_return": 0.33779587678941964,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.33836650243866295,
+          "wm_reward_return": 0.0010795168345794082
+        },
+        "gradient": {
+          "actions": [
+            [
+              0.7023794651031494,
+              0.8982381224632263
+            ],
+            [
+              -0.41107773780822754,
+              -0.9758336544036865
+            ],
+            [
+              -0.34449252486228943,
+              0.6568563580513
+            ],
+            [
+              -0.7259588837623596,
+              -0.9718579053878784
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.05000000447034836,
+          "sim_hybrid_return": 0.33903435235022217,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.3396505079772773,
+          "wm_reward_return": 0.0010908363619819283
+        },
+        "random": {
+          "actions": [
+            [
+              0.7059008479118347,
+              0.9204573035240173
+            ],
+            [
+              -0.3904449939727783,
+              -0.94492506980896
+            ],
+            [
+              -0.30477386713027954,
+              0.6411937475204468
+            ],
+            [
+              -0.7262709736824036,
+              -0.9672234654426575
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.05000000447034836,
+          "sim_hybrid_return": 0.33811857151495456,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.338692692976245,
+          "wm_reward_return": 0.0010705022141337395
+        }
+      },
+      "flow_time": 0.8112766742706299,
+      "goal_id": 3,
+      "hybrid_contrast": {
+        "model_delta": 0.0009578150010323139,
+        "ratio": 0.9561145255405269,
+        "sim_delta": 0.00091578083526761
+      },
+      "prefix_actions_sha256": "bda34c9978191f75d84779a8bee6089581784540d5c35365fc6aec1bd5195a14",
+      "prefix_shortened_at_episode_end": false,
+      "prefix_steps": 52,
+      "raw_gradient_norm": 0.025643473491072655,
+      "reference_actions": [
+        [
+          0.8529859185218811,
+          0.9874226450920105
+        ],
+        [
+          -0.13795441389083862,
+          -0.9974662661552429
+        ],
+        [
+          -0.3619001805782318,
+          0.6336930394172668
+        ],
+        [
+          -0.4731535315513611,
+          -0.9114636182785034
+        ]
+      ],
+      "reference_policy_seed": 16884901905,
+      "requested_prefix_steps": 52,
+      "reset_seed": 4000000017,
+      "reward_contrast": {
+        "model_delta": 2.0334147848188877e-05,
+        "ratio": 0.0,
+        "sim_delta": 0.0
+      },
+      "status": "measured"
+    },
+    {
+      "base_clipped_coordinates": 0,
+      "branches": {
+        "base": {
+          "actions": [
+            [
+              0.7834835052490234,
+              0.22647500038146973
+            ],
+            [
+              -0.6952863931655884,
+              -0.11678068339824677
+            ],
+            [
+              0.5459148287773132,
+              -0.1687486469745636
+            ],
+            [
+              0.0960732102394104,
+              -0.5693708658218384
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.0,
+          "sim_hybrid_return": 0.03558542065739002,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.04218661462841145,
+          "wm_reward_return": 0.00660420348867774
+        },
+        "gradient": {
+          "actions": [
+            [
+              0.7688256502151489,
+              0.21027708053588867
+            ],
+            [
+              -0.7164982557296753,
+              -0.13396978378295898
+            ],
+            [
+              0.528998076915741,
+              -0.1857863813638687
+            ],
+            [
+              0.07672238349914551,
+              -0.5874388813972473
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.05000002309679985,
+          "sim_hybrid_return": 0.0357822416807127,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.0423635619426338,
+          "wm_reward_return": 0.006608935538679361
+        },
+        "random": {
+          "actions": [
+            [
+              0.7799221873283386,
+              0.21162909269332886
+            ],
+            [
+              -0.7252511382102966,
+              -0.11967557668685913
+            ],
+            [
+              0.5344165563583374,
+              -0.18805906176567078
+            ],
+            [
+              0.07526066899299622,
+              -0.5899229049682617
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.05000000819563866,
+          "sim_hybrid_return": 0.03575828362992916,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.042347642895566855,
+          "wm_reward_return": 0.006613950710743666
+        }
+      },
+      "flow_time": 0.8076216578483582,
+      "goal_id": 4,
+      "hybrid_contrast": {
+        "model_delta": 1.5919047066943748e-05,
+        "ratio": 1.5049927726698538,
+        "sim_delta": 2.3958050783541573e-05
+      },
+      "prefix_actions_sha256": "c300b2173a22661c3e6b9df0d5b78ae8a511024e222b893912d094b7083d59da",
+      "prefix_shortened_at_episode_end": false,
+      "prefix_steps": 15,
+      "raw_gradient_norm": 0.0035262741148471832,
+      "reference_actions": [
+        [
+          0.8368690013885498,
+          0.4225641191005707
+        ],
+        [
+          -0.7376425266265869,
+          -0.1835416704416275
+        ],
+        [
+          0.7004492878913879,
+          0.026945045217871666
+        ],
+        [
+          0.17093047499656677,
+          -0.6939965486526489
+        ]
+      ],
+      "reference_policy_seed": 16884901906,
+      "requested_prefix_steps": 15,
+      "reset_seed": 4000000018,
+      "reward_contrast": {
+        "model_delta": -5.015172064304352e-06,
+        "ratio": -0.0,
+        "sim_delta": 0.0
+      },
+      "status": "measured"
+    },
+    {
+      "base_clipped_coordinates": 1,
+      "branches": {
+        "base": {
+          "actions": [
+            [
+              0.9131938815116882,
+              0.7140116095542908
+            ],
+            [
+              0.8454173803329468,
+              -0.41381344199180603
+            ],
+            [
+              0.6063829660415649,
+              -0.2571221590042114
+            ],
+            [
+              1.0,
+              0.5726609230041504
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.0,
+          "sim_hybrid_return": 0.0043906156365608184,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.010653650467023976,
+          "wm_reward_return": 0.006133042275905609
+        },
+        "gradient": {
+          "actions": [
+            [
+              0.9010710120201111,
+              0.7364038228988647
+            ],
+            [
+              0.8323734998703003,
+              -0.3936289846897125
+            ],
+            [
+              0.5921583771705627,
+              -0.23677007853984833
+            ],
+            [
+              0.986531674861908,
+              0.5944812893867493
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.05000000819563866,
+          "sim_hybrid_return": 0.004682451623309255,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.010913280388905853,
+          "wm_reward_return": 0.006128183100372553
+        },
+        "random": {
+          "actions": [
+            [
+              0.9174299836158752,
+              0.701077938079834
+            ],
+            [
+              0.8595147132873535,
+              -0.39623478055000305
+            ],
+            [
+              0.5955226421356201,
+              -0.29372167587280273
+            ],
+            [
+              1.0,
+              0.5838356018066406
+            ]
+          ],
+          "clipped_coordinates": 1,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.047700244933366776,
+          "sim_hybrid_return": 0.004328628876938349,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.01060035948437544,
+          "wm_reward_return": 0.006135914940387011
+        }
+      },
+      "flow_time": 0.9275915026664734,
+      "goal_id": 5,
+      "hybrid_contrast": {
+        "model_delta": 0.00031292090453041363,
+        "ratio": 1.1307098415232797,
+        "sim_delta": 0.00035382274637090535
+      },
+      "prefix_actions_sha256": "12c3bcee1cccb9f720b0a048a8983eddb5bf4ef29a0241a16dcea6ffbd13ea4d",
+      "prefix_shortened_at_episode_end": false,
+      "prefix_steps": 53,
+      "raw_gradient_norm": 0.005181408487260342,
+      "reference_actions": [
+        [
+          0.9164751172065735,
+          0.6327196359634399
+        ],
+        [
+          0.8011834025382996,
+          -0.5099830627441406
+        ],
+        [
+          0.5475171804428101,
+          -0.36786726117134094
+        ],
+        [
+          0.8897740840911865,
+          0.5171838998794556
+        ]
+      ],
+      "reference_policy_seed": 16884901907,
+      "requested_prefix_steps": 53,
+      "reset_seed": 4000000019,
+      "reward_contrast": {
+        "model_delta": -7.731840014457703e-06,
+        "ratio": -0.0,
+        "sim_delta": 0.0
+      },
+      "status": "measured"
+    },
+    {
+      "base_clipped_coordinates": 0,
+      "branches": {
+        "base": {
+          "actions": [
+            [
+              -0.787831723690033,
+              0.8631912469863892
+            ],
+            [
+              0.3900761008262634,
+              0.3978195786476135
+            ],
+            [
+              -0.2757609188556671,
+              0.22279053926467896
+            ],
+            [
+              0.06770575046539307,
+              -0.22931773960590363
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.0,
+          "sim_hybrid_return": 0.06571509752925753,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.07812929685557819,
+          "wm_reward_return": 0.012647596187889576
+        },
+        "gradient": {
+          "actions": [
+            [
+              -0.7781806588172913,
+              0.885686993598938
+            ],
+            [
+              0.4033423364162445,
+              0.41968125104904175
+            ],
+            [
+              -0.2639580965042114,
+              0.244676873087883
+            ],
+            [
+              0.08081529289484024,
+              -0.20794732868671417
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.05000000074505806,
+          "sim_hybrid_return": 0.0659943063349834,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.07835987166406043,
+          "wm_reward_return": 0.012637323699891567
+        },
+        "random": {
+          "actions": [
+            [
+              -0.7982202172279358,
+              0.8802620768547058
+            ],
+            [
+              0.3628906011581421,
+              0.38552072644233704
+            ],
+            [
+              -0.29125475883483887,
+              0.2304202914237976
+            ],
+            [
+              0.04202161729335785,
+              -0.24520501494407654
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.04999999329447746,
+          "sim_hybrid_return": 0.0655767169730515,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.07803392879685946,
+          "wm_reward_return": 0.012670318596065044
+        }
+      },
+      "flow_time": 0.775027871131897,
+      "goal_id": 1,
+      "hybrid_contrast": {
+        "model_delta": 0.00032594286720097343,
+        "ratio": 1.2811734937412487,
+        "sim_delta": 0.000417589361931911
+      },
+      "prefix_actions_sha256": "d812feb8a87a5e44538298fa5f29e3b040a0aad6521aa97d1d721d66382989db",
+      "prefix_shortened_at_episode_end": false,
+      "prefix_steps": 62,
+      "raw_gradient_norm": 0.004604158457368612,
+      "reference_actions": [
+        [
+          -0.9092735052108765,
+          0.6782141923904419
+        ],
+        [
+          0.42259204387664795,
+          0.20406341552734375
+        ],
+        [
+          -0.6081787347793579,
+          0.4970341920852661
+        ],
+        [
+          0.09574317187070847,
+          -0.2591959834098816
+        ]
+      ],
+      "reference_policy_seed": 16884901908,
+      "requested_prefix_steps": 62,
+      "reset_seed": 4000000020,
+      "reward_contrast": {
+        "model_delta": -3.299489617347717e-05,
+        "ratio": -0.0,
+        "sim_delta": 0.0
+      },
+      "status": "measured"
+    },
+    {
+      "base_clipped_coordinates": 0,
+      "branches": {
+        "base": {
+          "actions": [
+            [
+              -0.09168492257595062,
+              -0.04022645950317383
+            ],
+            [
+              0.1296861171722412,
+              -0.13621076941490173
+            ],
+            [
+              0.018364831805229187,
+              -0.09335833787918091
+            ],
+            [
+              0.2537781000137329,
+              0.05008339881896973
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.0,
+          "sim_hybrid_return": 0.017413901160391362,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.032685615030945636,
+          "wm_reward_return": 0.015183052979409695
+        },
+        "gradient": {
+          "actions": [
+            [
+              -0.08550189435482025,
+              -0.0629597008228302
+            ],
+            [
+              0.13757099211215973,
+              -0.1599123328924179
+            ],
+            [
+              0.02623865008354187,
+              -0.1174793466925621
+            ],
+            [
+              0.26338091492652893,
+              0.02589660882949829
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.05000000447034836,
+          "sim_hybrid_return": 0.017553534191246275,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.032787494933620244,
+          "wm_reward_return": 0.015174108557403088
+        },
+        "random": {
+          "actions": [
+            [
+              -0.09664172679185867,
+              -0.023041430860757828
+            ],
+            [
+              0.11493416875600815,
+              -0.10856963694095612
+            ],
+            [
+              0.024393294006586075,
+              -0.06191892549395561
+            ],
+            [
+              0.26233145594596863,
+              0.040057744830846786
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.05000000074505806,
+          "sim_hybrid_return": 0.017326798705559893,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.03262164163703946,
+          "wm_reward_return": 0.015188169665634632
+        }
+      },
+      "flow_time": 0.14511573314666748,
+      "goal_id": 2,
+      "hybrid_contrast": {
+        "model_delta": 0.0001658532965807813,
+        "ratio": 1.3670845883726366,
+        "sim_delta": 0.00022673548568638222
+      },
+      "prefix_actions_sha256": "ce33d25a6773c0a20a686bed19f36ca04964e0bb73650007f285a51aa23f0278",
+      "prefix_shortened_at_episode_end": false,
+      "prefix_steps": 59,
+      "raw_gradient_norm": 0.0020321886986494064,
+      "reference_actions": [
+        [
+          -0.9303924441337585,
+          -0.5378572344779968
+        ],
+        [
+          -0.8215177059173584,
+          0.7760390639305115
+        ],
+        [
+          -0.15121467411518097,
+          -0.2832648456096649
+        ],
+        [
+          -0.16904990375041962,
+          0.5899022221565247
+        ]
+      ],
+      "reference_policy_seed": 16884901909,
+      "requested_prefix_steps": 59,
+      "reset_seed": 4000000021,
+      "reward_contrast": {
+        "model_delta": -1.4061108231544495e-05,
+        "ratio": -0.0,
+        "sim_delta": 0.0
+      },
+      "status": "measured"
+    },
+    {
+      "base_clipped_coordinates": 0,
+      "branches": {
+        "base": {
+          "actions": [
+            [
+              0.11825750768184662,
+              -0.18626844882965088
+            ],
+            [
+              0.06448215246200562,
+              -0.2729562520980835
+            ],
+            [
+              0.06987768411636353,
+              -0.2706007957458496
+            ],
+            [
+              0.16185514628887177,
+              -0.26343202590942383
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.0,
+          "sim_hybrid_return": 0.25573322249107894,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.25618272425201893,
+          "wm_reward_return": 0.0002853488549590111
+        },
+        "gradient": {
+          "actions": [
+            [
+              0.09511356055736542,
+              -0.19613173604011536
+            ],
+            [
+              0.041374705731868744,
+              -0.28274697065353394
+            ],
+            [
+              0.04686447232961655,
+              -0.28027448058128357
+            ],
+            [
+              0.13898035883903503,
+              -0.27296182513237
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.05000000074505806,
+          "sim_hybrid_return": 0.25750406419063654,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.2579034699242178,
+          "wm_reward_return": 0.0002847506257239729
+        },
+        "random": {
+          "actions": [
+            [
+              0.10907336324453354,
+              -0.20152580738067627
+            ],
+            [
+              0.0886540338397026,
+              -0.26367515325546265
+            ],
+            [
+              0.06165443733334541,
+              -0.24739651381969452
+            ],
+            [
+              0.18943165242671967,
+              -0.2513522207736969
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.05000000074505806,
+          "sim_hybrid_return": 0.25497349284006354,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.25544961086904117,
+          "wm_reward_return": 0.00028863330953754485
+        }
+      },
+      "flow_time": 0.16482526063919067,
+      "goal_id": 3,
+      "hybrid_contrast": {
+        "model_delta": 0.0024538590551766437,
+        "ratio": 1.031261899592204,
+        "sim_delta": 0.0025305713505729965
+      },
+      "prefix_actions_sha256": "62640d047569da0caaed339315f101c2304fc6b0bcf64fdd12c7bb2b4a61eb48",
+      "prefix_shortened_at_episode_end": false,
+      "prefix_steps": 84,
+      "raw_gradient_norm": 0.03437243774533272,
+      "reference_actions": [
+        [
+          0.3689514994621277,
+          -0.08213730901479721
+        ],
+        [
+          0.15294042229652405,
+          -0.28428760170936584
+        ],
+        [
+          0.7982778549194336,
+          -0.39969170093536377
+        ],
+        [
+          -0.0035266370978206396,
+          0.17026065289974213
+        ]
+      ],
+      "reference_policy_seed": 16884901910,
+      "requested_prefix_steps": 84,
+      "reset_seed": 4000000022,
+      "reward_contrast": {
+        "model_delta": -3.88268381357193e-06,
+        "ratio": -0.0,
+        "sim_delta": 0.0
+      },
+      "status": "measured"
+    },
+    {
+      "base_clipped_coordinates": 0,
+      "branches": {
+        "base": {
+          "actions": [
+            [
+              -0.39054667949676514,
+              -0.785812258720398
+            ],
+            [
+              -0.5528575778007507,
+              -0.011670336127281189
+            ],
+            [
+              0.19469016790390015,
+              -0.19088299572467804
+            ],
+            [
+              -0.12946215271949768,
+              0.18146133422851562
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.0,
+          "sim_hybrid_return": 0.04352592384932857,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.04907848890259873,
+          "wm_reward_return": 0.00600337004289031
+        },
+        "gradient": {
+          "actions": [
+            [
+              -0.4130641222000122,
+              -0.7979265451431274
+            ],
+            [
+              -0.5761769413948059,
+              -0.022019673138856888
+            ],
+            [
+              0.17313027381896973,
+              -0.20141103863716125
+            ],
+            [
+              -0.15238812565803528,
+              0.17176395654678345
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.05000000819563866,
+          "sim_hybrid_return": 0.04379226437266197,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.049326145107182265,
+          "wm_reward_return": 0.0060174898244440556
+        },
+        "random": {
+          "actions": [
+            [
+              -0.4003181457519531,
+              -0.7786832451820374
+            ],
+            [
+              -0.5510343909263611,
+              -0.02116665430366993
+            ],
+            [
+              0.1563965380191803,
+              -0.16615360975265503
+            ],
+            [
+              -0.14035260677337646,
+              0.17348358035087585
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.04999999701976776,
+          "sim_hybrid_return": 0.04364617572961684,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.04918581130092378,
+          "wm_reward_return": 0.006005699280649424
+        }
+      },
+      "flow_time": 0.6660535931587219,
+      "goal_id": 4,
+      "hybrid_contrast": {
+        "model_delta": 0.00014033380625848302,
+        "ratio": 1.0410081999489396,
+        "sim_delta": 0.00014608864304512664
+      },
+      "prefix_actions_sha256": "afb6d7d337e80e3644345019dee7973d4788d44d698d305d3ff5034fd87e0517",
+      "prefix_shortened_at_episode_end": false,
+      "prefix_steps": 6,
+      "raw_gradient_norm": 0.004931120201945305,
+      "reference_actions": [
+        [
+          -0.6958763003349304,
+          -0.8573905825614929
+        ],
+        [
+          -0.9760120511054993,
+          0.8962202072143555
+        ],
+        [
+          0.1107868179678917,
+          -0.2762622833251953
+        ],
+        [
+          -0.006837611086666584,
+          0.38160082697868347
+        ]
+      ],
+      "reference_policy_seed": 16884901911,
+      "requested_prefix_steps": 6,
+      "reset_seed": 4000000023,
+      "reward_contrast": {
+        "model_delta": 1.1790543794631958e-05,
+        "ratio": 0.0,
+        "sim_delta": 0.0
+      },
+      "status": "measured"
+    },
+    {
+      "base_clipped_coordinates": 0,
+      "branches": {
+        "base": {
+          "actions": [
+            [
+              0.5168890953063965,
+              -0.14383846521377563
+            ],
+            [
+              -0.5635532140731812,
+              -0.16140949726104736
+            ],
+            [
+              -0.21031102538108826,
+              -0.26040297746658325
+            ],
+            [
+              -0.23703894019126892,
+              -0.44949695467948914
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.0,
+          "sim_hybrid_return": -0.027955434558900295,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": -0.019067024650574325,
+          "wm_reward_return": 0.009097251109778881
+        },
+        "gradient": {
+          "actions": [
+            [
+              0.4984447956085205,
+              -0.15280543267726898
+            ],
+            [
+              -0.5884412527084351,
+              -0.170334130525589
+            ],
+            [
+              -0.2343534678220749,
+              -0.26943308115005493
+            ],
+            [
+              -0.26214906573295593,
+              -0.45899638533592224
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.05000001937150955,
+          "sim_hybrid_return": -0.02782389788202563,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": -0.018938522216191644,
+          "wm_reward_return": 0.009111017920076847
+        },
+        "random": {
+          "actions": [
+            [
+              0.5407674908638,
+              -0.11196295917034149
+            ],
+            [
+              -0.5665648579597473,
+              -0.15225620567798615
+            ],
+            [
+              -0.21678447723388672,
+              -0.2663879692554474
+            ],
+            [
+              -0.24081957340240479,
+              -0.4224987328052521
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.050000011920928955,
+          "sim_hybrid_return": -0.027999054672421718,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": -0.01910189453158304,
+          "wm_reward_return": 0.009100041352212429
+        }
+      },
+      "flow_time": 0.10408645868301392,
+      "goal_id": 5,
+      "hybrid_contrast": {
+        "model_delta": 0.00016337231539139546,
+        "ratio": 1.072132631385313,
+        "sim_delta": 0.00017515679039608809
+      },
+      "prefix_actions_sha256": "628d5a88899c48a6a3763e5406e360b1d2623054771398d3d2bd0b5446031120",
+      "prefix_shortened_at_episode_end": false,
+      "prefix_steps": 65,
+      "raw_gradient_norm": 0.002561537316069007,
+      "reference_actions": [
+        [
+          0.09374838322401047,
+          -0.2491467446088791
+        ],
+        [
+          -0.8118484616279602,
+          0.6662079691886902
+        ],
+        [
+          -0.06380042433738708,
+          0.1626269668340683
+        ],
+        [
+          -0.686191201210022,
+          -0.41779592633247375
+        ]
+      ],
+      "reference_policy_seed": 16884901912,
+      "requested_prefix_steps": 65,
+      "reset_seed": 4000000024,
+      "reward_contrast": {
+        "model_delta": 1.097656786441803e-05,
+        "ratio": 0.0,
+        "sim_delta": 0.0
+      },
+      "status": "measured"
+    },
+    {
+      "base_clipped_coordinates": 0,
+      "branches": {
+        "base": {
+          "actions": [
+            [
+              0.3658761978149414,
+              0.29131340980529785
+            ],
+            [
+              0.4416685104370117,
+              0.1699526309967041
+            ],
+            [
+              0.36164170503616333,
+              0.13183853030204773
+            ],
+            [
+              0.4668983519077301,
+              0.23714733123779297
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.0,
+          "sim_hybrid_return": 0.09404970268486015,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.10313330114289217,
+          "wm_reward_return": 0.010053114034235477
+        },
+        "gradient": {
+          "actions": [
+            [
+              0.38265112042427063,
+              0.3092391788959503
+            ],
+            [
+              0.45880332589149475,
+              0.18794645369052887
+            ],
+            [
+              0.37886619567871094,
+              0.1499980241060257
+            ],
+            [
+              0.48453575372695923,
+              0.2556503415107727
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.05000000447034836,
+          "sim_hybrid_return": 0.09452167091754735,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.10353920533745206,
+          "wm_reward_return": 0.010044270195066929
+        },
+        "random": {
+          "actions": [
+            [
+              0.37591132521629333,
+              0.2950412929058075
+            ],
+            [
+              0.4091065227985382,
+              0.15416613221168518
+            ],
+            [
+              0.37149778008461,
+              0.10630780458450317
+            ],
+            [
+              0.48491159081459045,
+              0.23557701706886292
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.05000000074505806,
+          "sim_hybrid_return": 0.09393797478918224,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.10303424682150304,
+          "wm_reward_return": 0.01005241833627224
+        }
+      },
+      "flow_time": 0.012030601501464844,
+      "goal_id": 1,
+      "hybrid_contrast": {
+        "model_delta": 0.0005049585159490194,
+        "ratio": 1.1559288732225972,
+        "sim_delta": 0.0005836961283651049
+      },
+      "prefix_actions_sha256": "a79482204da351567fffc3e0d5b37109ffc901009e3c35c40a86671addb5fcb2",
+      "prefix_shortened_at_episode_end": false,
+      "prefix_steps": 81,
+      "raw_gradient_norm": 0.00809961836785078,
+      "reference_actions": [
+        [
+          0.5458722710609436,
+          -0.44435539841651917
+        ],
+        [
+          0.09291180223226547,
+          -0.09815415740013123
+        ],
+        [
+          0.9869726896286011,
+          -0.3829798102378845
+        ],
+        [
+          -0.22287333011627197,
+          0.26237207651138306
+        ]
+      ],
+      "reference_policy_seed": 16884901913,
+      "requested_prefix_steps": 81,
+      "reset_seed": 4000000025,
+      "reward_contrast": {
+        "model_delta": -8.148141205310822e-06,
+        "ratio": -0.0,
+        "sim_delta": 0.0
+      },
+      "status": "measured"
+    },
+    {
+      "base_clipped_coordinates": 0,
+      "branches": {
+        "base": {
+          "actions": [
+            [
+              -0.5106059312820435,
+              -0.9074132442474365
+            ],
+            [
+              0.6306102275848389,
+              0.6674598455429077
+            ],
+            [
+              0.31383436918258667,
+              0.41052114963531494
+            ],
+            [
+              0.9227796792984009,
+              0.39672166109085083
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.0,
+          "sim_hybrid_return": 0.01652488749761978,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.032634047258177395,
+          "wm_reward_return": 0.015945931896567345
+        },
+        "gradient": {
+          "actions": [
+            [
+              -0.5089737772941589,
+              -0.9342301487922668
+            ],
+            [
+              0.6386111378669739,
+              0.6459962129592896
+            ],
+            [
+              0.32077962160110474,
+              0.38750624656677246
+            ],
+            [
+              0.9334209561347961,
+              0.37300822138786316
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.049999989569187164,
+          "sim_hybrid_return": 0.01665998835949525,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.032732487481983284,
+          "wm_reward_return": 0.015938421711325645
+        },
+        "random": {
+          "actions": [
+            [
+              -0.5197761654853821,
+              -0.8833230137825012
+            ],
+            [
+              0.6454912424087524,
+              0.6760137677192688
+            ],
+            [
+              0.33305829763412476,
+              0.39840275049209595
+            ],
+            [
+              0.9176504611968994,
+              0.3651268482208252
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.05000002682209015,
+          "sim_hybrid_return": 0.01654884196990432,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.03264928358909093,
+          "wm_reward_return": 0.015942366793751717
+        }
+      },
+      "flow_time": 0.9785271286964417,
+      "goal_id": 2,
+      "hybrid_contrast": {
+        "model_delta": 8.320389289235425e-05,
+        "ratio": 1.3358316026718249,
+        "sim_delta": 0.00011114638959092843
+      },
+      "prefix_actions_sha256": "c17398311b1817803f844815feb9b334c7e89b22bebca48f0fde9825d4a8b4f8",
+      "prefix_shortened_at_episode_end": false,
+      "prefix_steps": 93,
+      "raw_gradient_norm": 0.001958543201908469,
+      "reference_actions": [
+        [
+          -0.4884408414363861,
+          -0.954058051109314
+        ],
+        [
+          0.5844510793685913,
+          0.6780120730400085
+        ],
+        [
+          0.3522888422012329,
+          0.424078106880188
+        ],
+        [
+          0.9288107752799988,
+          0.3628276288509369
+        ]
+      ],
+      "reference_policy_seed": 16884901914,
+      "requested_prefix_steps": 93,
+      "reset_seed": 4000000026,
+      "reward_contrast": {
+        "model_delta": -3.945082426071167e-06,
+        "ratio": -0.0,
+        "sim_delta": 0.0
+      },
+      "status": "measured"
+    },
+    {
+      "base_clipped_coordinates": 0,
+      "branches": {
+        "base": {
+          "actions": [
+            [
+              -0.16890139877796173,
+              -0.8179115056991577
+            ],
+            [
+              -0.031295254826545715,
+              -0.8786386251449585
+            ],
+            [
+              0.18363352119922638,
+              -0.44436535239219666
+            ],
+            [
+              0.13815493881702423,
+              -0.7739783525466919
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.0,
+          "sim_hybrid_return": 0.3185882118541467,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.32031276878115683,
+          "wm_reward_return": 0.0014318643370643258
+        },
+        "gradient": {
+          "actions": [
+            [
+              -0.19197005033493042,
+              -0.8286317586898804
+            ],
+            [
+              -0.05422002077102661,
+              -0.8891852498054504
+            ],
+            [
+              0.161146879196167,
+              -0.45422688126564026
+            ],
+            [
+              0.11550543457269669,
+              -0.783990204334259
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.049999989569187164,
+          "sim_hybrid_return": 0.3205724752338731,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.32223844943844465,
+          "wm_reward_return": 0.0014339443296194077
+        },
+        "random": {
+          "actions": [
+            [
+              -0.15851204097270966,
+              -0.8353326916694641
+            ],
+            [
+              -0.0067522842437028885,
+              -0.9015465378761292
+            ],
+            [
+              0.1641971915960312,
+              -0.4274158477783203
+            ],
+            [
+              0.1218976229429245,
+              -0.7796420454978943
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.05000000819563866,
+          "sim_hybrid_return": 0.3188338686532786,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.3205601117408365,
+          "wm_reward_return": 0.001439447863958776
+        }
+      },
+      "flow_time": 0.7735276818275452,
+      "goal_id": 3,
+      "hybrid_contrast": {
+        "model_delta": 0.0016783376976081676,
+        "ratio": 1.03590986669263,
+        "sim_delta": 0.0017386065805944928
+      },
+      "prefix_actions_sha256": "f623b0df4a28ed41f734abe3aab096afdacb7637cdbb13c075ffd78773a856d0",
+      "prefix_shortened_at_episode_end": false,
+      "prefix_steps": 4,
+      "raw_gradient_norm": 0.03843575716018677,
+      "reference_actions": [
+        [
+          -0.103920578956604,
+          -0.4754367172718048
+        ],
+        [
+          -0.07418594509363174,
+          -0.7533122301101685
+        ],
+        [
+          0.5635458827018738,
+          -0.9381641149520874
+        ],
+        [
+          -0.230474054813385,
+          -0.9502962827682495
+        ]
+      ],
+      "reference_policy_seed": 16884901915,
+      "requested_prefix_steps": 4,
+      "reset_seed": 4000000027,
+      "reward_contrast": {
+        "model_delta": -5.503534339368343e-06,
+        "ratio": -0.0,
+        "sim_delta": 0.0
+      },
+      "status": "measured"
+    },
+    {
+      "base_clipped_coordinates": 0,
+      "branches": {
+        "base": {
+          "actions": [
+            [
+              0.06791597604751587,
+              -0.025003015995025635
+            ],
+            [
+              0.08641159534454346,
+              0.09954822063446045
+            ],
+            [
+              0.2967973053455353,
+              0.032958462834358215
+            ],
+            [
+              0.27749475836753845,
+              -0.11035236716270447
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.0,
+          "sim_hybrid_return": 0.041735235794334746,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.045220525841360534,
+          "wm_reward_return": 0.0035505511332303286
+        },
+        "gradient": {
+          "actions": [
+            [
+              0.045879676938056946,
+              -0.03657612204551697
+            ],
+            [
+              0.06408045440912247,
+              0.0883055180311203
+            ],
+            [
+              0.27464964985847473,
+              0.021723341196775436
+            ],
+            [
+              0.25492891669273376,
+              -0.1217287927865982
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.05000000447034836,
+          "sim_hybrid_return": 0.042096961208427694,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.04555242708784666,
+          "wm_reward_return": 0.0035476945340633392
+        },
+        "random": {
+          "actions": [
+            [
+              0.03573226183652878,
+              -0.04625420272350311
+            ],
+            [
+              0.08508864045143127,
+              0.11979880183935165
+            ],
+            [
+              0.29846417903900146,
+              0.014838635921478271
+            ],
+            [
+              0.2938973307609558,
+              -0.10957258939743042
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.04999999701976776,
+          "sim_hybrid_return": 0.04181514367693316,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.045292723761185406,
+          "wm_reward_return": 0.003548874519765377
+        }
+      },
+      "flow_time": 0.15587621927261353,
+      "goal_id": 4,
+      "hybrid_contrast": {
+        "model_delta": 0.0002597033266612536,
+        "ratio": 1.0851517965425366,
+        "sim_delta": 0.0002818175314945326
+      },
+      "prefix_actions_sha256": "35dc2b22c171bb751794aa3c988a9aab2316dcfc2b5a9cbef765d50d4e640876",
+      "prefix_shortened_at_episode_end": false,
+      "prefix_steps": 26,
+      "raw_gradient_norm": 0.006613716948777437,
+      "reference_actions": [
+        [
+          0.3590153157711029,
+          0.04441974684596062
+        ],
+        [
+          -0.6083580255508423,
+          0.21589036285877228
+        ],
+        [
+          0.8985928893089294,
+          0.4500234127044678
+        ],
+        [
+          -0.10923292487859726,
+          0.059015948325395584
+        ]
+      ],
+      "reference_policy_seed": 16884901916,
+      "requested_prefix_steps": 26,
+      "reset_seed": 4000000028,
+      "reward_contrast": {
+        "model_delta": -1.1799857020378113e-06,
+        "ratio": -0.0,
+        "sim_delta": 0.0
+      },
+      "status": "measured"
+    },
+    {
+      "base_clipped_coordinates": 0,
+      "branches": {
+        "base": {
+          "actions": [
+            [
+              0.8628029227256775,
+              -0.2931821048259735
+            ],
+            [
+              -0.86137455701828,
+              -0.009218381717801094
+            ],
+            [
+              -0.3416399359703064,
+              -0.3497292101383209
+            ],
+            [
+              -0.6016443967819214,
+              0.4411218762397766
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.0,
+          "sim_hybrid_return": -0.028386305519858802,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": -0.01997875214988077,
+          "wm_reward_return": 0.009312774054706097
+        },
+        "gradient": {
+          "actions": [
+            [
+              0.848943293094635,
+              -0.2832769453525543
+            ],
+            [
+              -0.8863763809204102,
+              0.0017565656453371048
+            ],
+            [
+              -0.36477386951446533,
+              -0.33980169892311096
+            ],
+            [
+              -0.6271765828132629,
+              0.45448705554008484
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.04999997094273567,
+          "sim_hybrid_return": -0.02828603061022013,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": -0.019868363860275445,
+          "wm_reward_return": 0.009328952990472317
+        },
+        "random": {
+          "actions": [
+            [
+              0.8688012361526489,
+              -0.2845788598060608
+            ],
+            [
+              -0.843047022819519,
+              -0.04173631966114044
+            ],
+            [
+              -0.36533448100090027,
+              -0.36292925477027893
+            ],
+            [
+              -0.6089276671409607,
+              0.45554307103157043
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.05000000074505806,
+          "sim_hybrid_return": -0.02838767966347357,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": -0.019979274251685195,
+          "wm_reward_return": 0.009317959658801556
+        }
+      },
+      "flow_time": 0.8705500960350037,
+      "goal_id": 5,
+      "hybrid_contrast": {
+        "model_delta": 0.00011091039140975062,
+        "ratio": 0.9164971105178359,
+        "sim_delta": 0.00010164905325343865
+      },
+      "prefix_actions_sha256": "e1e06840d24e97a6efe28d1e243f8cb42bb84efb56924406db653e1e4381e425",
+      "prefix_shortened_at_episode_end": false,
+      "prefix_steps": 43,
+      "raw_gradient_norm": 0.0021972244139760733,
+      "reference_actions": [
+        [
+          0.8410330414772034,
+          -0.15096819400787354
+        ],
+        [
+          -0.9795255661010742,
+          -0.09104476124048233
+        ],
+        [
+          -0.1547239124774933,
+          -0.36779484152793884
+        ],
+        [
+          -0.48203912377357483,
+          0.4947246015071869
+        ]
+      ],
+      "reference_policy_seed": 16884901917,
+      "requested_prefix_steps": 43,
+      "reset_seed": 4000000029,
+      "reward_contrast": {
+        "model_delta": 1.0993331670761108e-05,
+        "ratio": 0.0,
+        "sim_delta": 0.0
+      },
+      "status": "measured"
+    },
+    {
+      "base_clipped_coordinates": 0,
+      "branches": {
+        "base": {
+          "actions": [
+            [
+              -0.0721016526222229,
+              -0.17066603899002075
+            ],
+            [
+              0.06384509801864624,
+              -0.5146117806434631
+            ],
+            [
+              0.1976686418056488,
+              -0.5502209067344666
+            ],
+            [
+              0.2625168561935425,
+              -0.34140995144844055
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.0,
+          "sim_hybrid_return": 0.11467127551575444,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.12344441029183446,
+          "wm_reward_return": 0.00849884282797575
+        },
+        "gradient": {
+          "actions": [
+            [
+              -0.05354387313127518,
+              -0.1547047644853592
+            ],
+            [
+              0.08284460008144379,
+              -0.4988318085670471
+            ],
+            [
+              0.21710510551929474,
+              -0.5342730283737183
+            ],
+            [
+              0.2822780907154083,
+              -0.32503190636634827
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.04999999701976776,
+          "sim_hybrid_return": 0.11519293478551111,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.12389264087359032,
+          "wm_reward_return": 0.008475148119032383
+        },
+        "random": {
+          "actions": [
+            [
+              -0.09113036096096039,
+              -0.17010527849197388
+            ],
+            [
+              0.08780261874198914,
+              -0.4787527918815613
+            ],
+            [
+              0.20554214715957642,
+              -0.5382964015007019
+            ],
+            [
+              0.25764939188957214,
+              -0.3484729826450348
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.05000000819563866,
+          "sim_hybrid_return": 0.11483916437468804,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.12358915584675274,
+          "wm_reward_return": 0.008492411114275455
+        }
+      },
+      "flow_time": 0.35778379440307617,
+      "goal_id": 1,
+      "hybrid_contrast": {
+        "model_delta": 0.00030348502683757994,
+        "ratio": 1.16569312993621,
+        "sim_delta": 0.00035377041082307326
+      },
+      "prefix_actions_sha256": "14996f816015d5b59d9c5d9a170f98f5c95737db3da67264abb0aaa65299ab97",
+      "prefix_shortened_at_episode_end": false,
+      "prefix_steps": 82,
+      "raw_gradient_norm": 0.008948992937803268,
+      "reference_actions": [
+        [
+          -0.9361374974250793,
+          -0.9404595494270325
+        ],
+        [
+          -0.9532966613769531,
+          0.22464701533317566
+        ],
+        [
+          -0.13039077818393707,
+          -0.7217350602149963
+        ],
+        [
+          0.6513662934303284,
+          0.25429025292396545
+        ]
+      ],
+      "reference_policy_seed": 16884901918,
+      "requested_prefix_steps": 82,
+      "reset_seed": 4000000030,
+      "reward_contrast": {
+        "model_delta": -1.726299524307251e-05,
+        "ratio": -0.0,
+        "sim_delta": 0.0
+      },
+      "status": "measured"
+    },
+    {
+      "base_clipped_coordinates": 0,
+      "branches": {
+        "base": {
+          "actions": [
+            [
+              -0.5943284034729004,
+              0.4708988070487976
+            ],
+            [
+              -0.6652464270591736,
+              -0.8938836455345154
+            ],
+            [
+              0.30228936672210693,
+              -0.01691487431526184
+            ],
+            [
+              0.27728933095932007,
+              0.3056308329105377
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.0,
+          "sim_hybrid_return": 0.008608087388411248,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.026198673812645526,
+          "wm_reward_return": 0.017396725714206696
+        },
+        "gradient": {
+          "actions": [
+            [
+              -0.5947784185409546,
+              0.44914689660072327
+            ],
+            [
+              -0.6653403639793396,
+              -0.9214702248573303
+            ],
+            [
+              0.3075904846191406,
+              -0.04176265746355057
+            ],
+            [
+              0.2830055356025696,
+              0.28139379620552063
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.04999999329447746,
+          "sim_hybrid_return": 0.008751978833072343,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.02628852349779951,
+          "wm_reward_return": 0.017392544075846672
+        },
+        "random": {
+          "actions": [
+            [
+              -0.5742207765579224,
+              0.49457430839538574
+            ],
+            [
+              -0.6656399369239807,
+              -0.9032904505729675
+            ],
+            [
+              0.3048240840435028,
+              -0.053858574479818344
+            ],
+            [
+              0.27065879106521606,
+              0.3000374436378479
+            ]
+          ],
+          "clipped_coordinates": 0,
+          "episode_finished": false,
+          "observed_rewards": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "realized_perturbation_norm": 0.05000000819563866,
+          "sim_hybrid_return": 0.008656316608640541,
+          "sim_reward_return": 0.0,
+          "wm_hybrid_return": 0.026226278953657717,
+          "wm_reward_return": 0.017393358051776886
+        }
+      },
+      "flow_time": 0.7205220460891724,
+      "goal_id": 2,
+      "hybrid_contrast": {
+        "model_delta": 6.224454414179362e-05,
+        "ratio": 1.5368772596981626,
+        "sim_delta": 9.56622244318011e-05
+      },
+      "prefix_actions_sha256": "d27aea1a3185760f4f2abcbe24335590434a9c296f2c36c7f8ad8dcc54179270",
+      "prefix_shortened_at_episode_end": false,
+      "prefix_steps": 19,
+      "raw_gradient_norm": 0.0017937003867700696,
+      "reference_actions": [
+        [
+          -0.722680389881134,
+          0.4680560231208801
+        ],
+        [
+          -0.5833452939987183,
+          -0.9952572584152222
+        ],
+        [
+          0.9993872046470642,
+          0.28146684169769287
+        ],
+        [
+          0.9288954138755798,
+          0.522880494594574
+        ]
+      ],
+      "reference_policy_seed": 16884901919,
+      "requested_prefix_steps": 19,
+      "reset_seed": 4000000031,
+      "reward_contrast": {
+        "model_delta": -8.139759302139282e-07,
+        "ratio": -0.0,
+        "sim_delta": 0.0
+      },
+      "status": "measured"
+    }
+  ],
+  "task": "pointmaze-medium-navigate-v0"
+}
