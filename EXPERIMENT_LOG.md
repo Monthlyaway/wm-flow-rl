@@ -9,7 +9,7 @@ Both primitive offline baselines cleared the Cube gate after the full budget. FQ
 - Packages `gymnasium==1.4.0`, `mujoco==4.1.0`, `numpy==2.5.5`, `ogbench==1.2.2`.
 - Offline OGBench uses the official train and validation splits and geometric future goals from the same trajectory. The relabeled reward is 1 on next-state Cube success and 0 otherwise. Dense HalfCheetah uses native online rewards. The frozen harness evaluates 50 seeded episodes per checkpoint on either task. [OGBench protocol](https://github.com/seohongpark/ogbench#usage-for-offline-goal-conditioned-rl)
 - Offline chunk batches stay within physical episodes and the first relabeled goal hit. Dense online replay holds out complete episodes. The new actor, TD critic and bootstrap policy use the same action horizon within each variant.
-- Repository HEAD at report generation `bb6c230`. The log's own subsequent commit is outside this snapshot. The run rows use the hashes captured by training.
+- Repository HEAD at report generation `603eeba`. The log's own subsequent commit is outside this snapshot. The run rows use the hashes captured by training.
 - The official train and validation archives passed CRC and SHA-256 checks. [Dataset manifest](results/validation/offline-dataset.json)
 - `cube-single-play-v0` budget per run in gradient updates 150000.
 - Smoke `cube-single-play-v0` over 50 episodes recorded mean return 0.0 and success 0.0. [fql-h1](results/smoke/fql-h1.json)
@@ -33,6 +33,7 @@ Both primitive offline baselines cleared the Cube gate after the full budget. FQ
 | [E05-s0](results/offline/cube-single-play-v0/E05-s0.json) | 0617a3c | cube-single-play-v0 | WM-QF3 (H=4, δ=0.3, c=10.0, τ min=0.0, λ=1.0, WM warmup=10000) | 0 | 0.06 / 0.06 | 0.22 | 9.094 | 0.084045312 | OK |
 | [E06-s0](results/offline/cube-single-play-v0/E06-s0.json) | 8d87207 | cube-single-play-v0 | WM-QF3 (H=4, δ=0.3, c=3.0, τ min=0.0, λ=1.0, WM warmup=10000) | 0 | 0.02 / 0.02 | 0.2 | 9.101 | 0.084045312 | OK |
 | [E07-s0](results/offline/cube-single-play-v0/E07-s0.json) | bb6c230 | cube-single-play-v0 | WM-QF3 (H=4, δ=0.3, c=10.0, τ min=0.5, λ=1.0, WM warmup=10000) | 0 | 0.06 / 0.06 | 0.2 | 9.099 | 0.084045312 | OK |
+| [E08-s0](results/offline/cube-single-play-v0/E08-s0.json) | 603eeba | cube-single-play-v0 | WM-QF3 (H=8, δ=0.3, c=10.0, τ min=0.5, λ=1.0, WM warmup=10000) | 0 | 0.14 / 0.14 | 0.14 | 10.292 | 0.104082944 | OK |
 
 Wall time is converted from saved seconds and displayed to three decimal places. Peak VRAM is PyTorch peak allocated memory in decimal GB. Missing measurements are shown as `—`. Run links contain the raw values.
 
@@ -190,12 +191,42 @@ Wall time is converted from saved seconds and displayed to three decimal places.
 | [E07-s0](results/offline/cube-single-play-v0/E07-s0.json) at update 140000 | 0.0003825495659839362 | 0.000986654544249177 | 0.010265380144119263 / 0.15801970660686493 / 3.931710720062256 | 0.956250011920929 | 0.0625 | 0.21878820657730103 |
 | [E07-s0](results/offline/cube-single-play-v0/E07-s0.json) at update 145000 | 0.0003197795304004103 | 0.000883562199305743 | 0.011503043584525585 / 1.0749900341033936 / 1.992132544517517 | 0.94921875 | 0.125 | 0.26415932178497314 |
 | [E07-s0](results/offline/cube-single-play-v0/E07-s0.json) at update 150000 | 0.0002833541657309979 | 0.0011709420941770077 | 0.016252577304840088 / 1.0381150245666504 / 2.945366382598877 | 0.9671875238418579 | 0.171875 | 0.38386499881744385 |
+| [E08-s0](results/offline/cube-single-play-v0/E08-s0.json) at update 5000 | 0.0014858638169243932 | 0.017798593267798424 | 0.044470351189374924 / 0.2996706962585449 / 0.6068429946899414 | 0.8570312857627869 | 0.015625 | 0.3220614790916443 |
+| [E08-s0](results/offline/cube-single-play-v0/E08-s0.json) at update 10000 | 0.0017710946267470717 | 0.011462071910500526 | 0.017829371616244316 / 1.9839918613433838 / 2.537156343460083 | 0.90234375 | 0.203125 | 0.3469342887401581 |
+| [E08-s0](results/offline/cube-single-play-v0/E08-s0.json) at update 15000 | 0.0011989435879513621 | 0.008858081884682178 | 0.016805041581392288 / 2.2084097862243652 / 4.099858283996582 | 0.9144531488418579 | 0.109375 | 0.23620453476905823 |
+| [E08-s0](results/offline/cube-single-play-v0/E08-s0.json) at update 20000 | 0.0007638688548468053 | 0.00780801847577095 | 0.017660068348050117 / 1.2861875295639038 / 4.007119655609131 | 0.89453125 | 0.171875 | 0.25799232721328735 |
+| [E08-s0](results/offline/cube-single-play-v0/E08-s0.json) at update 25000 | 0.0005455855862237513 | 0.005912459921091795 | 0.015695296227931976 / 0.7282541394233704 / 6.724307060241699 | 0.920703113079071 | 0.125 | 0.12974289059638977 |
+| [E08-s0](results/offline/cube-single-play-v0/E08-s0.json) at update 30000 | 0.0005711057456210256 | 0.004817464854568243 | 0.014738868921995163 / 0.8437009453773499 / 3.1480536460876465 | 0.932421863079071 | 0.1875 | 0.20545229315757751 |
+| [E08-s0](results/offline/cube-single-play-v0/E08-s0.json) at update 35000 | 0.0006968796369619668 | 0.0047462088987231255 | 0.014469852671027184 / 1.050514578819275 / 3.147890329360962 | 0.9183593988418579 | 0.125 | 0.07296353578567505 |
+| [E08-s0](results/offline/cube-single-play-v0/E08-s0.json) at update 40000 | 0.0005875923670828342 | 0.004461473785340786 | 0.019064797088503838 / 1.378899097442627 / 5.281500816345215 | 0.92578125 | 0.09375 | 0.1272621899843216 |
+| [E08-s0](results/offline/cube-single-play-v0/E08-s0.json) at update 45000 | 0.000447838130639866 | 0.00333803822286427 | 0.015688080340623856 / 2.064802885055542 / 3.7883548736572266 | 0.9390625357627869 | 0.203125 | 0.12523379921913147 |
+| [E08-s0](results/offline/cube-single-play-v0/E08-s0.json) at update 50000 | 0.000481651775771752 | 0.003950358368456364 | 0.012973237782716751 / 0.5191328525543213 / 2.5024971961975098 | 0.930468738079071 | 0.09375 | 0.05118795484304428 |
+| [E08-s0](results/offline/cube-single-play-v0/E08-s0.json) at update 55000 | 0.0005360348150134087 | 0.003043015953153372 | 0.013551170006394386 / 0.4639139175415039 / 1.0052696466445923 | 0.919921875 | 0.078125 | -0.017217788845300674 |
+| [E08-s0](results/offline/cube-single-play-v0/E08-s0.json) at update 60000 | 0.00030214592698030174 | 0.003968978300690651 | 0.01465326827019453 / 1.183588981628418 / 5.91741418838501 | 0.953125 | 0.15625 | 0.0971156433224678 |
+| [E08-s0](results/offline/cube-single-play-v0/E08-s0.json) at update 65000 | 0.0006033891695551574 | 0.0031737606041133404 | 0.012455963529646397 / 0.6430708169937134 / 7.822996139526367 | 0.9292969107627869 | 0.125 | 0.1465640813112259 |
+| [E08-s0](results/offline/cube-single-play-v0/E08-s0.json) at update 70000 | 0.00045569363282993436 | 0.004306336864829063 | 0.01016733143478632 / 0.5476746559143066 / 1.9471559524536133 | 0.938671886920929 | 0.125 | 0.11495540291070938 |
+| [E08-s0](results/offline/cube-single-play-v0/E08-s0.json) at update 75000 | 0.0003470390220172703 | 0.00276081427000463 | 0.013278978876769543 / 1.74867844581604 / 8.364971160888672 | 0.957812488079071 | 0.21875 | 0.2273024171590805 |
+| [E08-s0](results/offline/cube-single-play-v0/E08-s0.json) at update 80000 | 0.0004442223289515823 | 0.0032947170548141003 | 0.015269983559846878 / 0.7102537155151367 / 5.769894123077393 | 0.9261718988418579 | 0.140625 | 0.21137094497680664 |
+| [E08-s0](results/offline/cube-single-play-v0/E08-s0.json) at update 85000 | 0.0005772097501903772 | 0.002262287540361285 | 0.014375307597219944 / 0.4621224105358124 / 3.9510245323181152 | 0.9203125238418579 | 0.109375 | 0.03504398465156555 |
+| [E08-s0](results/offline/cube-single-play-v0/E08-s0.json) at update 90000 | 0.0005814090254716575 | 0.0026744503993541002 | 0.016700105741620064 / 0.23569737374782562 / 1.316771388053894 | 0.940234363079071 | 0.078125 | 0.11352551728487015 |
+| [E08-s0](results/offline/cube-single-play-v0/E08-s0.json) at update 95000 | 0.0005891366745345294 | 0.002874744823202491 | 0.016563965007662773 / 0.6738245487213135 / 5.053854465484619 | 0.935546875 | 0.09375 | 0.09939947724342346 |
+| [E08-s0](results/offline/cube-single-play-v0/E08-s0.json) at update 100000 | 0.0004064154054503888 | 0.0032988872844725847 | 0.01722528785467148 / 0.8862015604972839 / 3.925550937652588 | 0.939453125 | 0.1875 | 0.1321077197790146 |
+| [E08-s0](results/offline/cube-single-play-v0/E08-s0.json) at update 105000 | 0.00024774071061983705 | 0.0025288325268775225 | 0.01200244203209877 / 0.3804318308830261 / 2.799318313598633 | 0.9417968988418579 | 0.109375 | 0.08488303422927856 |
+| [E08-s0](results/offline/cube-single-play-v0/E08-s0.json) at update 110000 | 0.00041069259168580174 | 0.002916941186413169 | 0.0141533724963665 / 0.5725504755973816 / 7.180427551269531 | 0.936718761920929 | 0.109375 | 0.04464709013700485 |
+| [E08-s0](results/offline/cube-single-play-v0/E08-s0.json) at update 115000 | 0.0003558651660569012 | 0.0019020804902538657 | 0.01691434159874916 / 0.6575160026550293 / 3.3643667697906494 | 0.9398437738418579 | 0.09375 | 0.00043215416371822357 |
+| [E08-s0](results/offline/cube-single-play-v0/E08-s0.json) at update 120000 | 0.0006065339548513293 | 0.002785861026495695 | 0.01428756583482027 / 0.4637870490550995 / 1.7306427955627441 | 0.934374988079071 | 0.078125 | 0.12169602513313293 |
+| [E08-s0](results/offline/cube-single-play-v0/E08-s0.json) at update 125000 | 0.00022503072977997363 | 0.0024211921263486147 | 0.014500313438475132 / 0.9186882376670837 / 3.7870380878448486 | 0.9292969107627869 | 0.140625 | 0.16708393394947052 |
+| [E08-s0](results/offline/cube-single-play-v0/E08-s0.json) at update 130000 | 0.0003063252370338887 | 0.0028247712180018425 | 0.02058131992816925 / 1.022034764289856 / 5.599080562591553 | 0.928515613079071 | 0.09375 | 0.10043534636497498 |
+| [E08-s0](results/offline/cube-single-play-v0/E08-s0.json) at update 135000 | 0.00020829802087973803 | 0.002534775994718075 | 0.02020728774368763 / 1.058401107788086 / 3.3157575130462646 | 0.930859386920929 | 0.140625 | 0.012997293844819069 |
+| [E08-s0](results/offline/cube-single-play-v0/E08-s0.json) at update 140000 | 0.00025478765019215643 | 0.002303282730281353 | 0.013029854744672775 / 0.1981329619884491 / 1.1916133165359497 | 0.957812488079071 | 0.078125 | -0.12121381610631943 |
+| [E08-s0](results/offline/cube-single-play-v0/E08-s0.json) at update 145000 | 0.0003179952618665993 | 0.0023010089062154293 | 0.01408444531261921 / 0.39268243312835693 / 4.086437225341797 | 0.953906238079071 | 0.125 | 0.06172630935907364 |
+| [E08-s0](results/offline/cube-single-play-v0/E08-s0.json) at update 150000 | 0.0004162150726187974 | 0.002753024222329259 | 0.01535103190690279 / 1.2270311117172241 / 9.190817832946777 | 0.943359375 | 0.171875 | 0.22392751276493073 |
 
 `grad_sim_agreement` in the new matrix reports the cosine between the world-model and critic gradients over the full action chunk. The archived runs used first-action gradients. Norms are measured before filtering. Cap triggers are measured after proximity masking and before the flow-time gate.
 
 ## 4. Key Observations & Anomalies
 
-- `cube-single-play-v0` completed seed-zero configurations E01, E01-chunk, E02, E02-chunk, E03, E04, E05, E06, E07.
+- `cube-single-play-v0` completed seed-zero configurations E01, E01-chunk, E02, E02-chunk, E03, E04, E05, E06, E07, E08.
 - `cube-single-play-v0` H1A. `E05` minus `E01-chunk` final `success_rate` has paired mean difference -0.54 (seed 0 -0.54). `E05` minus `E02-chunk` final `success_rate` has paired mean difference -0.16 (seed 0 -0.16).
 - `cube-single-play-v0` H1B. `E07` minus `E05` final `success_rate` has paired mean difference +0.0 (seed 0 +0.0).
 - The sanity gate uses primitive FQL and QF3. The new H1A comparison uses the H=4 baselines and matches the policy and critic horizon with E05.
@@ -215,6 +246,7 @@ Wall time is converted from saved seconds and displayed to three decimal places.
 - `cube-single-play-v0` [E05-s0](results/offline/cube-single-play-v0/E05-s0.json) at environment steps (return / success) 25000 → 0.06 / 0.06, 50000 → 0.22 / 0.22, 75000 → 0.2 / 0.2, 100000 → 0.08 / 0.08, 125000 → 0.2 / 0.2, 150000 → 0.06 / 0.06.
 - `cube-single-play-v0` [E06-s0](results/offline/cube-single-play-v0/E06-s0.json) at environment steps (return / success) 25000 → 0.06 / 0.06, 50000 → 0.2 / 0.2, 75000 → 0.16 / 0.16, 100000 → 0.1 / 0.1, 125000 → 0.14 / 0.14, 150000 → 0.02 / 0.02.
 - `cube-single-play-v0` [E07-s0](results/offline/cube-single-play-v0/E07-s0.json) at environment steps (return / success) 25000 → 0.12 / 0.12, 50000 → 0.2 / 0.2, 75000 → 0.18 / 0.18, 100000 → 0.08 / 0.08, 125000 → 0.16 / 0.16, 150000 → 0.06 / 0.06.
+- `cube-single-play-v0` [E08-s0](results/offline/cube-single-play-v0/E08-s0.json) at environment steps (return / success) 25000 → 0.12 / 0.12, 50000 → 0.06 / 0.06, 75000 → 0.06 / 0.06, 100000 → 0.08 / 0.08, 125000 → 0.1 / 0.1, 150000 → 0.14 / 0.14.
 
 ## 5. Recommended Next Actions for Tomorrow Morning
 
