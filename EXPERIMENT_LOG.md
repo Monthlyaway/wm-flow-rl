@@ -1,16 +1,17 @@
 # WM-QF3 experiment log
 
-Both primitive offline baselines cleared the Cube gate after the full budget. FQL finished at 68% and QF3 at 60%. The active matrix matches the two baselines to the WM H=4 action horizon. [Protocol record](results/protocol_status.json)
+The Cube offline gate passed at 68% FQL and 60% QF3. All eight horizon-screening runs completed. On seed zero, both matched baselines finished above every WM variant. E08 and E04 ranked highest among WM variants and are selected for seeds 1 and 2. [Protocol record](results/protocol_status.json)
 
 ## 1. System & Environment Summary
 
 - Host `5090gpu-edge-11`. GPU NVIDIA GeForce RTX 5090 with 32607 MiB reported by `nvidia-smi`. [System probe](results/system.json)
 - Python 3.12.13, PyTorch 2.7.1+cu128, CUDA runtime 12.8, NVIDIA driver 570.153.02.
 - Packages `gymnasium==1.4.0`, `mujoco==4.1.0`, `numpy==2.5.5`, `ogbench==1.2.2`.
-- Offline OGBench uses the official train and validation splits and geometric future goals from the same trajectory. The relabeled reward is 1 on next-state Cube success and 0 otherwise. Dense HalfCheetah uses native online rewards. The frozen harness evaluates 50 seeded episodes per checkpoint on either task. [OGBench protocol](https://github.com/seohongpark/ogbench#usage-for-offline-goal-conditioned-rl)
+- Offline OGBench uses the official train and validation splits and geometric future goals from the same trajectory. The relabeled reward is 1 on the task's native geometric success in the next state and 0 otherwise. Dense HalfCheetah uses native online rewards. The frozen harness evaluates 50 seeded episodes per checkpoint on either task. [OGBench protocol](https://github.com/seohongpark/ogbench#usage-for-offline-goal-conditioned-rl)
 - Offline chunk batches stay within physical episodes and the first relabeled goal hit. Dense online replay holds out complete episodes. The new actor, TD critic and bootstrap policy use the same action horizon within each variant.
-- Repository HEAD at report generation `603eeba`. The log's own subsequent commit is outside this snapshot. The run rows use the hashes captured by training.
-- The official train and validation archives passed CRC and SHA-256 checks. [Dataset manifest](results/validation/offline-dataset.json)
+- Repository HEAD at report generation `2e8b1c6`. The log's own subsequent commit is outside this snapshot. The run rows use the hashes captured by training.
+- The official Cube train and validation archives passed CRC and SHA-256 checks. [Cube manifest](results/validation/offline-dataset.json)
+- The official PointMaze archives were downloaded on Mac, checksum-verified, and uploaded to the server. [PointMaze manifest](results/validation/pointmaze-offline-dataset.json)
 - `cube-single-play-v0` budget per run in gradient updates 150000.
 - Smoke `cube-single-play-v0` over 50 episodes recorded mean return 0.0 and success 0.0. [fql-h1](results/smoke/fql-h1.json)
 - Smoke `cube-single-play-v0` over 50 episodes recorded mean return 0.0 and success 0.0. [qf3-checkpoint-eval](results/smoke/qf3-checkpoint-eval.json)
@@ -224,6 +225,17 @@ Wall time is converted from saved seconds and displayed to three decimal places.
 
 `grad_sim_agreement` in the new matrix reports the cosine between the world-model and critic gradients over the full action chunk. The archived runs used first-action gradients. Norms are measured before filtering. Cap triggers are measured after proximity masking and before the flow-time gate.
 
+### Paired simulator perturbations
+
+| Checkpoint | Probe Git Hash | Task | Exact pairs | Supported reward denominators | Nonzero realized reward contrasts | Median reward ratio | Median critic-tail ratio |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| [cube-E04-s0](results/direct-probes/cube-E04-s0.json) | 2e8b1c6 | cube-single-play-v0 | 32 | 32 | 0 | 0.0 | 0.49468239112696205 |
+| [cube-E05-s0](results/direct-probes/cube-E05-s0.json) | 2e8b1c6 | cube-single-play-v0 | 32 | 32 | 0 | 0.0 | 0.5428640876987532 |
+| [cube-E07-s0](results/direct-probes/cube-E07-s0.json) | 2e8b1c6 | cube-single-play-v0 | 32 | 32 | 0 | 0.0 | 0.5078663908390424 |
+| [cube-E08-s0](results/direct-probes/cube-E08-s0.json) | 2e8b1c6 | cube-single-play-v0 | 32 | 32 | 0 | 0.0 | 0.008279042973831007 |
+
+These checkpoint probes use independent simulator reset seeds and exact replayed initial states. The primary ratio compares the sparse reward contrast between the WM direction and a random direction with the model-predicted contrast. The critic-tail ratio adds learned continuation values. A zero sparse contrast can reflect limited reward support over the chunk.
+
 ## 4. Key Observations & Anomalies
 
 - `cube-single-play-v0` completed seed-zero configurations E01, E01-chunk, E02, E02-chunk, E03, E04, E05, E06, E07, E08.
@@ -250,8 +262,9 @@ Wall time is converted from saved seconds and displayed to three decimal places.
 
 ## 5. Recommended Next Actions for Tomorrow Morning
 
-- Complete E01-chunk, E02-chunk, and E03–E08 on the same official offline Cube splits.
-- For multi-seed expansion, look for a same-direction success gap of at least 10 percentage points over two consecutive checkpoints between an H=4 WM variant and the matched QF3 baseline. Rank WM candidates by final success, then by mean checkpoint success.
+- Confirm the WM deficits on training seeds 1 and 2 with the same fixed offline split, budget and evaluation.
+- Test E05 once with WM guidance weight 0.1. Its default run went from 22% best to 6% final despite active filters.
+- Use the same two baselines and the selected WM variants for a seed-zero PointMaze follow-up.
 - Expand the two chunk baselines and top two WM configurations to seeds 1 and 2 after clear seed-zero separation. A dense fallback provides a control task with a learning signal.
 - Before attributing a positive WM result to guidance, add the paper's clipped-query QF3 baseline. Match guidance strength when comparing flow-time gates and measure action-mode coverage directly.
 

@@ -1,5 +1,5 @@
 {
-  "stage": "offline-seed-zero-matrix",
+  "stage": "cube-multi-seed-expansion",
   "gate": {
     "E01": {
       "git_hash": "5b56037",
@@ -16,9 +16,14 @@
       "result": "results/offline/cube-single-play-v0/E02-s0.json"
     }
   },
-  "summary": "Both primitive offline baselines cleared the Cube gate after the full budget. FQL finished at 68% and QF3 at 60%. The active matrix matches the two baselines to the WM H=4 action horizon.",
+  "summary": "The Cube offline gate passed at 68% FQL and 60% QF3. All eight horizon-screening runs completed. On seed zero, both matched baselines finished above every WM variant. E08 and E04 ranked highest among WM variants and are selected for seeds 1 and 2.",
   "next_steps": [
-    "Complete E01-chunk, E02-chunk, and E03\u2013E08 on the same official offline Cube splits.",
-    "For multi-seed expansion, look for a same-direction success gap of at least 10 percentage points over two consecutive checkpoints between an H=4 WM variant and the matched QF3 baseline. Rank WM candidates by final success, then by mean checkpoint success."
+    "Confirm the WM deficits on training seeds 1 and 2 with the same fixed offline split, budget and evaluation.",
+    "Test E05 once with WM guidance weight 0.1. Its default run went from 22% best to 6% final despite active filters.",
+    "Use the same two baselines and the selected WM variants for a seed-zero PointMaze follow-up."
+  ],
+  "selection": [
+    "E08",
+    "E04"
   ]
 }
