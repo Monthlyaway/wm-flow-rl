@@ -1,0 +1,4 @@
+{"method": "fql", "horizon": 4, "updates": 14, "max_loss_delta": 0.0}
+{"method": "qf3", "horizon": 4, "updates": 14, "max_loss_delta": 0.0}
+{"method": "wm_qf3", "horizon": 4, "updates": 14, "max_loss_delta": 0.0}
+{"method": "wm_qf3", "horizon": 8, "updates": 14, "max_loss_delta": 0.0}

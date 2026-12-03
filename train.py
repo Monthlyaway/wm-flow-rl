@@ -12,6 +12,7 @@ import torch
 
 from envs import make_benchmark, make_eval_env
 from eval import evaluate
+from fast_update import make_update
 from replay import Replay
 
 
@@ -93,6 +94,7 @@ def run_loop(config, device, train_env, eval_env, started):
     action_dim = train_env.action_space.shape[0]
     config.goal_dim = int(getattr(train_env, "goal_dim", 0))
     agent = build_agent(config, obs_dim, action_dim, device)
+    update_agent = make_update(agent, "graph" if config.fast_update else "eager")
     behavior = Policy(agent, device, config.seed + 100_000)
     rng = np.random.default_rng(config.seed)
     replay_rng = np.random.default_rng(config.seed + 200_000)
@@ -157,7 +159,7 @@ def run_loop(config, device, train_env, eval_env, started):
             batch = replay.sample(config.batch_size, config.horizon, replay_rng, device)
             if batch is not None:
                 updates += 1
-                losses = agent.update(batch)
+                losses = update_agent(batch)
                 if config.algo == "wm_qf3":
                     diag_due |= updates % config.diagnostic_every == 0
                     if diag_due and record_diagnostics(step):
@@ -232,6 +234,7 @@ def argument_parser(description):
     parser.add_argument("--cap", type=float)
     parser.add_argument("--tau-min", type=float, default=0.0)
     parser.add_argument("--cpu-threads", type=int, default=1)
+    parser.add_argument("--fast-update", action="store_true", help="Use verified fixed-shape CUDA Graph updates.")
     return parser
 
 

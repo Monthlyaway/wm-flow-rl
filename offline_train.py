@@ -7,6 +7,7 @@ import torch
 
 from envs import make_eval_env
 from eval import evaluate
+from fast_update import make_update
 from offline_data import make_offline_batches
 from train import (
     Policy, argument_parser, build_agent, emit, git_hash, scalars, validate_args, write_json,
@@ -37,6 +38,7 @@ def train_from_dataset(config, device, training, validation, eval_env, source_ha
     action_dim = eval_env.action_space.shape[0]
     config.goal_dim = eval_env.goal_dim
     agent = build_agent(config, obs_dim, action_dim, device)
+    update_agent = make_update(agent, "graph" if config.fast_update else "eager")
     settings = {key: str(value) if isinstance(value, Path) else value for key, value in vars(config).items()}
     dataset = {
         "training_transitions": training.transition_count,
@@ -53,7 +55,7 @@ def train_from_dataset(config, device, training, validation, eval_env, source_ha
     evaluations, diagnostics = [], []
     for update in range(1, config.total_steps + 1):
         batch = training.sample(config.batch_size, config.horizon)
-        losses = agent.update(batch)
+        losses = update_agent(batch)
         if update == 1 or update % config.progress_every == 0:
             reward_rate = float(batch["rewards"].mean().cpu())
             chunk_rate = float(batch["chunk_rewards"].sum(dim=1).mean().cpu()) if config.horizon > 1 else None
