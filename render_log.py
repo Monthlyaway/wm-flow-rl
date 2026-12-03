@@ -12,6 +12,7 @@ import tempfile
 
 RUN_NAME = re.compile(r"(?P<id>E0[1-8])-s(?P<seed>\d+)(?:-.+)?$")
 RUN_IDS = tuple(f"E{i:02}" for i in range(1, 9))
+PRIMARY_TASK = "cube-single-play-v0"
 SHARED_CONFIG = (
     "total_steps", "warmup", "eval_every", "batch_size", "hidden_dim", "lr", "gamma",
     "target_tau", "random_action_prob", "flow_steps", "eval_policy_seed", "replay_capacity",
@@ -97,10 +98,11 @@ def render_system(root, head, runs):
         if packages:
             lines.append("- Packages " + ", ".join(f"`{name}=={version}`" for name, version in sorted(packages.items())) + ".")
     lines += [
-        "- Pure online off-policy training with the original simulator rewards. OGBench evaluates "
-        "state observations conditioned on the episode goal and records the environment success flag. "
-        "If a Gymnasium MuJoCo fallback appears, its episode return is measured on the native reward "
-        "scale and is interpreted separately. Those tasks have no goal-success metric.",
+        "- Pure online off-policy training with native sparse rewards, goal-conditioned state observations, "
+        "no offline dataset and no reward relabeling. Each checkpoint evaluates the same 50 episodes, "
+        "stratified over the five benchmark goals. [OGBench protocol](https://github.com/seohongpark/ogbench#usage-for-offline-goal-conditioned-rl)",
+        "- The replay split holds out complete episodes. Primitive model and critic batches include terminal "
+        "transitions, and actor chunk batches stay within episode boundaries.",
         f"- Repository HEAD at report generation `{head}`. The log's own subsequent commit is "
         "outside this snapshot. The run rows use the hashes captured by training.",
     ]
@@ -147,10 +149,11 @@ def render_results(runs):
             run.data.get("peak_vram_gb"), run.status,
         ))
     return lines + ["", "Wall time is converted from saved seconds and displayed to three decimal places. "
+                    "Peak VRAM is PyTorch peak allocated memory in decimal GB. "
                     "Missing measurements are shown as `—`. Run links contain the raw values."]
 
 
-def render_diagnostics(runs):
+def render_diagnostics(root, runs):
     lines = ["## 3. Diagnostic Signals Table", ""] + table((
         "Run ID", "wm_mse_1step", "wm_mse_Hstep", "grad_norm_p50 / p95 / max", "prox_keep_ratio",
         "cap_trigger_ratio", "grad_sim_agreement",
@@ -163,8 +166,29 @@ def render_diagnostics(runs):
                 " / ".join(show(record.get(f"grad_norm_{name}")) for name in ("p50", "p95", "max")),
                 record.get("prox_keep_ratio"), record.get("cap_trigger_ratio"), record.get("grad_sim_agreement"),
             ))
-    return lines + ["", "`grad_sim_agreement` reports the cosine between the world-model and critic gradients "
-                    "for the first action of each chunk."]
+    lines += ["", "`grad_sim_agreement` in the matrix reports the cosine between the world-model and critic "
+              "gradients for the first action of each chunk. Norms are measured before filtering. Cap "
+              "triggers are measured after proximity masking and before the flow-time gate."]
+    probes = sorted((root / "results" / "direct-probes").glob("*.json"))
+    if probes:
+        lines += ["", "### Paired simulator perturbations", ""]
+        lines += table(("Checkpoint", "Probe Git Hash", "Task", "Exact pairs", "Supported reward denominators",
+                        "Nonzero realized reward contrasts", "Median reward ratio", "Median critic-tail ratio"))
+        for path in probes:
+            probe = read(path)
+            reward = probe["reward_contrast_summary"]
+            hybrid = probe["hybrid_contrast_summary"]
+            lines.append(row(
+                f"[{path.stem}]({path.relative_to(root).as_posix()})", probe["probe_git_hash"], probe["task"],
+                reward["paired_states"], reward["denominator_supported_states"],
+                reward["nonzero_realized_delta_states"], reward["median_sim_to_model_delta_ratio"],
+                hybrid["median_sim_to_model_delta_ratio"],
+            ))
+        lines += ["", "These checkpoint probes use independent simulator reset seeds and exact replayed initial "
+                  "states. The primary ratio compares the sparse reward contrast between the WM direction and "
+                  "a random direction with the model-predicted contrast. The critic-tail ratio adds learned "
+                  "continuation values. A zero sparse contrast can reflect limited reward support over the chunk."]
+    return lines
 
 
 def comparison(runs, left_id, right_id, keys):
@@ -191,25 +215,46 @@ def render_observations(runs):
         subset = [run for run in runs if run.task == task]
         completed = [run for run in subset if run.status == "OK"]
         finished = {run.run_id for run in completed if run.seed == 0}
-        pending = [run_id for run_id in RUN_IDS if run_id not in finished]
-        if pending:
-            lines.append(f"- `{task}` seed-zero runs still lacking a completed result " + ", ".join(pending) + ".")
+        if task == PRIMARY_TASK:
+            pending = [run_id for run_id in RUN_IDS if run_id not in finished]
+            if pending:
+                lines.append(f"- `{task}` seed-zero runs still lacking a completed result "
+                             + ", ".join(pending) + ".")
+            else:
+                lines.append(f"- `{task}` seed-zero screening completed for E01–E08.")
         else:
-            lines.append(f"- `{task}` seed-zero screening completed for E01–E08.")
+            lines.append(f"- `{task}` follows up the baselines and up to two WM variants selected on Cube. "
+                         "Completed seed-zero configurations " + (", ".join(sorted(finished)) or "—") + ".")
         checkpoints = [entry for run in completed for entry in run.evaluations]
         if checkpoints and all(entry.get("success_rate") == 0 and entry.get("mean_return") == 0 for entry in checkpoints):
             lines.append(f"- Every saved checkpoint from completed `{task}` runs is at the zero-return and "
                          "zero-success floor, leaving learning performance inconclusive on that task.")
+        if completed and all(run.data.get("completed_episode_successes") is not None for run in completed):
+            episodes = [run.data.get("completed_training_episodes") for run in completed]
+            episode_count = sum(episodes) if all(count is not None for count in episodes) else None
+            successes = sum(run.data["completed_episode_successes"] for run in completed)
+            lines.append(f"- Completed `{task}` runs recorded {successes} training episode successes "
+                         f"across {show(episode_count)} completed training episodes.")
         h1a = [comparison(subset, "E05", baseline, SHARED_CONFIG) for baseline in ("E01", "E02")]
         lines.append(f"- `{task}` H1A. " + " ".join(h1a))
         lines.append(f"- `{task}` H1B. " + comparison(subset, "E07", "E05", SHARED_CONFIG + WM_CONFIG))
     if not runs:
         lines.append("- No main experiment JSON is present. H1A and H1B have yet to be measured.")
     lines += [
+        "- Follow-up selection ranks the original WM configurations by final success and then best checkpoint "
+        "return on Cube at seed zero. The declared tie order starts with E05 and E07.",
         "- H1A changes both the gradient source and the action representation. WM-QF3 uses a chunk policy, "
         "while the baseline runs use primitive-action policies. The paired results are preliminary screening evidence.",
-        "- FQL is the shared-backbone, minimum target-Q implementation in the pure online regime. QF3 denotes "
-        "the replay-proximity-filtered critic gradient specified in the study plan.",
+        "- FQL uses the shared PyTorch backbone and minimum target Q in the pure online regime. "
+        "[FQL paper](https://arxiv.org/abs/2502.02538)",
+        "- E02 follows Gemini's endpoint-mask QF3 formula. Its critic receives the raw predicted endpoint, "
+        "and the original paper queries a velocity-residual-clipped action. "
+        "[QF3 paper, §3](https://qf3-rl.github.io/data/qf3.pdf#page=5)",
+        "- The flow-time comparison changes both the time window and total guidance strength. It measures "
+        "the effect of applying the gate in this implementation. Mode selection was not measured.",
+        "- WM-QF3 acts on the first action of each sampled chunk and replans at every environment step. "
+        "The world model rolls out primitive transitions and the return tail uses a target critic with the "
+        "terminal action held fixed. [MAC chunk model](https://openreview.net/forum?id=WXGb9unEHo)",
     ]
     failed = [run for run in runs if run.status != "OK"]
     if failed:
@@ -242,10 +287,12 @@ def render_next(runs):
     if complete != set(RUN_IDS):
         lines.append("- Complete the primary task's missing seed-zero runs and inspect exact failures before extending the matrix.")
     return lines + [
-        "- If the primary task is at the sparse-reward floor, establish an exploration or common offline-to-online "
-        "baseline on the same frozen evaluation protocol. Keep the original online screen for comparison.",
-        "- If the screen separates methods, extend the baselines and top two WM variants on paired seeds. Add "
-        "a horizon-matched actor control before attributing a gain to the model gradient.",
+        "- If Cube stays at the sparse-reward floor, first test a common OGBench offline-to-online warm start "
+        "for FQL, QF3 and the selected WM variants under the same frozen evaluation. Measure positive reward "
+        "coverage in replay before scaling the run budget.",
+        "- For a positive WM signal, add a horizon-matched actor control and the paper's clipped-query QF3 "
+        "baseline before attributing the improvement to the model gradient. Match guidance strength when "
+        "comparing flow-time gates and measure action-mode coverage directly.",
     ]
 
 
@@ -253,7 +300,7 @@ def report(root, head):
     runs = load_runs(root)
     sections = (
         ["# WM-QF3 experiment log"], render_system(root, head, runs), render_results(runs),
-        render_diagnostics(runs), render_observations(runs), render_next(runs),
+        render_diagnostics(root, runs), render_observations(runs), render_next(runs),
     )
     return "\n\n".join("\n".join(section).rstrip() for section in sections) + "\n"
 
