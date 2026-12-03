@@ -1,0 +1,8 @@
+{
+  "stage": "offline-baseline-gate",
+  "summary": "The sparse pure-online Cube screen is archived. The active protocol uses official offline OGBench data and requires both primitive baseline runs to clear 5% final success before any offline WM matrix.",
+  "next_steps": [
+    "Complete the 150,000-update FQL and QF3 gate on the common relabeled Cube data.",
+    "If the gate remains at or below 5% after the bounded troubleshooting period, run the 200,000-step dense HalfCheetah action-chunk screen."
+  ]
+}
