@@ -11,10 +11,11 @@ Cube three-seed final success averaged 68.0% for FQL H=4, 30.0% for the endpoint
 - Packages `gymnasium==1.4.0`, `mujoco==4.1.0`, `numpy==2.5.5`, `ogbench==1.2.2`.
 - Offline OGBench uses the official train and validation splits and geometric future goals from the same trajectory. The relabeled reward is 1 on the task's native geometric success in the next state and 0 otherwise. Dense HalfCheetah uses native online rewards. The frozen harness evaluates 50 seeded episodes per checkpoint on either task. [OGBench protocol](https://github.com/seohongpark/ogbench#usage-for-offline-goal-conditioned-rl)
 - Offline chunk batches stay within physical episodes and the first relabeled goal hit. Dense online replay holds out complete episodes. The new actor, TD critic and bootstrap policy use the same action horizon within each variant.
-- Repository HEAD at report generation `4700f5f`. The log's own subsequent commit is outside this snapshot. The run rows use the hashes captured by training.
+- Repository HEAD at report generation `d4c6539`. The log's own subsequent commit is outside this snapshot. The run rows use the hashes captured by training.
 - The official Cube train and validation archives passed CRC and SHA-256 checks. [Cube manifest](results/validation/offline-dataset.json)
 - The official PointMaze archives were downloaded on Mac, checksum-verified, and uploaded to the server. [PointMaze manifest](results/validation/pointmaze-offline-dataset.json)
 - `cube-single-play-v0` budget per run in gradient updates 150000.
+- `pointmaze-medium-navigate-v0` budget per run in gradient updates 150000.
 - Smoke `cube-single-play-v0` over 50 episodes recorded mean return 0.0 and success 0.0. [fql-h1](results/smoke/fql-h1.json)
 - Smoke `cube-single-play-v0` over 50 episodes recorded mean return 0.0 and success 0.0. [qf3-checkpoint-eval](results/smoke/qf3-checkpoint-eval.json)
 - Smoke `cube-single-play-v0` over 50 episodes recorded mean return 0.0 and success 0.0. [qf3-h1](results/smoke/qf3-h1.json)
@@ -57,6 +58,7 @@ Training seeds 1 and 2 are the Cube follow-up after selection on seed 0. A singl
 | [E08-s0](results/offline/cube-single-play-v0/E08-s0.json) | 603eeba | cube-single-play-v0 | WM-QF3 (H=8, δ=0.3, c=10.0, τ min=0.5, λ=1.0, WM warmup=10000) | 0 | 0.14 / 0.14 | 0.14 | 10.292 | 0.104082944 | OK |
 | [E08-s1](results/offline/cube-single-play-v0/E08-s1.json) | 09618e0 | cube-single-play-v0 | WM-QF3 (H=8, δ=0.3, c=10.0, τ min=0.5, λ=1.0, WM warmup=10000) | 1 | 0.2 / 0.2 | 0.2 | 10.284 | 0.104082944 | OK |
 | [E08-s2](results/offline/cube-single-play-v0/E08-s2.json) | 7953aa8 | cube-single-play-v0 | WM-QF3 (H=8, δ=0.3, c=10.0, τ min=0.5, λ=1.0, WM warmup=10000) | 2 | 0.16 / 0.16 | 0.18 | 10.277 | 0.104082944 | OK |
+| [E01-chunk-s0](results/offline/pointmaze-medium-navigate-v0/E01-chunk-s0.json) | d4c6539 | pointmaze-medium-navigate-v0 | FQL (H=4) | 0 | 0.8 / 0.8 | 0.88 | 5.099 | 0.037202432 | OK |
 
 Wall time is converted from saved seconds and displayed to three decimal places. Peak VRAM is PyTorch peak allocated memory in decimal GB. Missing measurements are shown as `—`. Run links contain the raw values.
 
@@ -414,6 +416,9 @@ The observed sparse reward contrast was zero for all 128 paired states. These pe
 - `cube-single-play-v0` completed seed-zero configurations E01, E01-chunk, E02, E02-chunk, E03, E04, E05, E06, E07, E08.
 - `cube-single-play-v0` H1A. `E05` minus `E01-chunk` final `success_rate` has paired mean difference -0.54 (seed 0 -0.54). `E05` minus `E02-chunk` final `success_rate` has paired mean difference -0.16 (seed 0 -0.16).
 - `cube-single-play-v0` H1B. `E07` minus `E05` final `success_rate` has paired mean difference +0.0 (seed 0 +0.0).
+- `pointmaze-medium-navigate-v0` completed seed-zero configurations E01-chunk.
+- `pointmaze-medium-navigate-v0` H1A. `E05` vs `E01-chunk` has no configuration-matched completed seed pair. `E05` vs `E02-chunk` has no configuration-matched completed seed pair.
+- `pointmaze-medium-navigate-v0` H1B. `E07` vs `E05` has no configuration-matched completed seed pair.
 - The sanity gate uses primitive FQL and QF3. The new H1A comparison uses the H=4 baselines and matches the policy and critic horizon with E05.
 - FQL uses the shared PyTorch backbone and minimum target Q. [FQL paper](https://arxiv.org/abs/2502.02538)
 - E02 follows Gemini's endpoint-mask QF3 formula. Its critic receives the raw predicted endpoint, and the original paper queries a velocity-residual-clipped action. [QF3 paper, §3](https://qf3-rl.github.io/data/qf3.pdf#page=5)
@@ -441,6 +446,7 @@ The observed sparse reward contrast was zero for all 128 paired states. These pe
 - `cube-single-play-v0` [E08-s0](results/offline/cube-single-play-v0/E08-s0.json) at environment steps (return / success) 25000 → 0.12 / 0.12, 50000 → 0.06 / 0.06, 75000 → 0.06 / 0.06, 100000 → 0.08 / 0.08, 125000 → 0.1 / 0.1, 150000 → 0.14 / 0.14.
 - `cube-single-play-v0` [E08-s1](results/offline/cube-single-play-v0/E08-s1.json) at environment steps (return / success) 25000 → 0.14 / 0.14, 50000 → 0.16 / 0.16, 75000 → 0.08 / 0.08, 100000 → 0.18 / 0.18, 125000 → 0.2 / 0.2, 150000 → 0.2 / 0.2.
 - `cube-single-play-v0` [E08-s2](results/offline/cube-single-play-v0/E08-s2.json) at environment steps (return / success) 25000 → 0.0 / 0.0, 50000 → 0.18 / 0.18, 75000 → 0.08 / 0.08, 100000 → 0.18 / 0.18, 125000 → 0.12 / 0.12, 150000 → 0.16 / 0.16.
+- `pointmaze-medium-navigate-v0` [E01-chunk-s0](results/offline/pointmaze-medium-navigate-v0/E01-chunk-s0.json) at environment steps (return / success) 25000 → 0.64 / 0.64, 50000 → 0.88 / 0.88, 75000 → 0.7 / 0.7, 100000 → 0.68 / 0.68, 125000 → 0.76 / 0.76, 150000 → 0.8 / 0.8.
 
 ## 5. Recommended Next Actions for Tomorrow Morning
 
