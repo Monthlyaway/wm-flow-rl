@@ -10,7 +10,7 @@ import subprocess
 import tempfile
 
 
-RUN_NAME = re.compile(r"(?P<id>E0[1-8])-s(?P<seed>\d+)(?:-.+)?$")
+RUN_NAME = re.compile(r"(?P<id>E0[1-8](?:-chunk)?)-s(?P<seed>\d+)(?:-.+)?$")
 RUN_IDS = tuple(f"E{i:02}" for i in range(1, 9))
 PRIMARY_TASK = "cube-single-play-v0"
 SHARED_CONFIG = (
@@ -69,9 +69,12 @@ class Run:
         return self.data.get("evaluations") or ([self.final] if self.final else [])
 
 
-def load_runs(root):
+def load_runs(root, regime=None):
     runs = []
-    for path in sorted((root / "results").glob("*/*.json")):
+    directory = root / "results"
+    if regime is not None:
+        directory /= regime
+    for path in sorted(directory.glob("*/*.json")):
         match = RUN_NAME.fullmatch(path.stem)
         if match is None or path.parent.name == "smoke":
             continue
@@ -98,11 +101,13 @@ def render_system(root, head, runs):
         if packages:
             lines.append("- Packages " + ", ".join(f"`{name}=={version}`" for name, version in sorted(packages.items())) + ".")
     lines += [
-        "- Pure online off-policy training with native sparse rewards, goal-conditioned state observations, "
-        "no offline dataset and no reward relabeling. Each checkpoint evaluates the same 50 episodes, "
-        "stratified over the five benchmark goals. [OGBench protocol](https://github.com/seohongpark/ogbench#usage-for-offline-goal-conditioned-rl)",
-        "- The replay split holds out complete episodes. Primitive model and critic batches include terminal "
-        "transitions, and actor chunk batches stay within episode boundaries.",
+        "- Offline OGBench uses the official train and validation splits and geometric future goals from the "
+        "same trajectory. The relabeled reward is 1 on next-state Cube success and 0 otherwise. Dense "
+        "HalfCheetah uses native online rewards. The frozen harness evaluates 50 seeded episodes per "
+        "checkpoint on either task. [OGBench protocol](https://github.com/seohongpark/ogbench#usage-for-offline-goal-conditioned-rl)",
+        "- Offline chunk batches stay within physical episodes and the first relabeled goal hit. Dense "
+        "online replay holds out complete episodes. The new actor, TD critic and bootstrap policy use the "
+        "same action horizon within each variant.",
         f"- Repository HEAD at report generation `{head}`. The log's own subsequent commit is "
         "outside this snapshot. The run rows use the hashes captured by training.",
     ]
@@ -110,7 +115,8 @@ def render_system(root, head, runs):
         budgets = sorted({run.config["total_steps"] for run in runs
                           if run.task == task and run.config.get("total_steps") is not None})
         if budgets:
-            lines.append(f"- `{task}` budget per run in environment steps " + ", ".join(map(str, budgets)) + ".")
+            unit = "gradient updates" if any("/offline/" in run.path for run in runs if run.task == task) else "environment steps"
+            lines.append(f"- `{task}` budget per run in {unit} " + ", ".join(map(str, budgets)) + ".")
     for path in sorted((root / "results" / "smoke").glob("*.json")):
         smoke = read(path)
         config = smoke.get("config", {})
@@ -166,8 +172,9 @@ def render_diagnostics(root, runs):
                 " / ".join(show(record.get(f"grad_norm_{name}")) for name in ("p50", "p95", "max")),
                 record.get("prox_keep_ratio"), record.get("cap_trigger_ratio"), record.get("grad_sim_agreement"),
             ))
-    lines += ["", "`grad_sim_agreement` in the matrix reports the cosine between the world-model and critic "
-              "gradients for the first action of each chunk. Norms are measured before filtering. Cap "
+    lines += ["", "`grad_sim_agreement` in the new matrix reports the cosine between the world-model and critic "
+              "gradients over the full action chunk. The archived runs used first-action gradients. "
+              "Norms are measured before filtering. Cap "
               "triggers are measured after proximity masking and before the flow-time gate."]
     probes = sorted((root / "results" / "direct-probes").glob("*.json"))
     if probes:
@@ -209,13 +216,13 @@ def comparison(runs, left_id, right_id, keys):
     return f"`{left_id}` minus `{right_id}` final `{metric}` has paired mean difference {mean:+} ({differences})."
 
 
-def render_observations(runs):
+def render_observations(runs, *, archived=False):
     lines = ["## 4. Key Observations & Anomalies", ""]
     for task in dict.fromkeys(run.task for run in runs):
         subset = [run for run in runs if run.task == task]
         completed = [run for run in subset if run.status == "OK"]
         finished = {run.run_id for run in completed if run.seed == 0}
-        if task == PRIMARY_TASK:
+        if archived:
             pending = [run_id for run_id in RUN_IDS if run_id not in finished]
             if pending:
                 lines.append(f"- `{task}` seed-zero runs still lacking a completed result "
@@ -223,8 +230,8 @@ def render_observations(runs):
             else:
                 lines.append(f"- `{task}` seed-zero screening completed for E01–E08.")
         else:
-            lines.append(f"- `{task}` follows up the baselines and up to two WM variants selected on Cube. "
-                         "Completed seed-zero configurations " + (", ".join(sorted(finished)) or "—") + ".")
+            lines.append(f"- `{task}` completed seed-zero configurations "
+                         + (", ".join(sorted(finished)) or "—") + ".")
         checkpoints = [entry for run in completed for entry in run.evaluations]
         if checkpoints and all(entry.get("success_rate") == 0 and entry.get("mean_return") == 0 for entry in checkpoints):
             lines.append(f"- Every saved checkpoint from completed `{task}` runs is at the zero-return and "
@@ -235,16 +242,19 @@ def render_observations(runs):
             successes = sum(run.data["completed_episode_successes"] for run in completed)
             lines.append(f"- Completed `{task}` runs recorded {successes} training episode successes "
                          f"across {show(episode_count)} completed training episodes.")
-        h1a = [comparison(subset, "E05", baseline, SHARED_CONFIG) for baseline in ("E01", "E02")]
+        baselines = ("E01", "E02") if archived else ("E01-chunk", "E02-chunk")
+        h1a = [comparison(subset, "E05", baseline, SHARED_CONFIG) for baseline in baselines]
         lines.append(f"- `{task}` H1A. " + " ".join(h1a))
         lines.append(f"- `{task}` H1B. " + comparison(subset, "E07", "E05", SHARED_CONFIG + WM_CONFIG))
     if not runs:
         lines.append("- No main experiment JSON is present. H1A and H1B have yet to be measured.")
+    if archived:
+        lines.append("- Archived E01 and E02 use primitive-action policies, so H1A changed both gradient "
+                     "source and action representation in the previous protocol.")
+    else:
+        lines.append("- The sanity gate uses primitive FQL and QF3. The new H1A comparison uses the H=4 "
+                     "baselines and matches the policy and critic horizon with E05.")
     lines += [
-        "- Follow-up selection ranks the original WM configurations by final success and then best checkpoint "
-        "return on Cube at seed zero. The declared tie order starts with E05 and E07.",
-        "- H1A changes both the gradient source and the action representation. WM-QF3 uses a chunk policy, "
-        "while the baseline runs use primitive-action policies. The paired results are preliminary screening evidence.",
         "- FQL uses the shared PyTorch backbone and minimum target Q in the pure online regime. "
         "[FQL paper](https://arxiv.org/abs/2502.02538)",
         "- E02 follows Gemini's endpoint-mask QF3 formula. Its critic receives the raw predicted endpoint, "
@@ -278,29 +288,36 @@ def render_observations(runs):
     return lines
 
 
-def render_next(runs):
+def render_next(root, runs):
     lines = ["## 5. Recommended Next Actions for Tomorrow Morning", ""]
+    status_path = root / "results" / "protocol_status.json"
+    if status_path.exists():
+        decision = read(status_path)
+        lines.extend(f"- {item}" for item in decision.get("next_steps", []))
     if not runs:
-        return lines + ["- Complete the seed-zero screen before interpreting either hypothesis."]
-    complete = {run.run_id for run in runs if run.seed == 0 and run.status == "OK"
-                and run.task == "cube-single-play-v0"}
-    if complete != set(RUN_IDS):
-        lines.append("- Complete the primary task's missing seed-zero runs and inspect exact failures before extending the matrix.")
+        lines.append("- Verify primitive FQL and QF3 on the official offline Cube dataset before running the WM matrix.")
     return lines + [
-        "- If Cube stays at the sparse-reward floor, first test a common OGBench offline-to-online warm start "
-        "for FQL, QF3 and the selected WM variants under the same frozen evaluation. Measure positive reward "
-        "coverage in replay before scaling the run budget.",
-        "- For a positive WM signal, add a horizon-matched actor control and the paper's clipped-query QF3 "
-        "baseline before attributing the improvement to the model gradient. Match guidance strength when "
-        "comparing flow-time gates and measure action-mode coverage directly.",
+        "- Expand the two chunk baselines and top two WM configurations to seeds 1 and 2 after clear "
+        "seed-zero separation. A dense fallback provides a control task with a learning signal.",
+        "- Before attributing a positive WM result to guidance, add the paper's clipped-query QF3 baseline. "
+        "Match guidance strength when comparing flow-time gates and measure action-mode coverage directly.",
     ]
 
 
 def report(root, head):
-    runs = load_runs(root)
+    runs = load_runs(root, "offline") + load_runs(root, "dense")
+    archived = load_runs(root)
+    status_path = root / "results" / "protocol_status.json"
+    status = read(status_path) if status_path.exists() else {}
+    overview = ["# WM-QF3 experiment log"]
+    if status.get("summary"):
+        overview += ["", status["summary"] + " [Protocol record](results/protocol_status.json)"]
+    archive = ["## Archive", "", "Cube pure-online screening with a 20,000-environment-step budget."]
+    archive += ["", "### Archived pure-online results", "", *render_results(archived)[2:]]
+    archive += ["", "### Archived observations and failures", "", *render_observations(archived, archived=True)[2:]]
     sections = (
-        ["# WM-QF3 experiment log"], render_system(root, head, runs), render_results(runs),
-        render_diagnostics(root, runs), render_observations(runs), render_next(runs),
+        overview, render_system(root, head, runs), render_results(runs),
+        render_diagnostics(root, runs), render_observations(runs), render_next(root, runs), archive,
     )
     return "\n\n".join("\n".join(section).rstrip() for section in sections) + "\n"
 
