@@ -1,0 +1,1 @@
+{"task": "cube-single-play-v0", "checkpoint": ".raw/gpu-smoke/qf3-h1.pt", "mean_return": 0.0, "std_return": 0.0, "success_rate": 0.0, "eval_wall_time_s": 8.209119839011692, "peak_vram_gb": 0.009688576, "eval_episodes": 50, "eval_env_steps": 10000}

@@ -1,0 +1,83 @@
+{
+  "best_return": 0.0,
+  "completed_episode_successes": 0,
+  "completed_training_episodes": 1,
+  "config": {
+    "algo": "wm_qf3",
+    "batch_size": 16,
+    "cap": 10.0,
+    "checkpoint": ".raw/gpu-smoke/wm_qf3-h4.pt",
+    "cpu_threads": 1,
+    "device": "cuda",
+    "diagnostic_every": 5000,
+    "diagnostics_at_end": true,
+    "eval_every": 10000,
+    "eval_policy_seed": 600000,
+    "flow_steps": 2,
+    "fql_alpha": 10.0,
+    "gamma": 0.99,
+    "goal_dim": 28,
+    "hidden_dim": 32,
+    "horizon": 4,
+    "lambda_q": 1.0,
+    "lambda_wm": 1.0,
+    "lr": 0.0003,
+    "progress_every": 10,
+    "prox_delta": 0.3,
+    "random_action_prob": 0.1,
+    "replay_capacity": 100000,
+    "result": ".raw/gpu-smoke/wm_qf3-h4.json",
+    "seed": 0,
+    "target_tau": 0.005,
+    "task": "cube-single-play-v0",
+    "tau_min": 0.5,
+    "total_steps": 240,
+    "warmup": 210,
+    "wm_warmup": 0
+  },
+  "diagnostics": [
+    {
+      "cap_trigger_ratio": 0.0,
+      "grad_norm_max": 0.005280356388539076,
+      "grad_norm_p50": 0.0032659212592989206,
+      "grad_norm_p95": 0.004376300610601902,
+      "grad_sim_agreement": 0.23680052161216736,
+      "late_tau_ratio": 0.40625,
+      "prox_keep_ratio": 0.4625000059604645,
+      "step": 240,
+      "updates": 30,
+      "wm_mse_1step": 0.11168259382247925,
+      "wm_mse_Hstep": 0.1437160074710846
+    }
+  ],
+  "evaluations": [
+    {
+      "eval_env_steps": 10000,
+      "eval_episodes": 50,
+      "eval_wall_time_s": 8.137576477020048,
+      "mean_return": 0.0,
+      "peak_vram_gb": 0.019000832,
+      "std_return": 0.0,
+      "step": 240,
+      "success_rate": 0.0,
+      "updates": 30
+    }
+  ],
+  "final": {
+    "eval_env_steps": 10000,
+    "eval_episodes": 50,
+    "eval_wall_time_s": 8.137576477020048,
+    "mean_return": 0.0,
+    "peak_vram_gb": 0.019000832,
+    "std_return": 0.0,
+    "step": 240,
+    "success_rate": 0.0,
+    "updates": 30
+  },
+  "first_positive_reward_step": null,
+  "git_hash": "0dc2d46",
+  "peak_vram_gb": 0.019919872,
+  "status": "OK",
+  "updates": 30,
+  "wall_time_s": 10.22469351394102
+}
