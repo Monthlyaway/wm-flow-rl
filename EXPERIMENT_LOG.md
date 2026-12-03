@@ -6,7 +6,7 @@
 - Python 3.12.13, PyTorch 2.7.1+cu128, CUDA runtime 12.8, NVIDIA driver 570.153.02.
 - Packages `gymnasium==1.4.0`, `mujoco==4.1.0`, `numpy==2.5.5`, `ogbench==1.2.2`.
 - Pure online off-policy training with the original simulator rewards. OGBench evaluates state observations conditioned on the episode goal and records the environment success flag. If a Gymnasium MuJoCo fallback appears, its episode return is measured on the native reward scale and is interpreted separately. Those tasks have no goal-success metric.
-- Repository HEAD at report generation `5dc5f66`. The log's own subsequent commit is outside this snapshot. The run rows use the hashes captured by training.
+- Repository HEAD at report generation `9040e84`. The log's own subsequent commit is outside this snapshot. The run rows use the hashes captured by training.
 - `cube-single-play-v0` budget per run in environment steps 20000.
 - Smoke `cube-single-play-v0` over 50 episodes recorded mean return 0.0 and success 0.0. [fql-h1](results/smoke/fql-h1.json)
 - Smoke `cube-single-play-v0` over 50 episodes recorded mean return 0.0 and success 0.0. [qf3-checkpoint-eval](results/smoke/qf3-checkpoint-eval.json)
@@ -21,6 +21,7 @@
 | Run ID | Git Hash | Task | Algo & Key Config | Seed | Final Return / Success | Best Return | Wall Time (min) | Peak VRAM (GB) | Status (OK/NaN/Timeout) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | [E01-s0](results/cube-single-play-v0/E01-s0.json) | 5dc5f66 | cube-single-play-v0 | FQL (H=1) | 0 | 0.0 / 0.0 | 0.0 | 1.922 | 0.038185472 | OK |
+| [E02-s0](results/cube-single-play-v0/E02-s0.json) | 9040e84 | cube-single-play-v0 | QF3 (H=1, δ=0.3) | 0 | 0.0 / 0.0 | 0.0 | 2.016 | 0.033327104 | OK |
 
 Wall time is converted from saved seconds and displayed to three decimal places. Missing measurements are shown as `—`. Run links contain the raw values.
 
@@ -33,7 +34,7 @@ Wall time is converted from saved seconds and displayed to three decimal places.
 
 ## 4. Key Observations & Anomalies
 
-- `cube-single-play-v0` seed-zero runs still lacking a completed result E02, E03, E04, E05, E06, E07, E08.
+- `cube-single-play-v0` seed-zero runs still lacking a completed result E03, E04, E05, E06, E07, E08.
 - Every saved checkpoint from completed `cube-single-play-v0` runs is at the zero-return and zero-success floor, leaving learning performance inconclusive on that task.
 - `cube-single-play-v0` H1A. `E05` vs `E01` has no configuration-matched completed seed pair. `E05` vs `E02` has no configuration-matched completed seed pair.
 - `cube-single-play-v0` H1B. `E07` vs `E05` has no configuration-matched completed seed pair.
@@ -43,6 +44,7 @@ Wall time is converted from saved seconds and displayed to three decimal places.
 ### Saved evaluation checkpoints
 
 - `cube-single-play-v0` [E01-s0](results/cube-single-play-v0/E01-s0.json) at environment steps (return / success) 10000 → 0.0 / 0.0, 20000 → 0.0 / 0.0.
+- `cube-single-play-v0` [E02-s0](results/cube-single-play-v0/E02-s0.json) at environment steps (return / success) 10000 → 0.0 / 0.0, 20000 → 0.0 / 0.0.
 
 ## 5. Recommended Next Actions for Tomorrow Morning
 
