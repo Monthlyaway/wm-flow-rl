@@ -1,0 +1,1 @@
+{"task": "cube-single-play-v0", "checkpoint": null, "mean_return": 0.0, "std_return": 0.0, "success_rate": 0.0, "eval_wall_time_s": 4.891613421961665, "peak_vram_gb": null, "eval_episodes": 50, "eval_env_steps": 10000}

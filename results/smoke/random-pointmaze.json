@@ -1,0 +1,1 @@
+{"task": "pointmaze-medium-navigate-v0", "checkpoint": null, "mean_return": 0.0, "std_return": 0.0, "success_rate": 0.0, "eval_wall_time_s": 1.731435070047155, "peak_vram_gb": null, "eval_episodes": 50, "eval_env_steps": 50000}

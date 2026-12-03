@@ -1,0 +1,21 @@
+{
+  "host": "5090gpu-edge-11",
+  "python": "3.12.13",
+  "torch": "2.7.1+cu128",
+  "cuda_runtime": "12.8",
+  "cuda_driver": "570.153.02",
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "compute_capability": [
+    12,
+    0
+  ],
+  "nvidia_smi_total_mib": 32607,
+  "torch_total_memory_bytes": 33671479296,
+  "cuda_kernel_sum_of_squares_0_through_7": 140.0,
+  "packages": {
+    "ogbench": "1.2.2",
+    "gymnasium": "1.4.0",
+    "mujoco": "4.1.0",
+    "numpy": "2.5.5"
+  }
+}
