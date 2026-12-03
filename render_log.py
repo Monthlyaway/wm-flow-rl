@@ -165,6 +165,35 @@ def render_results(runs):
                     "Missing measurements are shown as `—`. Run links contain the raw values."]
 
 
+def render_followup(root):
+    path = root / "results" / "validation" / "offline-follow-up.json"
+    if not path.exists():
+        return []
+    summary = read(path)
+    lines = ["### Final success by training seed", ""] + table((
+        "Task", "Configuration", "Seed 0", "Seed 1", "Seed 2", "Seed 1–2 mean",
+    ))
+
+    def percent(value):
+        return f"{value:.1%}" if value is not None else None
+
+    for task in ("cube", "pointmaze"):
+        for method, result in summary[task].items():
+            rates = result["final_success_by_seed"]
+            lines.append(row(
+                task, method, *(percent(rates.get(str(seed))) for seed in range(3)),
+                percent(result["two_confirmatory_seeds_mean"]),
+            ))
+    lines += ["", "Training seeds 1 and 2 are the Cube follow-up after selection on seed 0. "
+              "A single PointMaze seed is exploratory. [Raw summary](results/validation/offline-follow-up.json)"]
+    if rescue := summary.get("lower_guidance"):
+        lines += ["", f"The separate E05 reduced-guidance trial recorded status `{rescue['status']}`. "
+                  f"Best and final success were {show(percent(rescue['trial_best']))} and "
+                  f"{show(percent(rescue['trial_final']))}. The original E05 run recorded "
+                  f"{show(percent(rescue['original_best']))} best and {show(percent(rescue['original_final']))} final."]
+    return lines
+
+
 def render_diagnostics(root, runs):
     lines = ["## 3. Diagnostic Signals Table", ""] + table((
         "Run ID", "wm_mse_1step", "wm_mse_Hstep", "grad_norm_p50 / p95 / max", "prox_keep_ratio",
@@ -238,7 +267,7 @@ def render_observations(runs, *, archived=False):
         if archived:
             pending = [run_id for run_id in RUN_IDS if run_id not in finished]
             if pending:
-                lines.append(f"- `{task}` seed-zero runs still lacking a completed result "
+                lines.append(f"- The protocol pivot closed the archived `{task}` screen before completion of "
                              + ", ".join(pending) + ".")
             else:
                 lines.append(f"- `{task}` seed-zero screening completed for E01–E08.")
@@ -275,7 +304,8 @@ def render_observations(runs, *, archived=False):
         "and the original paper queries a velocity-residual-clipped action. "
         "[QF3 paper, §3](https://qf3-rl.github.io/data/qf3.pdf#page=5)",
         "- The flow-time comparison changes both the time window and total guidance strength. It measures "
-        "the effect of applying the gate in this implementation. Mode selection was not measured.",
+        "the effect of applying the gate in this implementation. A test of mode selection would require "
+        "an action-diversity measurement.",
         "- WM-QF3 acts on the first action of each sampled chunk and replans at every environment step. "
         "The world model rolls out primitive transitions and the return tail uses a target critic with the "
         "terminal action held fixed. [MAC chunk model](https://openreview.net/forum?id=WXGb9unEHo)",
@@ -331,8 +361,12 @@ def report(root, head):
     archive = ["## Archive", "", "Cube pure-online screening with a 20,000-environment-step budget."]
     archive += ["", "### Archived pure-online results", "", *render_results(archived)[2:]]
     archive += ["", "### Archived observations and failures", "", *render_observations(archived, archived=True)[2:]]
+    results = render_results(runs)
+    followup = render_followup(root)
+    if followup:
+        results[2:2] = [*followup, ""]
     sections = (
-        overview, render_system(root, head, runs), render_results(runs),
+        overview, render_system(root, head, runs), results,
         render_diagnostics(root, runs), render_observations(runs), render_next(root, runs), archive,
     )
     return "\n\n".join("\n".join(section).rstrip() for section in sections) + "\n"
