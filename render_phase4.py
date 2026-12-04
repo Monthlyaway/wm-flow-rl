@@ -200,6 +200,12 @@ def replay_record(root, task, seed):
     return Record(path, summary, B)
 
 
+def paired_mac_record(replay):
+    final = replay.data.get("paired_mac") or {}
+    status = replay.status if final.get("success_rate") is not None else None
+    return Record(replay.path, {"status": status, "final": final}, replay.host)
+
+
 def latency_fields(record):
     if record.status != "OK":
         return None, None, None
@@ -214,23 +220,25 @@ def mac_comparison(root):
         mac_records = [load(root, mac, seed) for seed in SEEDS]
         archive_records = [load(root, historical, seed) for seed in SEEDS]
         replay_records = [replay_record(root, mac.task, seed) for seed in SEEDS]
-        for seed, mac_run, past, replay in zip(SEEDS, mac_records, archive_records, replay_records):
-            rows.append((mac.task, seed, MAC_RS, mac_run.host, score(mac_run), *latency_fields(mac_run)))
+        paired_records = [paired_mac_record(replay) for replay in replay_records]
+        for seed, mac_run, past, replay, paired_mac in zip(SEEDS, mac_records, archive_records, replay_records, paired_records):
+            rows.append((mac.task, seed, f"{MAC_RS}, main B2 evaluation", mac_run.host, score(mac_run), *latency_fields(mac_run)))
             rows.append((mac.task, seed, f"{historical.method}, archived", past.host, score(past), *latency_fields(past)))
             rows.append((mac.task, seed, "First-order checkpoint replay", replay.host, score(replay), *latency_fields(replay)))
+            rows.append((mac.task, seed, f"{MAC_RS} checkpoint replay", paired_mac.host, score(paired_mac), *latency_fields(paired_mac)))
             replay_time = replay.final.get("eval_wall_time_s")
-            mac_time = mac_run.final.get("eval_wall_time_s")
+            mac_time = paired_mac.final.get("eval_wall_time_s")
             replay_steps = replay.final.get("eval_env_steps")
-            mac_steps = mac_run.final.get("eval_env_steps")
-            if (replay.status == "OK" == mac_run.status and replay.host == mac_run.host
+            mac_steps = paired_mac.final.get("eval_env_steps")
+            if (replay.status == "OK" == paired_mac.status and replay.host == mac_run.host
                     and replay_time is not None and replay_time > 0 and mac_time is not None):
                 ratio = mac_time / replay_time
                 transition_ratio = ratio * replay_steps / mac_steps if replay_steps and mac_steps else None
-                delta = mac_run.successes - replay.successes if mac_run.successes is not None and replay.successes is not None else None
+                delta = paired_mac.successes - replay.successes if paired_mac.successes is not None and replay.successes is not None else None
                 ratios.append((mac.task, seed, f"{delta:+d}" if delta is not None else None,
                                numeric(ratio, ".3f"), numeric(transition_ratio, ".3f")))
-        for label, records in ((MAC_RS, mac_records), ("First-order archived", archive_records),
-                               ("First-order checkpoint replay", replay_records)):
+        for label, records in ((f"{MAC_RS}, main B2 evaluation", mac_records), ("First-order archived", archive_records),
+                               ("First-order checkpoint replay", replay_records), (f"{MAC_RS} checkpoint replay", paired_records)):
             seconds = [record.final["eval_wall_time_s"] for record in records
                        if record.status == "OK" and record.final.get("eval_wall_time_s") is not None]
             totals.append((mac.task, label, total(records), numeric(median(seconds) if seconds else None, ".3f")))
@@ -239,7 +247,7 @@ def mac_comparison(root):
              *table(("Task", "Arm", "Final successes", "Median eval seconds across recorded seeds"), totals), "",
              *table(("Task", "Seed", "Arm", "Host", "Final successes", "Eval seconds", "Env transitions", "Eval ms per env transition"), rows)]
     if ratios:
-        lines += ["", "Paired differences and ratios on RTX 4090 D", "",
+        lines += ["", "Paired differences and ratios from the two checkpoint replays on RTX 4090 D", "",
                   *table(("Task", "Seed", "MAC-RS success Δ", "MAC-RS / first-order eval wall time",
                           "MAC-RS / first-order eval time per env transition"), ratios)]
     return lines

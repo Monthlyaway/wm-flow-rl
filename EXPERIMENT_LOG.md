@@ -37,33 +37,41 @@ The archived first-order scores use RTX 5090. The same-hardware checkpoint repla
 
 | Task | Arm | Final successes | Median eval seconds across recorded seeds |
 | --- | --- | --- | --- |
-| cube-single-play-v0 | MAC-RS-16 | — | — |
+| cube-single-play-v0 | MAC-RS-16, main B2 evaluation | — | — |
 | cube-single-play-v0 | First-order archived | 140/150 | 5.811 |
 | cube-single-play-v0 | First-order checkpoint replay | — | — |
-| pointmaze-medium-navigate-v0 | MAC-RS-16 | — | — |
+| cube-single-play-v0 | MAC-RS-16 checkpoint replay | — | — |
+| pointmaze-medium-navigate-v0 | MAC-RS-16, main B2 evaluation | — | — |
 | pointmaze-medium-navigate-v0 | First-order archived | 137/150 | 4.357 |
 | pointmaze-medium-navigate-v0 | First-order checkpoint replay | — | — |
+| pointmaze-medium-navigate-v0 | MAC-RS-16 checkpoint replay | — | — |
 
 | Task | Seed | Arm | Host | Final successes | Eval seconds | Env transitions | Eval ms per env transition |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| cube-single-play-v0 | 0 | MAC-RS-16 | 4090-edge-04 | Pending | — | — | — |
+| cube-single-play-v0 | 0 | MAC-RS-16, main B2 evaluation | 4090-edge-04 | Pending | — | — | — |
 | cube-single-play-v0 | 0 | Direct-Chunk WM-QF3, gate off, archived | 5090-edge-11 | [46/50](results/phase3/cube-single-play-v0/P3-C-WM4-nogate-s0.json) | 5.811 | 4348 | 1.337 |
 | cube-single-play-v0 | 0 | First-order checkpoint replay | 4090-edge-04 | Pending | — | — | — |
-| cube-single-play-v0 | 1 | MAC-RS-16 | 4090-edge-04 | Pending | — | — | — |
+| cube-single-play-v0 | 0 | MAC-RS-16 checkpoint replay | 4090-edge-04 | Pending | — | — | — |
+| cube-single-play-v0 | 1 | MAC-RS-16, main B2 evaluation | 4090-edge-04 | Pending | — | — | — |
 | cube-single-play-v0 | 1 | Direct-Chunk WM-QF3, gate off, archived | 5090-edge-11 | [47/50](results/phase3/cube-single-play-v0/P3-C-WM4-nogate-s1.json) | 6.231 | 4673 | 1.333 |
 | cube-single-play-v0 | 1 | First-order checkpoint replay | 4090-edge-04 | Pending | — | — | — |
-| cube-single-play-v0 | 2 | MAC-RS-16 | 4090-edge-04 | Pending | — | — | — |
+| cube-single-play-v0 | 1 | MAC-RS-16 checkpoint replay | 4090-edge-04 | Pending | — | — | — |
+| cube-single-play-v0 | 2 | MAC-RS-16, main B2 evaluation | 4090-edge-04 | Pending | — | — | — |
 | cube-single-play-v0 | 2 | Direct-Chunk WM-QF3, gate off, archived | 5090-edge-11 | [47/50](results/phase3/cube-single-play-v0/P3-C-WM4-nogate-s2.json) | 5.575 | 3931 | 1.418 |
 | cube-single-play-v0 | 2 | First-order checkpoint replay | 4090-edge-04 | Pending | — | — | — |
-| pointmaze-medium-navigate-v0 | 0 | MAC-RS-16 | 4090-edge-04 | Pending | — | — | — |
+| cube-single-play-v0 | 2 | MAC-RS-16 checkpoint replay | 4090-edge-04 | Pending | — | — | — |
+| pointmaze-medium-navigate-v0 | 0 | MAC-RS-16, main B2 evaluation | 4090-edge-04 | Pending | — | — | — |
 | pointmaze-medium-navigate-v0 | 0 | Direct-Chunk WM-QF3, gate η = 0.5, archived | 5090-edge-11 | [42/50](results/phase2/C/P2-P-WM4-s0.json) | 5.086 | 26445 | 0.192 |
 | pointmaze-medium-navigate-v0 | 0 | First-order checkpoint replay | 4090-edge-04 | Pending | — | — | — |
-| pointmaze-medium-navigate-v0 | 1 | MAC-RS-16 | 4090-edge-04 | Pending | — | — | — |
+| pointmaze-medium-navigate-v0 | 0 | MAC-RS-16 checkpoint replay | 4090-edge-04 | Pending | — | — | — |
+| pointmaze-medium-navigate-v0 | 1 | MAC-RS-16, main B2 evaluation | 4090-edge-04 | Pending | — | — | — |
 | pointmaze-medium-navigate-v0 | 1 | Direct-Chunk WM-QF3, gate η = 0.5, archived | 5090-edge-11 | [49/50](results/phase2/C/P2-P-WM4-s1.json) | 3.653 | 17646 | 0.207 |
 | pointmaze-medium-navigate-v0 | 1 | First-order checkpoint replay | 4090-edge-04 | Pending | — | — | — |
-| pointmaze-medium-navigate-v0 | 2 | MAC-RS-16 | 4090-edge-04 | Pending | — | — | — |
+| pointmaze-medium-navigate-v0 | 1 | MAC-RS-16 checkpoint replay | 4090-edge-04 | Pending | — | — | — |
+| pointmaze-medium-navigate-v0 | 2 | MAC-RS-16, main B2 evaluation | 4090-edge-04 | Pending | — | — | — |
 | pointmaze-medium-navigate-v0 | 2 | Direct-Chunk WM-QF3, gate η = 0.5, archived | 5090-edge-11 | [46/50](results/phase2/C/P2-P-WM4-s2.json) | 4.357 | 18270 | 0.238 |
 | pointmaze-medium-navigate-v0 | 2 | First-order checkpoint replay | 4090-edge-04 | Pending | — | — | — |
+| pointmaze-medium-navigate-v0 | 2 | MAC-RS-16 checkpoint replay | 4090-edge-04 | Pending | — | — | — |
 
 ### Same-host directional-gate ablation
 
