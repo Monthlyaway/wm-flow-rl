@@ -1,5 +1,108 @@
 # WM-QF3 experiment log
 
+## Phase 3 Summary Table
+
+Of 22 core runs, 3 have an OK result, 0 failed, 0 were skipped and 19 are pending.
+Counts use the final 150,000-update checkpoint with 50 frozen evaluation episodes per seed.
+Phase 3 uses official OGBench splits, full goal features, geometric relabeling, batch size 256 and ten Euler steps.
+
+### `cube-single-play-v0` official-protocol comparison, H=4
+
+| Method | Host | Seed 0 | Seed 1 | Seed 2 | Final successes |
+| --- | --- | --- | --- | --- | --- |
+| FQL | 5090-edge-11 | [30/50](results/offline/cube-single-play-v0/E01-chunk-s0.json) (Phase 1) | [37/50](results/offline/cube-single-play-v0/E01-chunk-s1.json) (Phase 1) | [35/50](results/offline/cube-single-play-v0/E01-chunk-s2.json) (Phase 1) | 102/150 |
+| Clipped QF3 | 5090-edge-11 | [38/50](results/phase2/A/A-QF3-4-s0.json) (Phase 2) | Pending | Pending | 38/50 |
+| Direct-Chunk WM-QF3, gate off | 5090-edge-11 | Pending | Pending | Pending | — |
+| Direct-Chunk WM-QF3, gate η = 0.5 | 5090-edge-11 | Pending | Pending | Pending | — |
+
+### `pointmaze-medium-navigate-v0` official-protocol comparison, H=4
+
+| Method | Host | Seed 0 | Seed 1 | Seed 2 | Final successes |
+| --- | --- | --- | --- | --- | --- |
+| FQL | 5090-edge-11 | [40/50](results/phase2/C/P2-P-FQL4-s0.json) (Phase 2) | [45/50](results/phase2/C/P2-P-FQL4-s1.json) (Phase 2) | [40/50](results/phase2/C/P2-P-FQL4-s2.json) (Phase 2) | 125/150 |
+| Clipped QF3 | 5090-edge-11 | [46/50](results/phase2/C/P2-P-QF34-s0.json) (Phase 2) | [38/50](results/phase2/C/P2-P-QF34-s1.json) (Phase 2) | [43/50](results/phase2/C/P2-P-QF34-s2.json) (Phase 2) | 127/150 |
+| Direct-Chunk WM-QF3, gate off | 4090-edge-04 | [38/50](results/phase3/pointmaze-medium-navigate-v0/P3-PM-WM4-nogate-s0.json) | [50/50](results/phase3/pointmaze-medium-navigate-v0/P3-PM-WM4-nogate-s1.json) | [41/50](results/phase3/pointmaze-medium-navigate-v0/P3-PM-WM4-nogate-s2.json) | 129/150 |
+| Direct-Chunk WM-QF3, gate η = 0.5 | 5090-edge-11 | [42/50](results/phase2/C/P2-P-WM4-s0.json) (Phase 2) | [49/50](results/phase2/C/P2-P-WM4-s1.json) (Phase 2) | [46/50](results/phase2/C/P2-P-WM4-s2.json) (Phase 2) | 137/150 |
+
+The PointMaze Medium gate comparison pairs seeds across hosts. The ungated B1 arm uses the RTX 4090 and the archived gated arm uses the RTX 5090, so this comparison also includes a hardware change.
+
+| Method | Comparator | Seed 0 Δ | Seed 1 Δ | Seed 2 Δ | Paired total Δ |
+| --- | --- | --- | --- | --- | --- |
+| Direct-Chunk WM-QF3, gate η = 0.5 | Direct-Chunk WM-QF3, gate off | +4 | -1 | +5 | +8/150 |
+| Direct-Chunk WM-QF3, gate η = 0.5 | Clipped QF3 | -4 | +11 | +3 | +10/150 |
+| Direct-Chunk WM-QF3, gate η = 0.5 | FQL | +2 | +4 | +6 | +12/150 |
+
+### Hard OGBench generalization screen, seed 0 and H=4
+
+| Task | Group | Host | FQL | Clipped QF3 | Direct-Chunk WM-QF3, gate η = 0.5 |
+| --- | --- | --- | --- | --- | --- |
+| pointmaze-large-navigate-v0 | B2 | 4090-edge-04 | Pending | Pending | Pending |
+| antmaze-medium-navigate-v0 | A2 | 5090-edge-11 | Pending | Pending | Pending |
+| cube-double-play-v0 | A2 | 5090-edge-11 | Pending | Pending | Pending |
+
+#### Official archive preparation
+
+| Task | Status | Seconds | Detail |
+| --- | --- | --- | --- |
+| pointmaze-large-navigate-v0 | Pending | — | — |
+| antmaze-medium-navigate-v0 | Pending | — | — |
+| cube-double-play-v0 | Pending | — | — |
+
+#### Optional queue expansions
+
+| Group | Task | Host | Decision | Reason |
+| --- | --- | --- | --- | --- |
+| A3 | — | — | Pending | — |
+| B4 | — | — | Pending | — |
+
+### H=8 gradient-scale test, seed 0
+
+| Task | WM action-gradient scale | Host | Run | Status | Final success | Best success | Effective WM/CFM at last diagnostic | WM–critic cosine at last diagnostic | Post-warmup median ratio | Post-warmup peak ratio |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| pointmaze-medium-navigate-v0 | Phase 2 unnormalized | 5090-edge-11 | [P2-P-WM8-s0](results/phase2/C/P2-P-WM8-s0.json) | OK | 32/50 | 45/50 | 3.0079 | 0.90536 | 0.67751 | 3.0079 |
+| pointmaze-medium-navigate-v0 | Batch-RMS normalization | 4090-edge-04 | P3-PM-WM8-norm-s0 | Pending | — | — | — | — | — | — |
+| cube-single-play-v0 | Batch-RMS normalization | 4090-edge-04 | P3-C-WM8-norm-s0 | Pending | — | — | — | — | — | — |
+
+The PointMaze before/after comparison also spans the RTX 5090 and RTX 4090. Cube has no official-protocol unnormalized H=8 baseline.
+
+The batch-RMS target is 0.027972. [Calibration record](results/phase3/rms-calibration.json)
+
+### Full run records
+
+Superseded attempts are archived as nonformal runs and excluded from summary totals.
+
+| Group | Task | Run | Status | Host | GPU | Git | Updates | Final | Best | Wall seconds | Peak GB | Trace |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Phase 1 | cube-single-play-v0 | [E01-chunk-s0](results/offline/cube-single-play-v0/E01-chunk-s0.json) (Phase 1) | OK | 5090-edge-11 | NVIDIA GeForce RTX 5090 | d781bb6 | 150000 | 30/50 | 35/50 | 347.372 | 0.039642 | [JSONL](results/offline/cube-single-play-v0/E01-chunk-s0.jsonl) |
+| Phase 1 | cube-single-play-v0 | [E01-chunk-s1](results/offline/cube-single-play-v0/E01-chunk-s1.json) (Phase 1) | OK | 5090-edge-11 | NVIDIA GeForce RTX 5090 | 754e830 | 150000 | 37/50 | 37/50 | 345.615 | 0.039642 | [JSONL](results/offline/cube-single-play-v0/E01-chunk-s1.jsonl) |
+| Phase 1 | cube-single-play-v0 | [E01-chunk-s2](results/offline/cube-single-play-v0/E01-chunk-s2.json) (Phase 1) | OK | 5090-edge-11 | NVIDIA GeForce RTX 5090 | 152b5a6 | 150000 | 35/50 | 35/50 | 348.674 | 0.039642 | [JSONL](results/offline/cube-single-play-v0/E01-chunk-s2.jsonl) |
+| Phase 2 | cube-single-play-v0 | [A-QF3-4-s0](results/phase2/A/A-QF3-4-s0.json) (Phase 2) | OK | 5090-edge-11 | NVIDIA GeForce RTX 5090 | 8050bc6 | 150000 | 38/50 | 45/50 | 315.460 | 0.036199 | [JSONL](results/phase2/A/A-QF3-4-s0.jsonl) |
+| Phase 2 | pointmaze-medium-navigate-v0 | [P2-P-FQL4-s0](results/phase2/C/P2-P-FQL4-s0.json) (Phase 2) | OK | 5090-edge-11 | NVIDIA GeForce RTX 5090 | 1591f38 | 150000 | 40/50 | 44/50 | 306.375 | 0.037202 | [JSONL](results/phase2/C/P2-P-FQL4-s0.jsonl) |
+| Phase 2 | pointmaze-medium-navigate-v0 | [P2-P-FQL4-s1](results/phase2/C/P2-P-FQL4-s1.json) (Phase 2) | OK | 5090-edge-11 | NVIDIA GeForce RTX 5090 | 72c9a70 | 150000 | 45/50 | 45/50 | 306.314 | 0.037202 | [JSONL](results/phase2/C/P2-P-FQL4-s1.jsonl) |
+| Phase 2 | pointmaze-medium-navigate-v0 | [P2-P-FQL4-s2](results/phase2/C/P2-P-FQL4-s2.json) (Phase 2) | OK | 5090-edge-11 | NVIDIA GeForce RTX 5090 | 7a316e3 | 150000 | 40/50 | 40/50 | 307.611 | 0.037202 | [JSONL](results/phase2/C/P2-P-FQL4-s2.jsonl) |
+| Phase 2 | pointmaze-medium-navigate-v0 | [P2-P-QF34-s0](results/phase2/C/P2-P-QF34-s0.json) (Phase 2) | OK | 5090-edge-11 | NVIDIA GeForce RTX 5090 | 7d79e88 | 150000 | 46/50 | 46/50 | 298.292 | 0.03445 | [JSONL](results/phase2/C/P2-P-QF34-s0.jsonl) |
+| Phase 2 | pointmaze-medium-navigate-v0 | [P2-P-QF34-s1](results/phase2/C/P2-P-QF34-s1.json) (Phase 2) | OK | 5090-edge-11 | NVIDIA GeForce RTX 5090 | a715337 | 150000 | 38/50 | 40/50 | 299.950 | 0.03445 | [JSONL](results/phase2/C/P2-P-QF34-s1.jsonl) |
+| Phase 2 | pointmaze-medium-navigate-v0 | [P2-P-QF34-s2](results/phase2/C/P2-P-QF34-s2.json) (Phase 2) | OK | 5090-edge-11 | NVIDIA GeForce RTX 5090 | e590374 | 150000 | 43/50 | 43/50 | 298.871 | 0.03445 | [JSONL](results/phase2/C/P2-P-QF34-s2.jsonl) |
+| B1 | pointmaze-medium-navigate-v0 | [P3-PM-WM4-nogate-s0](results/phase3/pointmaze-medium-navigate-v0/P3-PM-WM4-nogate-s0.json) | OK | 4090-edge-04 | NVIDIA GeForce RTX 4090 D | ae41542 | 150000 | 38/50 | 48/50 | 451.606 | 0.066711 | [JSONL](results/phase3/pointmaze-medium-navigate-v0/P3-PM-WM4-nogate-s0.jsonl) |
+| B1 | pointmaze-medium-navigate-v0 | [P3-PM-WM4-nogate-s1](results/phase3/pointmaze-medium-navigate-v0/P3-PM-WM4-nogate-s1.json) | OK | 4090-edge-04 | NVIDIA GeForce RTX 4090 D | ae41542 | 150000 | 50/50 | 50/50 | 447.815 | 0.066711 | [JSONL](results/phase3/pointmaze-medium-navigate-v0/P3-PM-WM4-nogate-s1.jsonl) |
+| B1 | pointmaze-medium-navigate-v0 | [P3-PM-WM4-nogate-s2](results/phase3/pointmaze-medium-navigate-v0/P3-PM-WM4-nogate-s2.json) | OK | 4090-edge-04 | NVIDIA GeForce RTX 4090 D | ae41542 | 150000 | 41/50 | 41/50 | 452.835 | 0.066711 | [JSONL](results/phase3/pointmaze-medium-navigate-v0/P3-PM-WM4-nogate-s2.jsonl) |
+| Phase 2 | pointmaze-medium-navigate-v0 | [P2-P-WM4-s0](results/phase2/C/P2-P-WM4-s0.json) (Phase 2) | OK | 5090-edge-11 | NVIDIA GeForce RTX 5090 | 72733e7 | 150000 | 42/50 | 50/50 | 448.392 | 0.066711 | [JSONL](results/phase2/C/P2-P-WM4-s0.jsonl) |
+| Phase 2 | pointmaze-medium-navigate-v0 | [P2-P-WM4-s1](results/phase2/C/P2-P-WM4-s1.json) (Phase 2) | OK | 5090-edge-11 | NVIDIA GeForce RTX 5090 | cf98ac4 | 150000 | 49/50 | 50/50 | 448.525 | 0.066711 | [JSONL](results/phase2/C/P2-P-WM4-s1.jsonl) |
+| Phase 2 | pointmaze-medium-navigate-v0 | [P2-P-WM4-s2](results/phase2/C/P2-P-WM4-s2.json) (Phase 2) | OK | 5090-edge-11 | NVIDIA GeForce RTX 5090 | 9ae4056 | 150000 | 46/50 | 46/50 | 453.383 | 0.066711 | [JSONL](results/phase2/C/P2-P-WM4-s2.jsonl) |
+| Phase 2 | pointmaze-medium-navigate-v0 | [P2-P-WM8-s0](results/phase2/C/P2-P-WM8-s0.json) (Phase 2) | OK | 5090-edge-11 | NVIDIA GeForce RTX 5090 | bbab663 | 150000 | 32/50 | 45/50 | 459.323 | 0.067114 | [JSONL](results/phase2/C/P2-P-WM8-s0.jsonl) |
+
+#### World-model diagnostics
+
+| Run | Last diagnostic update | State MSE H-step | Reward MSE H-step | Ensemble cosine p50 | Direction keep | Effective WM/CFM | WM–critic cosine |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| [P3-PM-WM4-nogate-s0](results/phase3/pointmaze-medium-navigate-v0/P3-PM-WM4-nogate-s0.json) | 150000 | 4.6571e-05 | 0.00034921 | 0.99922 | 1 | 1.3867 | 0.95908 |
+| [P3-PM-WM4-nogate-s1](results/phase3/pointmaze-medium-navigate-v0/P3-PM-WM4-nogate-s1.json) | 150000 | 2.5898e-05 | 5.2753e-06 | 0.99927 | 1 | 0.10447 | 0.83292 |
+| [P3-PM-WM4-nogate-s2](results/phase3/pointmaze-medium-navigate-v0/P3-PM-WM4-nogate-s2.json) | 150000 | 6.7228e-05 | 0.0010768 | 0.99882 | 1 | 1.0851 | 0.96341 |
+| [P2-P-WM4-s0](results/phase2/C/P2-P-WM4-s0.json) (Phase 2) | 150000 | 4.6571e-05 | 0.00034921 | 0.99918 | 0.98438 | 0.9209 | 0.90685 |
+| [P2-P-WM4-s1](results/phase2/C/P2-P-WM4-s1.json) (Phase 2) | 150000 | 2.5898e-05 | 5.2753e-06 | 0.99928 | 1 | 0.10337 | 0.88433 |
+| [P2-P-WM4-s2](results/phase2/C/P2-P-WM4-s2.json) (Phase 2) | 150000 | 6.7228e-05 | 0.0010768 | 0.99882 | 1 | 2.8606 | 0.95839 |
+| [P2-P-WM8-s0](results/phase2/C/P2-P-WM8-s0.json) (Phase 2) | 150000 | 5.6391e-05 | 0.00043008 | 0.99899 | 0.98438 | 3.0079 | 0.90536 |
+
 ## Phase 2 Summary Table
 
 Phase 2 completed. On PointMaze H=4, Direct WM, FQL and clipped QF3 recorded 137/150, 125/150 and 127/150 final successes. At H=8 they recorded 113/150, 105/150 and 119/150. Original E08 recorded 119/150, including the archived Phase 1 seed zero.
