@@ -1,5 +1,76 @@
 # WM-QF3 experiment log
 
+## Phase 5 Summary Table
+
+The protocol uses official OGBench full goal features and pure geometric relabeling, H=4, batch size 256, ten Euler steps and the frozen 50-episode evaluator. Hybrid uses the same resln world model, observation normalization and η=0.65 across tasks.
+
+### Unified ICML main table
+
+Each cell reports final successes across seeds 0, 1 and 2 (150 episodes). A dash indicates that the arm lacks three qualifying seeds.
+
+The main table will populate as tasks reach three qualifying seeds for FQL, Clipped QF3 and Hybrid WM-QF3.
+
+### Seed-matched results and paired deltas
+
+Deltas subtract the reference from Hybrid WM-QF3 at the same seed and budget. Scene FQL and Clipped QF3 reuse their RTX 4090 D seed-0 archive with the new RTX 5090 results. For PointMaze Medium, Phase 2 FQL and Clipped QF3 ran on RTX 5090. Hybrid, WM4-nogate and MAC-RS-16 ran on RTX 4090 D. The Cube MAC-RS-16 reference also ran on RTX 4090 D. Training and evaluation timings across GPU models are hardware-dependent.
+
+| Task | Seed | FQL | Clipped QF3 | MAC-RS-16 | WM4-nogate | Hybrid WM-QF3 (resln, η=0.65) | Δ vs FQL | Δ vs Clipped QF3 | Δ vs WM4-nogate |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| scene-play-v0 | 0 | [11/50](results/phase4/scene-play-v0/P4-SC-FQL4-300k-s0.json) · 4090-edge-04 | [19/50](results/phase4/scene-play-v0/P4-SC-QF34-300k-s0.json) · 4090-edge-04 | — | [11/50](results/phase4/scene-play-v0/P4-SC-WM4-nogate-300k-s0.json) · 4090-edge-04 | — | — | — | — |
+| antmaze-medium-navigate-v0 | 0 | [7/50](results/phase4/antmaze-medium-navigate-v0/P4-AM-FQL4-500k-s0.json) · 5090-edge-11 | [11/50](results/phase4/antmaze-medium-navigate-v0/P4-AM-QF34-500k-s0.json) · 5090-edge-11 | — | [13/50](results/phase4/antmaze-medium-navigate-v0/P4-AM-WM4-nogate-500k-s0.json) · 5090-edge-11 | — | — | — | — |
+| antmaze-medium-navigate-v0 | 1 | [11/50](results/phase4/antmaze-medium-navigate-v0/P4-AM-FQL4-500k-s1.json) · 5090-edge-11 | [15/50](results/phase4/antmaze-medium-navigate-v0/P4-AM-QF34-500k-s1.json) · 5090-edge-11 | — | [10/50](results/phase4/antmaze-medium-navigate-v0/P4-AM-WM4-nogate-500k-s1.json) · 5090-edge-11 | — | — | — | — |
+| antmaze-medium-navigate-v0 | 2 | [10/50](results/phase4/antmaze-medium-navigate-v0/P4-AM-FQL4-500k-s2.json) · 5090-edge-11 | [9/50](results/phase4/antmaze-medium-navigate-v0/P4-AM-QF34-500k-s2.json) · 5090-edge-11 | — | [5/50](results/phase4/antmaze-medium-navigate-v0/P4-AM-WM4-nogate-500k-s2.json) · 5090-edge-11 | — | — | — | — |
+| cube-single-play-v0 | 0 | [30/50](results/offline/cube-single-play-v0/E01-chunk-s0.json) · 5090-edge-11 | [38/50](results/phase2/A/A-QF3-4-s0.json) · 5090-edge-11 | [46/50](results/phase4/cube-single-play-v0/P4-C-MACRS16-s0.json) · 4090-edge-04 | [46/50](results/phase3/cube-single-play-v0/P3-C-WM4-nogate-s0.json) · 5090-edge-11 | — | — | — | — |
+| cube-single-play-v0 | 1 | [37/50](results/offline/cube-single-play-v0/E01-chunk-s1.json) · 5090-edge-11 | [41/50](results/phase3/cube-single-play-v0/P3-C-QF34-s1.json) · 5090-edge-11 | [42/50](results/phase4/cube-single-play-v0/P4-C-MACRS16-s1.json) · 4090-edge-04 | [47/50](results/phase3/cube-single-play-v0/P3-C-WM4-nogate-s1.json) · 5090-edge-11 | — | — | — | — |
+| cube-single-play-v0 | 2 | [35/50](results/offline/cube-single-play-v0/E01-chunk-s2.json) · 5090-edge-11 | [44/50](results/phase3/cube-single-play-v0/P3-C-QF34-s2.json) · 5090-edge-11 | [37/50](results/phase4/cube-single-play-v0/P4-C-MACRS16-s2.json) · 4090-edge-04 | [47/50](results/phase3/cube-single-play-v0/P3-C-WM4-nogate-s2.json) · 5090-edge-11 | — | — | — | — |
+| pointmaze-medium-navigate-v0 | 0 | [40/50](results/phase2/C/P2-P-FQL4-s0.json) · 5090-edge-11 | [46/50](results/phase2/C/P2-P-QF34-s0.json) · 5090-edge-11 | [40/50](results/phase4/pointmaze-medium-navigate-v0/P4-PM-MACRS16-s0.json) · 4090-edge-04 | [38/50](results/phase3/pointmaze-medium-navigate-v0/P3-PM-WM4-nogate-s0.json) · 4090-edge-04 | — | — | — | — |
+| pointmaze-medium-navigate-v0 | 1 | [45/50](results/phase2/C/P2-P-FQL4-s1.json) · 5090-edge-11 | [38/50](results/phase2/C/P2-P-QF34-s1.json) · 5090-edge-11 | [31/50](results/phase4/pointmaze-medium-navigate-v0/P4-PM-MACRS16-s1.json) · 4090-edge-04 | [50/50](results/phase3/pointmaze-medium-navigate-v0/P3-PM-WM4-nogate-s1.json) · 4090-edge-04 | — | — | — | — |
+| pointmaze-medium-navigate-v0 | 2 | [40/50](results/phase2/C/P2-P-FQL4-s2.json) · 5090-edge-11 | [43/50](results/phase2/C/P2-P-QF34-s2.json) · 5090-edge-11 | [30/50](results/phase4/pointmaze-medium-navigate-v0/P4-PM-MACRS16-s2.json) · 4090-edge-04 | [41/50](results/phase3/pointmaze-medium-navigate-v0/P3-PM-WM4-nogate-s2.json) · 4090-edge-04 | — | — | — | — |
+| pointmaze-large-navigate-v0 | 0 | [39/50](results/phase3/pointmaze-large-navigate-v0/P3-PL-FQL4-s0.json) · 4090-edge-04 | [32/50](results/phase3/pointmaze-large-navigate-v0/P3-PL-QF34-s0.json) · 4090-edge-04 | — | [37/50](results/phase4/pointmaze-large-navigate-v0/P4-PL-WM4-nogate-s0.json) · 4090-edge-04 | — | — | — | — |
+| pointmaze-large-navigate-v0 | 1 | [24/50](results/phase3/pointmaze-large-navigate-v0/P3-PL-FQL4-s1.json) · 4090-edge-04 | [31/50](results/phase3/pointmaze-large-navigate-v0/P3-PL-QF34-s1.json) · 4090-edge-04 | — | [32/50](results/phase4/pointmaze-large-navigate-v0/P4-PL-WM4-nogate-s1.json) · 4090-edge-04 | — | — | — | — |
+| pointmaze-large-navigate-v0 | 2 | [25/50](results/phase3/pointmaze-large-navigate-v0/P3-PL-FQL4-s2.json) · 4090-edge-04 | [34/50](results/phase3/pointmaze-large-navigate-v0/P3-PL-QF34-s2.json) · 4090-edge-04 | — | [37/50](results/phase4/pointmaze-large-navigate-v0/P4-PL-WM4-nogate-s2.json) · 4090-edge-04 | — | — | — | — |
+
+### Diagnostic regime table
+
+For each listed task, metrics are medians across the shown seeds at the final update. Standardized H-step state MSE is dimensionless and uses the training-split observation standard deviation. Effective WM/CFM measures the weighted WM component against the weighted CFM gradient. Per-checkpoint diagnostics are preserved in the run traces.
+
+| Task | Seeds | Standardized H-step MSE | Ensemble cosine p50 | Mean Hybrid Weight w | Effective WM/CFM | Paired Δ vs QF3 |
+| --- | --- | --- | --- | --- | --- | --- |
+
+#### AntMaze Medium seed 2 late-training check
+
+| Arm | Peak checkpoint | Peak before 500k | Final at 500k | Final minus earlier peak |
+| --- | --- | --- | --- | --- |
+| [WM4-nogate](results/phase4/antmaze-medium-navigate-v0/P4-AM-WM4-nogate-500k-s2.json) | 200,000 | 15/50 | 5/50 | -10/50 |
+
+### Execution and benchmark screens
+
+| Group | Task | Host | Recorded status | Decision |
+| --- | --- | --- | --- | --- |
+| A1 | scene-play-v0 | 5090-edge-11 | — | — |
+| A2 | antmaze-medium-navigate-v0 | 5090-edge-11 | — | — |
+| A3 | cube-single-play-v0 | 5090-edge-11 | — | — |
+| B1 | pointmaze-medium-navigate-v0, pointmaze-large-navigate-v0 | 4090-edge-04 | — | — |
+| B2 | puzzle-3x3-play-v0 | 4090-edge-04 | — | — |
+| B3 | pointmaze-giant-navigate-v0 | 4090-edge-04 | — | — |
+
+Puzzle seeds 1 and 2 are conditional on a seed-0 score of at least 10/50 from Clipped QF3 or Hybrid and a Queue B elapsed time under 180 minutes. Giant is a seed-0 screen conditional on B1 and B2 finishing within 180 minutes.
+
+#### Preflight and official dataset receipts
+
+| Evidence | Status | Wall seconds | Detail |
+| --- | --- | --- | --- |
+| [Scene 2,000-update smoke](results/phase5/preflight/scene-2000.json) | OK | 52.561 | — |
+| [Inference parity](results/phase5/preflight/inference-parity.json) | OK | 24.524 | — |
+| [scene-play-v0](results/phase5/datasets/scene-play-v0.json) | ready | 0.585 | — |
+| [puzzle-3x3-play-v0](results/phase5/datasets/puzzle-3x3-play-v0.json) | ready | 171.892 | — |
+| [pointmaze-giant-navigate-v0](results/phase5/datasets/pointmaze-giant-navigate-v0.json) | ready | 188.773 | — |
+
+### Phase 5 run records
+
+| Group | Task | Seed | JSON run record | Status | Host | GPU | Git | Updates | Final | Best | Final eval seconds | Run wall seconds | Trace |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+
 ## Phase 4 Summary Table
 
 17 core runs · 17 successful · 0 other recorded outcomes · 0 pending.

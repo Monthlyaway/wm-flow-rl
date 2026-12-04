@@ -1,0 +1,91 @@
+{
+  "checkpoint": ".raw/phase4/first-order-checkpoints/P3-C-WM4-nogate-s0.pt",
+  "checkpoint_sha256": "6900160e4a522173c32d13d0f96332d9c8f5c6efb6519d4d0e10e08fb2de5c26",
+  "eval_policy_seed": 600000,
+  "eval_sha256": "7687405728847e39eecc0513f0420ce7314c3af26aea734e90037464325ee829",
+  "git_hash": "f6ec6aa1784e27ebe0056293d4aca72676ad1bf2",
+  "gpu_model": "NVIDIA GeForce RTX 4090 D",
+  "host": "4090-edge-04",
+  "hybrid_over_phase4_wall_time": 1.0073321018417098,
+  "machine": {
+    "alias": "4090-edge-04",
+    "driver": "575.57.08",
+    "gpu": "NVIDIA GeForce RTX 4090 D",
+    "gpu_uuid": "GPU-7a963201-644b-a3c5-623f-6941d3da66d4",
+    "hostname": "4090gpu-edge-04"
+  },
+  "median_eval_wall_time_s": {
+    "hybrid": 5.8427438931539655,
+    "phase4": 5.800216117873788
+  },
+  "mode": "inference",
+  "paired_frozen_evaluations": [
+    {
+      "hybrid": {
+        "eval_env_steps": 4348,
+        "eval_episodes": 50,
+        "eval_wall_time_s": 5.7873493283987045,
+        "mean_return": 0.92,
+        "peak_vram_gb": 0.02778368,
+        "std_return": 0.2712931993250107,
+        "success_rate": 0.92
+      },
+      "hybrid_over_phase4_wall_time": 0.9805800986295786,
+      "order": [
+        "phase4",
+        "hybrid"
+      ],
+      "phase4": {
+        "eval_env_steps": 4348,
+        "eval_episodes": 50,
+        "eval_wall_time_s": 5.901964904740453,
+        "mean_return": 0.92,
+        "peak_vram_gb": 0.02778368,
+        "std_return": 0.2712931993250107,
+        "success_rate": 0.92
+      }
+    },
+    {
+      "hybrid": {
+        "eval_env_steps": 4348,
+        "eval_episodes": 50,
+        "eval_wall_time_s": 5.898138457909226,
+        "mean_return": 0.92,
+        "peak_vram_gb": 0.02778368,
+        "std_return": 0.2712931993250107,
+        "success_rate": 0.92
+      },
+      "hybrid_over_phase4_wall_time": 1.03503944399499,
+      "order": [
+        "hybrid",
+        "phase4"
+      ],
+      "phase4": {
+        "eval_env_steps": 4348,
+        "eval_episodes": 50,
+        "eval_wall_time_s": 5.698467331007123,
+        "mean_return": 0.92,
+        "peak_vram_gb": 0.02778368,
+        "std_return": 0.2712931993250107,
+        "success_rate": 0.92
+      }
+    }
+  ],
+  "phase": 5,
+  "phase4_archived_final": {
+    "eval_env_steps": 4348,
+    "eval_episodes": 50,
+    "eval_wall_time_s": 5.978505892679095,
+    "mean_return": 0.92,
+    "peak_vram_gb": 0.019578368,
+    "std_return": 0.2712931993250107,
+    "success_rate": 0.92
+  },
+  "reference_receipt": "results/phase4/cube-single-play-v0/first_order_replay/seed-0.json",
+  "same_action_selection_graph": true,
+  "same_proposals": true,
+  "status": "OK",
+  "task": "cube-single-play-v0",
+  "wall_time_s": 24.52394070290029,
+  "world_model_or_critic_called_at_inference": false
+}

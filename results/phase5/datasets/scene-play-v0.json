@@ -1,0 +1,42 @@
+{
+  "files": [
+    {
+      "bytes": 267055508,
+      "filename": "scene-play-v0.npz",
+      "sha256": "66625e0cd9f2fcf92f5988f4d1bedeb2aa8b1e748316e507e89f4a9afb87c341",
+      "url": "https://rail.eecs.berkeley.edu/datasets/ogbench/scene-play-v0.npz"
+    },
+    {
+      "bytes": 26795398,
+      "filename": "scene-play-v0-val.npz",
+      "sha256": "6700c42a1602fa4a9457414395613d9d8ad6350181662a79751ca02dc0423cb2",
+      "url": "https://rail.eecs.berkeley.edu/datasets/ogbench/scene-play-v0-val.npz"
+    }
+  ],
+  "machine": "5090-edge-11",
+  "preflight": "f6ec6aa1784e27ebe0056293d4aca72676ad1bf2",
+  "source": "Phase 4 official OGBench manifest",
+  "status": "ready",
+  "task": "scene-play-v0",
+  "verification": {
+    "chunk_hit_fraction": 0.0,
+    "evaluation_reset_step": "pass",
+    "goal_features": "full",
+    "numerical_checks": "pass",
+    "train": {
+      "action_dim": 5,
+      "geometric_h4_hit_count": 2,
+      "observation_dim": 40,
+      "trajectories": 1000,
+      "transitions": 1000000
+    },
+    "validation": {
+      "action_dim": 5,
+      "geometric_h4_hit_count": 3,
+      "observation_dim": 40,
+      "trajectories": 100,
+      "transitions": 100000
+    }
+  },
+  "wall_time_s": 0.5848929591011256
+}

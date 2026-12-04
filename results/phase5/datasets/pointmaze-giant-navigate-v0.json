@@ -1,0 +1,42 @@
+{
+  "files": [
+    {
+      "bytes": 20425610,
+      "filename": "pointmaze-giant-navigate-v0.npz",
+      "sha256": "1f9ccbee4632cf6c8e346c669de65d8b1e93e7cafdc24056a0d5bee5b0e24895",
+      "url": "https://rail.eecs.berkeley.edu/datasets/ogbench/pointmaze-giant-navigate-v0.npz"
+    },
+    {
+      "bytes": 2039570,
+      "filename": "pointmaze-giant-navigate-v0-val.npz",
+      "sha256": "f75fe6d195287e3106fbc0fb0d5c8e53d0482f61d893aeb7a3e67e0ad72d26f4",
+      "url": "https://rail.eecs.berkeley.edu/datasets/ogbench/pointmaze-giant-navigate-v0-val.npz"
+    }
+  ],
+  "machine": "4090-edge-04",
+  "preflight": "f6ec6aa1784e27ebe0056293d4aca72676ad1bf2",
+  "source": "Official OGBench release fetched and verified on MacBook",
+  "status": "ready",
+  "task": "pointmaze-giant-navigate-v0",
+  "verification": {
+    "chunk_hit_fraction": 0.0,
+    "evaluation_reset_step": "pass",
+    "goal_features": "full",
+    "numerical_checks": "pass",
+    "train": {
+      "action_dim": 2,
+      "geometric_h4_hit_count": 3,
+      "observation_dim": 2,
+      "trajectories": 500,
+      "transitions": 1000000
+    },
+    "validation": {
+      "action_dim": 2,
+      "geometric_h4_hit_count": 3,
+      "observation_dim": 2,
+      "trajectories": 50,
+      "transitions": 100000
+    }
+  },
+  "wall_time_s": 188.77337375003844
+}

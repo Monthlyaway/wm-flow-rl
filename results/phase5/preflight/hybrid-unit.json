@@ -1,0 +1,24 @@
+{
+  "command": [
+    "../baseline-cpu-venv/bin/python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-v"
+  ],
+  "device": "cpu",
+  "git_hash": "f6ec6aa1784e27ebe0056293d4aca72676ad1bf2",
+  "host": "MacBook",
+  "status": "OK",
+  "test_sha256": "0297013d1ffaeed06b3493380b25ab4e61e55118825621f679560535a1298721",
+  "tests": [
+    "test_blend_endpoints_and_detach",
+    "test_inference_still_samples_flow_without_wm_or_critic",
+    "test_warmup_uses_q_only_but_diagnostics_keep_raw_magnitudes",
+    "test_zero_consensus_reproduces_online_qf3_actor_gradient"
+  ],
+  "tests_run": 4,
+  "wall_time_s": 2.409344249870628
+}

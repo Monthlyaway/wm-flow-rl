@@ -1,0 +1,42 @@
+{
+  "files": [
+    {
+      "bytes": 242005214,
+      "filename": "puzzle-3x3-play-v0.npz",
+      "sha256": "bca9b1775ea5c01af5ac3f9b652709d341bddd17fe4b6368056566ac3c5fbb0f",
+      "url": "https://rail.eecs.berkeley.edu/datasets/ogbench/puzzle-3x3-play-v0.npz"
+    },
+    {
+      "bytes": 24201474,
+      "filename": "puzzle-3x3-play-v0-val.npz",
+      "sha256": "897a3f491decf46d72ea73425dc9b2c969530eca190708d763e632850b856550",
+      "url": "https://rail.eecs.berkeley.edu/datasets/ogbench/puzzle-3x3-play-v0-val.npz"
+    }
+  ],
+  "machine": "4090-edge-04",
+  "preflight": "f6ec6aa1784e27ebe0056293d4aca72676ad1bf2",
+  "source": "Official OGBench prefetch on MacBook, verified cache from 5090-edge-11",
+  "status": "ready",
+  "task": "puzzle-3x3-play-v0",
+  "verification": {
+    "chunk_hit_fraction": 0.0,
+    "evaluation_reset_step": "pass",
+    "goal_features": "full",
+    "numerical_checks": "pass",
+    "train": {
+      "action_dim": 5,
+      "geometric_h4_hit_count": 2,
+      "observation_dim": 55,
+      "trajectories": 1000,
+      "transitions": 1000000
+    },
+    "validation": {
+      "action_dim": 5,
+      "geometric_h4_hit_count": 3,
+      "observation_dim": 55,
+      "trajectories": 100,
+      "transitions": 100000
+    }
+  },
+  "wall_time_s": 171.89152524992824
+}
