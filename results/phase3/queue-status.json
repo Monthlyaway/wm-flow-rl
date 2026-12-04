@@ -1,0 +1,8 @@
+{
+  "A3": {
+    "status": "not-triggered",
+    "reason": "No contact-rich task had an OK gated WM run above both matched baselines.",
+    "task": null,
+    "host": "5090-edge-11"
+  }
+}

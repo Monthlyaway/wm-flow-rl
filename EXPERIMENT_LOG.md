@@ -56,9 +56,11 @@ The PointMaze Medium gate comparison pairs seeds across hosts. The ungated B1 ar
 
 #### Optional queue expansions
 
+[Queue decisions](results/phase3/queue-status.json)
+
 | Group | Task | Host | Decision | Reason |
 | --- | --- | --- | --- | --- |
-| A3 | — | — | Pending | — |
+| A3 | — | 5090-edge-11 | not-triggered | No contact-rich task had an OK gated WM run above both matched baselines. |
 | B4 | — | — | Pending | — |
 
 ### H=8 gradient-scale test, seed 0
