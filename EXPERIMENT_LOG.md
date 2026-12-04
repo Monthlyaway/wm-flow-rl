@@ -119,8 +119,14 @@ Paired differences and ratios from the two checkpoint replays on RTX 4090 D
 
 | Group | Task | Host | Decision | Reason |
 | --- | --- | --- | --- | --- |
-| A3 | — | — | Pending | — |
+| A3 | antmaze-medium-navigate-v0 | 5090-edge-11 | complete | The 5090 queue finished before 180 minutes. Selected the largest matched WM lead, using gate-off if gate settings tie on both lead and success. |
 | B3 | scene-play-v0 | 4090-edge-04 | complete | The required 4090 queue finished before 150 minutes and the Scene archives verified. |
+
+| A3 task | Arm | Seed 0 | Seed 1 | Seed 2 | Final successes |
+| --- | --- | --- | --- | --- | --- |
+| antmaze-medium-navigate-v0 | FQL | [7/50](results/phase4/antmaze-medium-navigate-v0/P4-AM-FQL4-500k-s0.json) | [11/50](results/phase4/antmaze-medium-navigate-v0/P4-AM-FQL4-500k-s1.json) | [10/50](results/phase4/antmaze-medium-navigate-v0/P4-AM-FQL4-500k-s2.json) | 28/150 |
+| antmaze-medium-navigate-v0 | Clipped QF3 | [11/50](results/phase4/antmaze-medium-navigate-v0/P4-AM-QF34-500k-s0.json) | [15/50](results/phase4/antmaze-medium-navigate-v0/P4-AM-QF34-500k-s1.json) | [9/50](results/phase4/antmaze-medium-navigate-v0/P4-AM-QF34-500k-s2.json) | 35/150 |
+| antmaze-medium-navigate-v0 | Direct-Chunk WM-QF3, gate off | [13/50](results/phase4/antmaze-medium-navigate-v0/P4-AM-WM4-nogate-500k-s0.json) | [10/50](results/phase4/antmaze-medium-navigate-v0/P4-AM-WM4-nogate-500k-s1.json) | [5/50](results/phase4/antmaze-medium-navigate-v0/P4-AM-WM4-nogate-500k-s2.json) | 28/150 |
 
 | Bonus-task archive | Status | Wall seconds | Detail |
 | --- | --- | --- | --- |
@@ -131,9 +137,15 @@ Paired differences and ratios from the two checkpoint replays on RTX 4090 D
 | Group | Task | Run | Status | Host | GPU | Git | Updates | Final | Best | Final eval seconds | Run wall seconds | Trace |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | A1 | antmaze-medium-navigate-v0 | [P4-AM-FQL4-500k-s0](results/phase4/antmaze-medium-navigate-v0/P4-AM-FQL4-500k-s0.json) | OK | 5090-edge-11 | NVIDIA GeForce RTX 5090 | 25373fa | 500000 | 7/50 | 7/50 | 8.236 | 1045.244 | [JSONL](results/phase4/antmaze-medium-navigate-v0/P4-AM-FQL4-500k-s0.jsonl) |
+| A3 | antmaze-medium-navigate-v0 | [P4-AM-FQL4-500k-s1](results/phase4/antmaze-medium-navigate-v0/P4-AM-FQL4-500k-s1.json) | OK | 5090-edge-11 | NVIDIA GeForce RTX 5090 | 25373fa | 500000 | 11/50 | 11/50 | 7.809 | 1043.561 | [JSONL](results/phase4/antmaze-medium-navigate-v0/P4-AM-FQL4-500k-s1.jsonl) |
+| A3 | antmaze-medium-navigate-v0 | [P4-AM-FQL4-500k-s2](results/phase4/antmaze-medium-navigate-v0/P4-AM-FQL4-500k-s2.json) | OK | 5090-edge-11 | NVIDIA GeForce RTX 5090 | 25373fa | 500000 | 10/50 | 10/50 | 7.922 | 1044.476 | [JSONL](results/phase4/antmaze-medium-navigate-v0/P4-AM-FQL4-500k-s2.jsonl) |
 | A1 | antmaze-medium-navigate-v0 | [P4-AM-QF34-500k-s0](results/phase4/antmaze-medium-navigate-v0/P4-AM-QF34-500k-s0.json) | OK | 5090-edge-11 | NVIDIA GeForce RTX 5090 | 25373fa | 500000 | 11/50 | 13/50 | 11.312 | 968.334 | [JSONL](results/phase4/antmaze-medium-navigate-v0/P4-AM-QF34-500k-s0.jsonl) |
+| A3 | antmaze-medium-navigate-v0 | [P4-AM-QF34-500k-s1](results/phase4/antmaze-medium-navigate-v0/P4-AM-QF34-500k-s1.json) | OK | 5090-edge-11 | NVIDIA GeForce RTX 5090 | 25373fa | 500000 | 15/50 | 15/50 | 10.689 | 965.837 | [JSONL](results/phase4/antmaze-medium-navigate-v0/P4-AM-QF34-500k-s1.jsonl) |
+| A3 | antmaze-medium-navigate-v0 | [P4-AM-QF34-500k-s2](results/phase4/antmaze-medium-navigate-v0/P4-AM-QF34-500k-s2.json) | OK | 5090-edge-11 | NVIDIA GeForce RTX 5090 | 25373fa | 500000 | 9/50 | 16/50 | 11.261 | 966.866 | [JSONL](results/phase4/antmaze-medium-navigate-v0/P4-AM-QF34-500k-s2.jsonl) |
 | A1 | antmaze-medium-navigate-v0 | [P4-AM-WM4-gate-500k-s0](results/phase4/antmaze-medium-navigate-v0/P4-AM-WM4-gate-500k-s0.json) | OK | 5090-edge-11 | NVIDIA GeForce RTX 5090 | 25373fa | 500000 | 12/50 | 12/50 | 11.149 | 1546.506 | [JSONL](results/phase4/antmaze-medium-navigate-v0/P4-AM-WM4-gate-500k-s0.jsonl) |
 | A1 | antmaze-medium-navigate-v0 | [P4-AM-WM4-nogate-500k-s0](results/phase4/antmaze-medium-navigate-v0/P4-AM-WM4-nogate-500k-s0.json) | OK | 5090-edge-11 | NVIDIA GeForce RTX 5090 | 25373fa | 500000 | 13/50 | 13/50 | 11.020 | 1545.311 | [JSONL](results/phase4/antmaze-medium-navigate-v0/P4-AM-WM4-nogate-500k-s0.jsonl) |
+| A3 | antmaze-medium-navigate-v0 | [P4-AM-WM4-nogate-500k-s1](results/phase4/antmaze-medium-navigate-v0/P4-AM-WM4-nogate-500k-s1.json) | OK | 5090-edge-11 | NVIDIA GeForce RTX 5090 | 25373fa | 500000 | 10/50 | 10/50 | 11.127 | 1546.521 | [JSONL](results/phase4/antmaze-medium-navigate-v0/P4-AM-WM4-nogate-500k-s1.jsonl) |
+| A3 | antmaze-medium-navigate-v0 | [P4-AM-WM4-nogate-500k-s2](results/phase4/antmaze-medium-navigate-v0/P4-AM-WM4-nogate-500k-s2.json) | OK | 5090-edge-11 | NVIDIA GeForce RTX 5090 | 25373fa | 500000 | 5/50 | 15/50 | 11.867 | 1545.140 | [JSONL](results/phase4/antmaze-medium-navigate-v0/P4-AM-WM4-nogate-500k-s2.jsonl) |
 | A2 | cube-double-play-v0 | [P4-CD-FQL4-500k-s0](results/phase4/cube-double-play-v0/P4-CD-FQL4-500k-s0.json) | OK | 5090-edge-11 | NVIDIA GeForce RTX 5090 | 25373fa | 500000 | 0/50 | 1/50 | 18.029 | 1088.471 | [JSONL](results/phase4/cube-double-play-v0/P4-CD-FQL4-500k-s0.jsonl) |
 | A2 | cube-double-play-v0 | [P4-CD-QF34-500k-s0](results/phase4/cube-double-play-v0/P4-CD-QF34-500k-s0.json) | OK | 5090-edge-11 | NVIDIA GeForce RTX 5090 | 25373fa | 500000 | 1/50 | 3/50 | 19.244 | 1005.440 | [JSONL](results/phase4/cube-double-play-v0/P4-CD-QF34-500k-s0.jsonl) |
 | A2 | cube-double-play-v0 | [P4-CD-WM4-gate-500k-s0](results/phase4/cube-double-play-v0/P4-CD-WM4-gate-500k-s0.json) | OK | 5090-edge-11 | NVIDIA GeForce RTX 5090 | 25373fa | 500000 | 1/50 | 1/50 | 19.187 | 1585.321 | [JSONL](results/phase4/cube-double-play-v0/P4-CD-WM4-gate-500k-s0.jsonl) |
@@ -158,6 +170,8 @@ Paired differences and ratios from the two checkpoint replays on RTX 4090 D
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | [P4-AM-WM4-gate-500k-s0](results/phase4/antmaze-medium-navigate-v0/P4-AM-WM4-gate-500k-s0.json) | 500000 | 0.099069 | 0.070272 | 0.014577 | 0.56582 | 0.625 | 0.5377 |
 | [P4-AM-WM4-nogate-500k-s0](results/phase4/antmaze-medium-navigate-v0/P4-AM-WM4-nogate-500k-s0.json) | 500000 | 0.099069 | 0.070272 | 0.014577 | 0.63003 | 1 | 0.37742 |
+| [P4-AM-WM4-nogate-500k-s1](results/phase4/antmaze-medium-navigate-v0/P4-AM-WM4-nogate-500k-s1.json) | 500000 | 0.1013 | 0.073745 | 0.014582 | 0.67176 | 1 | 0.63543 |
+| [P4-AM-WM4-nogate-500k-s2](results/phase4/antmaze-medium-navigate-v0/P4-AM-WM4-nogate-500k-s2.json) | 500000 | 0.10588 | 0.072634 | 0.015209 | 0.68752 | 1 | 0.31264 |
 | [P4-CD-WM4-gate-500k-s0](results/phase4/cube-double-play-v0/P4-CD-WM4-gate-500k-s0.json) | 500000 | 0.00070619 | 0.013743 | 0.011177 | 0.73367 | 0.75 | 0.37522 |
 | [P4-CD-WM4-nogate-500k-s0](results/phase4/cube-double-play-v0/P4-CD-WM4-nogate-500k-s0.json) | 500000 | 0.00070619 | 0.013743 | 0.011177 | 0.69913 | 1 | 1.2282 |
 | [P4-C-MACRS16-s0](results/phase4/cube-single-play-v0/P4-C-MACRS16-s0.json) | 150000 | 0.00019468 | — | 8.4645e-05 | 0.85332 | 1 | 0 |
