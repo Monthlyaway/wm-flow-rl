@@ -8,6 +8,7 @@ Each checkpoint uses the frozen 50-episode evaluation. Phase 1 Section 5 is hist
 
 | Stage | Run | Task | H | Seed | Goal features | Updates | Final success | Best success | Wall seconds | Peak GB | Git source | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| A | [A-CFM4-HIT25-s0](results/phase2/A/A-CFM4-HIT25-s0.json) | cube-single-play-v0 | 4 | 0 | cube-xyz | 150000 | 0.56 | 0.8 | 160.09573587297928 | 0.032527872 | ece0832 | OK |
 | A | [A-CFM4-XYZ-s0](results/phase2/A/A-CFM4-XYZ-s0.json) | cube-single-play-v0 | 4 | 0 | cube-xyz | 150000 | 0.24 | 0.32 | 161.3020675800508 | 0.032527872 | 49e85e6 | OK |
 | A | [A-CFM4-s0](results/phase2/A/A-CFM4-s0.json) | cube-single-play-v0 | 4 | 0 | full | 150000 | 0.2 | 0.22 | 148.36880748393014 | 0.032525312 | bd517d6 | OK |
 | A | [A-QF3-1-s0](results/phase2/A/A-QF3-1-s0.json) | cube-single-play-v0 | 1 | 0 | full | 150000 | 0.92 | 0.92 | 301.0847285069758 | 0.0352896 | e849ffa | OK |
@@ -15,6 +16,7 @@ Each checkpoint uses the frozen 50-episode evaluation. Phase 1 Section 5 is hist
 
 ### Phase 2 checkpoints and diagnostics
 
+- [A-CFM4-HIT25-s0](results/phase2/A/A-CFM4-HIT25-s0.json) 25000 → 0.14, 50000 → 0.22, 75000 → 0.28, 100000 → 0.28, 125000 → 0.8, 150000 → 0.56.
 - [A-CFM4-XYZ-s0](results/phase2/A/A-CFM4-XYZ-s0.json) 25000 → 0.24, 50000 → 0.18, 75000 → 0.18, 100000 → 0.32, 125000 → 0.16, 150000 → 0.24.
 - [A-CFM4-s0](results/phase2/A/A-CFM4-s0.json) 25000 → 0.0, 50000 → 0.14, 75000 → 0.2, 100000 → 0.22, 125000 → 0.18, 150000 → 0.2.
 - [A-QF3-1-s0](results/phase2/A/A-QF3-1-s0.json) 25000 → 0.44, 50000 → 0.76, 75000 → 0.88, 100000 → 0.88, 125000 → 0.9, 150000 → 0.92.
@@ -22,6 +24,7 @@ Each checkpoint uses the frozen 50-episode evaluation. Phase 1 Section 5 is hist
 - [cfm-action-sensitivity](results/phase2/analysis/cfm-action-sensitivity.json)
 - [cfm-goal-counterfactual](results/phase2/analysis/cfm-goal-counterfactual.json)
 - [cfm-ode-and-execution](results/phase2/analysis/cfm-ode-and-execution.json)
+- [chunk-stratification-preflight](results/phase2/analysis/chunk-stratification-preflight.json)
 - [fql-teacher-execution](results/phase2/analysis/fql-teacher-execution.json)
 - [historical-actor-norms](results/phase2/analysis/historical-actor-norms.json)
 - [xyz-cfm-ode-and-execution](results/phase2/analysis/xyz-cfm-ode-and-execution.json)
