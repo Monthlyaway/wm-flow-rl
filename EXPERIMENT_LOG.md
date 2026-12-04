@@ -13,6 +13,7 @@ Each checkpoint uses the frozen 50-episode evaluation. Phase 1 Section 5 is hist
 | A | [A-CFM4-s0](results/phase2/A/A-CFM4-s0.json) | cube-single-play-v0 | 4 | 0 | full | geometric | 150000 | 0.2 | 0.22 | 148.36880748393014 | 0.032525312 | bd517d6 | OK |
 | A | [A-QF3-1-s0](results/phase2/A/A-QF3-1-s0.json) | cube-single-play-v0 | 1 | 0 | full | geometric | 150000 | 0.92 | 0.92 | 301.0847285069758 | 0.0352896 | e849ffa | OK |
 | A | [A-QF3-4-s0](results/phase2/A/A-QF3-4-s0.json) | cube-single-play-v0 | 4 | 0 | full | geometric | 150000 | 0.76 | 0.9 | 315.4597523770062 | 0.036198912 | 8050bc6 | OK |
+| B | [P2-C1-s0](results/phase2/B/P2-C1-s0.json) | cube-single-play-v0 | 4 | 0 | cube-xyz | geometric + 0.25 success stratum | 150000 | 0.82 | 0.88 | 486.9296153780306 | 0.07012864 | 1d6c37e | OK |
 
 ### Phase 2 checkpoints and diagnostics
 
@@ -21,6 +22,7 @@ Each checkpoint uses the frozen 50-episode evaluation. Phase 1 Section 5 is hist
 - [A-CFM4-s0](results/phase2/A/A-CFM4-s0.json) 25000 → 0.0, 50000 → 0.14, 75000 → 0.2, 100000 → 0.22, 125000 → 0.18, 150000 → 0.2.
 - [A-QF3-1-s0](results/phase2/A/A-QF3-1-s0.json) 25000 → 0.44, 50000 → 0.76, 75000 → 0.88, 100000 → 0.88, 125000 → 0.9, 150000 → 0.92.
 - [A-QF3-4-s0](results/phase2/A/A-QF3-4-s0.json) 25000 → 0.46, 50000 → 0.68, 75000 → 0.66, 100000 → 0.82, 125000 → 0.9, 150000 → 0.76.
+- [P2-C1-s0](results/phase2/B/P2-C1-s0.json) 25000 → 0.68, 50000 → 0.82, 75000 → 0.7, 100000 → 0.72, 125000 → 0.88, 150000 → 0.82.
 - [cfm-action-sensitivity](results/phase2/analysis/cfm-action-sensitivity.json)
 - [cfm-goal-counterfactual](results/phase2/analysis/cfm-goal-counterfactual.json)
 - [cfm-ode-and-execution](results/phase2/analysis/cfm-ode-and-execution.json)
@@ -69,6 +71,12 @@ Each checkpoint uses the frozen 50-episode evaluation. Phase 1 Section 5 is hist
 | E05-s0 | 0.0037075551226735115 | 0.5897813141345978 | 0.006631014170125127 | 0.006631014170125127 |
 | E05-s0-lambda01 | 0.0036955371033400297 | 0.5905080735683441 | 0.006571004865691066 | 0.0006571005214937031 |
 | E08-s0 | 0.0011795658501796424 | 0.5241900980472565 | 0.00217170815449208 | 0.00217170815449208 |
+
+#### Last held-out diagnostic batch
+
+| Run | Update | State MSE 1-step | State MSE H-step | Reward MSE H-step | Action grad p50 / p95 / max | Velocity keep | Ensemble cosine p50 | Direction keep | Mean direction weight | WM/CFM actor norms | Effective WM/CFM | WM–critic cosine |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [P2-C1-s0](results/phase2/B/P2-C1-s0.json) | 150000 | — | 0.00043240623199380934 | 3.0961793527239934e-05 | 0.02453703247010708 / 1.5164421796798706 / 6.863486289978027 | 0.9273437857627869 | 0.8200217485427856 | 1.0 | 1.0 | 0.4628157913684845 | 0.925631582736969 | 0.2776498794555664 |
 
 ### Phase 2 interpretation
 
