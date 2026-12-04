@@ -1,10 +1,29 @@
 # WM-QF3 experiment log
 
+## Phase 2 Summary Table
+
+Stage A is isolating the Cube H=4 flow policy.
+
+Each checkpoint uses the frozen 50-episode evaluation. Phase 1 Section 5 is historical.
+
+| Stage | Run | Task | H | Seed | Updates | Final success | Best success | Wall seconds | Peak GB | Git source | Status |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+
+### Phase 2 checkpoints and diagnostics
+
+
+### Phase 2 interpretation
+
+
+## Phase 1 Archive
+
+### WM-QF3 experiment log
+
 Cube three-seed final success was 102/150 for FQL H=4, 45/150 for the endpoint-mask QF3 H=4, 25/150 for E08 and 18/150 for E04. These results support holding further Cube scaling of the current WM implementation. On PointMaze seed 0, FQL was 40/50, QF3 was 34/50, E08 was 42/50 and E04 was 39/50. The PointMaze result supports a focused replication. [Protocol record](results/protocol_status.json)
 
 [Cube seed-zero learning curves](results/figures/cube-offline-curves.pdf)
 
-## 1. System & Environment Summary
+#### 1. System & Environment Summary
 
 - Host `5090gpu-edge-11`. GPU NVIDIA GeForce RTX 5090 with 32607 MiB reported by `nvidia-smi`. [System probe](results/system.json)
 - Python 3.12.13, PyTorch 2.7.1+cu128, CUDA runtime 12.8, NVIDIA driver 570.153.02.
@@ -24,9 +43,9 @@ Cube three-seed final success was 102/150 for FQL H=4, 45/150 for the endpoint-m
 - Smoke `cube-single-play-v0` over 50 episodes recorded mean return 0.0 and success 0.0. [wm_qf3-h4](results/smoke/wm_qf3-h4.json)
 - Smoke `cube-single-play-v0` over 50 episodes recorded mean return 0.0 and success 0.0. [wm_qf3-h8](results/smoke/wm_qf3-h8.json)
 
-## 2. Master Results Table
+#### 2. Master Results Table
 
-### Final success by training seed
+##### Final success by training seed
 
 | Task | Configuration | Seed 0 | Seed 1 | Seed 2 | Seed 1–2 mean |
 | --- | --- | --- | --- | --- | --- |
@@ -71,7 +90,7 @@ The separate E05 reduced-guidance trial recorded status `OK`. Best and final suc
 
 Wall time is converted from saved seconds and truncated to three decimal places. Peak VRAM is PyTorch peak allocated memory in decimal GB. Missing measurements are shown as `—`. Run links contain the raw values.
 
-## 3. Diagnostic Signals Table
+#### 3. Diagnostic Signals Table
 
 | Run ID | wm_mse_1step | wm_mse_Hstep | grad_norm_p50 / p95 / max | prox_keep_ratio | cap_trigger_ratio | grad_sim_agreement |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -468,7 +487,7 @@ Wall time is converted from saved seconds and truncated to three decimal places.
 
 `grad_sim_agreement` in the new matrix reports the cosine between the world-model and critic gradients over the full action chunk. The archived runs used first-action gradients. Norms are measured before filtering. Cap triggers are measured after proximity masking and before the flow-time gate.
 
-### Paired simulator perturbations
+##### Paired simulator perturbations
 
 | Checkpoint | Probe Git Hash | Task | Exact pairs | Supported reward denominators | Nonzero realized reward contrasts | Median reward ratio | Median critic-tail ratio |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -482,7 +501,7 @@ Wall time is converted from saved seconds and truncated to three decimal places.
 These checkpoint probes use independent simulator reset seeds and exact replayed initial states. The primary ratio compares the sparse reward contrast between the WM direction and a random direction with the model-predicted contrast. The critic-tail ratio adds learned continuation values. A zero sparse contrast can reflect limited reward support over the chunk.
 The observed sparse reward contrast was zero for all 192 paired states. These perturbations provide no direct evidence about the gradient's effect on success.
 
-## 4. Key Observations & Anomalies
+#### 4. Key Observations & Anomalies
 
 - `cube-single-play-v0` completed seed-zero configurations E01, E01-chunk, E02, E02-chunk, E03, E04, E05, E06, E07, E08.
 - `cube-single-play-v0` H1A. `E05` minus `E01-chunk` final `success_rate` has paired mean difference -0.54 (seed 0 -0.54). `E05` minus `E02-chunk` final `success_rate` has paired mean difference -0.16 (seed 0 -0.16).
@@ -496,7 +515,7 @@ The observed sparse reward contrast was zero for all 192 paired states. These pe
 - The flow-time comparison changes both the time window and total guidance strength. It measures the effect of applying the gate in this implementation. A test of mode selection would require an action-diversity measurement.
 - WM-QF3 acts on the first action of each sampled chunk and replans at every environment step. The world model rolls out primitive transitions and the return tail uses a target critic with the terminal action held fixed. [MAC chunk model](https://openreview.net/forum?id=WXGb9unEHo)
 
-### Saved evaluation checkpoints
+##### Saved evaluation checkpoints
 
 - `cube-single-play-v0` [E01-s0](results/offline/cube-single-play-v0/E01-s0.json) at environment steps (return / success) 25000 → 0.02 / 0.02, 50000 → 0.22 / 0.22, 75000 → 0.4 / 0.4, 100000 → 0.76 / 0.76, 125000 → 0.64 / 0.64, 150000 → 0.68 / 0.68.
 - `cube-single-play-v0` [E01-chunk-s0](results/offline/cube-single-play-v0/E01-chunk-s0.json) at environment steps (return / success) 25000 → 0.02 / 0.02, 50000 → 0.42 / 0.42, 75000 → 0.66 / 0.66, 100000 → 0.64 / 0.64, 125000 → 0.7 / 0.7, 150000 → 0.6 / 0.6.
@@ -522,7 +541,7 @@ The observed sparse reward contrast was zero for all 192 paired states. These pe
 - `pointmaze-medium-navigate-v0` [E04-s0](results/offline/pointmaze-medium-navigate-v0/E04-s0.json) at environment steps (return / success) 25000 → 0.72 / 0.72, 50000 → 0.94 / 0.94, 75000 → 0.88 / 0.88, 100000 → 0.86 / 0.86, 125000 → 0.8 / 0.8, 150000 → 0.78 / 0.78.
 - `pointmaze-medium-navigate-v0` [E08-s0](results/offline/pointmaze-medium-navigate-v0/E08-s0.json) at environment steps (return / success) 25000 → 0.7 / 0.7, 50000 → 0.64 / 0.64, 75000 → 0.72 / 0.72, 100000 → 0.8 / 0.8, 125000 → 0.74 / 0.74, 150000 → 0.84 / 0.84.
 
-## 5. Recommended Next Actions for Tomorrow Morning
+#### 5. Recommended Next Actions for Tomorrow Morning
 
 - For Cube, compare a horizon-matched CFM-only actor with the reported WM variants and the paper's clipped-query QF3. Use near-goal simulator states to obtain measurable sparse-reward contrasts before tuning the guidance.
 - For PointMaze, repeat the E04 early-checkpoint behavior and the E08 final result with paired training seeds. Include H=8 FQL and QF3 controls before attributing the E08 difference to WM gradients.
@@ -530,11 +549,11 @@ The observed sparse reward contrast was zero for all 192 paired states. These pe
 - Expand the two chunk baselines and top two WM configurations to seeds 1 and 2 after clear seed-zero separation. A dense fallback provides a control task with a learning signal.
 - Before attributing a positive WM result to guidance, add the paper's clipped-query QF3 baseline. Match guidance strength when comparing flow-time gates and measure action-mode coverage directly.
 
-## Archive
+#### Archive
 
 Cube pure-online screening with a 20,000-environment-step budget.
 
-### Archived pure-online results
+##### Archived pure-online results
 
 | Run ID | Git Hash | Task | Algo & Key Config | Seed | Final Return / Success | Best Return | Wall Time (min) | Peak VRAM (GB) | Status (OK/NaN/Timeout) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -548,7 +567,7 @@ Cube pure-online screening with a 20,000-environment-step budget.
 
 Wall time is converted from saved seconds and truncated to three decimal places. Peak VRAM is PyTorch peak allocated memory in decimal GB. Missing measurements are shown as `—`. Run links contain the raw values.
 
-### Archived observations and failures
+##### Archived observations and failures
 
 - The protocol pivot closed the archived `cube-single-play-v0` screen before completion of E07, E08.
 - Every saved checkpoint from completed `cube-single-play-v0` runs is at the zero-return and zero-success floor, leaving learning performance inconclusive on that task.
@@ -561,7 +580,7 @@ Wall time is converted from saved seconds and truncated to three decimal places.
 - The flow-time comparison changes both the time window and total guidance strength. It measures the effect of applying the gate in this implementation. A test of mode selection would require an action-diversity measurement.
 - WM-QF3 acts on the first action of each sampled chunk and replans at every environment step. The world model rolls out primitive transitions and the return tail uses a target critic with the terminal action held fixed. [MAC chunk model](https://openreview.net/forum?id=WXGb9unEHo)
 
-### Failed or interrupted runs
+##### Failed or interrupted runs
 
 - `cube-single-play-v0` [E07-s0](results/cube-single-play-v0/E07-s0.json) recorded `Interrupted: protocol pivot`.
 
@@ -570,7 +589,7 @@ Coordinator and in-flight worker were terminated on the user's offline-protocol 
 ~~~
 
 
-### Saved evaluation checkpoints
+##### Saved evaluation checkpoints
 
 - `cube-single-play-v0` [E01-s0](results/cube-single-play-v0/E01-s0.json) at environment steps (return / success) 10000 → 0.0 / 0.0, 20000 → 0.0 / 0.0.
 - `cube-single-play-v0` [E02-s0](results/cube-single-play-v0/E02-s0.json) at environment steps (return / success) 10000 → 0.0 / 0.0, 20000 → 0.0 / 0.0.

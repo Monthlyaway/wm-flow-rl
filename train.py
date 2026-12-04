@@ -204,7 +204,7 @@ def run_loop(config, device, train_env, eval_env, started):
 
 def argument_parser(description):
     parser = argparse.ArgumentParser(description=description)
-    parser.add_argument("--algo", choices=("fql", "qf3", "wm_qf3"), required=True)
+    parser.add_argument("--algo", choices=("fql", "qf3", "cfm_bc", "qf3_clipped", "wm_qf3"), required=True)
     parser.add_argument("--task", default="cube-single-play-v0")
     parser.add_argument("--device", default="cuda")
     parser.add_argument("--result", type=Path, required=True)
@@ -228,6 +228,8 @@ def argument_parser(description):
     parser.add_argument("--random-action-prob", type=float, default=0.1)
     parser.add_argument("--prox-delta", type=float)
     parser.add_argument("--lambda-q", type=float, default=1.0)
+    parser.add_argument("--qf3-alpha", type=float, default=1.0)
+    parser.add_argument("--qf3-lambda-cfm", type=float, default=0.5)
     parser.add_argument("--fql-alpha", type=float, default=10.0)
     parser.add_argument("--lambda-wm", type=float, default=1.0)
     parser.add_argument("--wm-warmup", type=int, default=0)
