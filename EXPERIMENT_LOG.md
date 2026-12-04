@@ -2,7 +2,7 @@
 
 ## Phase 2 Summary Table
 
-The full-goal pure CFM H=4 run finished at 20%. The 40% Cube gate is closed while Stage A tests goal-encoding alignment.
+Stage A remains below the 40% Cube CFM gate. Full-goal CFM ended at 20%; XYZ-only CFM ended at 24%. The paper-clipped QF3 controls ended at 92% for H=1 and 76% for H=4.
 
 Each checkpoint uses the frozen 50-episode evaluation. Phase 1 Section 5 is historical.
 
@@ -24,6 +24,7 @@ Each checkpoint uses the frozen 50-episode evaluation. Phase 1 Section 5 is hist
 - [cfm-ode-and-execution](results/phase2/analysis/cfm-ode-and-execution.json)
 - [fql-teacher-execution](results/phase2/analysis/fql-teacher-execution.json)
 - [historical-actor-norms](results/phase2/analysis/historical-actor-norms.json)
+- [xyz-cfm-ode-and-execution](results/phase2/analysis/xyz-cfm-ode-and-execution.json)
 
 #### Pure CFM inference
 
@@ -45,6 +46,19 @@ Each checkpoint uses the frozen 50-episode evaluation. Phase 1 Section 5 is hist
 | 10 | replan | 0.14 | 9480 | OK |
 | 10 | open-loop | 0.18 | 2296 | OK |
 
+#### Cube XYZ CFM inference
+
+| Euler steps | Execution | Success | Planned chunks | Status |
+| --- | --- | --- | --- | --- |
+| 1 | replan | 0.24 | 8950 | OK |
+| 4 | replan | 0.26 | 9037 | OK |
+| 10 | replan | 0.28 | 8807 | OK |
+| 20 | replan | 0.26 | 9150 | OK |
+| 1 | open-loop | 0.3 | 2152 | OK |
+| 4 | open-loop | 0.36 | 2212 | OK |
+| 10 | open-loop | 0.18 | 2301 | OK |
+| 20 | open-loop | 0.24 | 2328 | OK |
+
 #### Actor gradient norms on Phase 1 checkpoints
 
 | Checkpoint | WM | CFM | WM/CFM | Effective WM/CFM |
@@ -60,6 +74,9 @@ Each checkpoint uses the frozen 50-episode evaluation. Phase 1 Section 5 is hist
 - The behavioral teacher from the Phase 1 FQL H=4 checkpoint scored 14% with replanning and 18% open-loop at 10 Euler steps. Phase 1 deployed its separate distilled and Q-optimized student.
 - The historical reduced-guidance checkpoint had an effective WM/CFM actor-gradient ratio of 0.0006571005214937031 at the median of the held-out probe batches.
 - The next Stage A control keeps the current state and native reward and removes Cube goal features other than the target XYZ, consistently across offline training and checkpoint inference.
+- The complete fixed-checkpoint XYZ-only CFM inference sweep also peaked at 36%. No tested Euler/execution combination cleared the gate.
+- Known-case tests verified chronological H4 chunk flattening, Euler time direction, and first-action extraction.
+- Native hindsight success is sparse in the accepted H4 training chunks. The next control changes sampling frequency of genuine first hits at H4 while retaining pure CFM and the same ODE and frozen evaluation.
 
 ## Phase 1 Archive
 
