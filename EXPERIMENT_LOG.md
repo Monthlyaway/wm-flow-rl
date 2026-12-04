@@ -9,10 +9,14 @@ Each checkpoint uses the frozen 50-episode evaluation. Phase 1 Section 5 is hist
 | Stage | Run | Task | H | Seed | Goal features | Updates | Final success | Best success | Wall seconds | Peak GB | Git source | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | A | [A-CFM4-s0](results/phase2/A/A-CFM4-s0.json) | cube-single-play-v0 | 4 | 0 | full | 150000 | 0.2 | 0.22 | 148.36880748393014 | 0.032525312 | bd517d6 | OK |
+| A | [A-QF3-1-s0](results/phase2/A/A-QF3-1-s0.json) | cube-single-play-v0 | 1 | 0 | full | 150000 | 0.92 | 0.92 | 301.0847285069758 | 0.0352896 | e849ffa | OK |
 
 ### Phase 2 checkpoints and diagnostics
 
 - [A-CFM4-s0](results/phase2/A/A-CFM4-s0.json) 25000 → 0.0, 50000 → 0.14, 75000 → 0.2, 100000 → 0.22, 125000 → 0.18, 150000 → 0.2.
+- [A-QF3-1-s0](results/phase2/A/A-QF3-1-s0.json) 25000 → 0.44, 50000 → 0.76, 75000 → 0.88, 100000 → 0.88, 125000 → 0.9, 150000 → 0.92.
+- [cfm-action-sensitivity](results/phase2/analysis/cfm-action-sensitivity.json)
+- [cfm-goal-counterfactual](results/phase2/analysis/cfm-goal-counterfactual.json)
 - [cfm-ode-and-execution](results/phase2/analysis/cfm-ode-and-execution.json)
 - [fql-teacher-execution](results/phase2/analysis/fql-teacher-execution.json)
 - [historical-actor-norms](results/phase2/analysis/historical-actor-norms.json)
