@@ -25,6 +25,28 @@
     "worker_pid": 3914887,
     "worker_started_unix_s": 1796388736.1487675
   },
+  "A2": {
+    "deadline_unix_s": null,
+    "finished_unix_s": 1796401096.5523214,
+    "group": "A2",
+    "host": "5090-edge-11",
+    "preflight": "f6ec6aa1784e27ebe0056293d4aca72676ad1bf2",
+    "queue_elapsed_s": 12360.403553962708,
+    "queue_start_unix_s": 1796388736.1487675,
+    "reason": "All planned runs and JSONL receipts were verified.",
+    "run_ids": [
+      "P5-AM-HYB4-s0",
+      "P5-AM-HYB4-s1",
+      "P5-AM-HYB4-s2"
+    ],
+    "started_unix_s": 1796395773.7072432,
+    "status": "complete",
+    "training_finished_unix_s": 1796401096.4002244,
+    "wall_time_s": 5322.845078229904,
+    "worker_exit": 0,
+    "worker_pid": 4054370,
+    "worker_started_unix_s": 1796395773.0387044
+  },
   "B1": {
     "deadline_unix_s": 1796399535.728819,
     "finished_unix_s": 1796392010.0864174,

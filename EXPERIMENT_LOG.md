@@ -11,6 +11,7 @@ Each cell reports final successes across seeds 0, 1 and 2 (150 episodes). A dash
 | Task | Updates per seed | FQL | Clipped QF3 | MAC-RS-16 | WM4-nogate | Hybrid WM-QF3 (resln, η=0.65) |
 | --- | --- | --- | --- | --- | --- | --- |
 | scene-play-v0 | 300,000 | 34/150 (22.7%) | 64/150 (42.7%) | — | — | 50/150 (33.3%) |
+| antmaze-medium-navigate-v0 | 500,000 | 28/150 (18.7%) | 35/150 (23.3%) | — | 28/150 (18.7%) | 28/150 (18.7%) |
 | pointmaze-medium-navigate-v0 | 150,000 | 125/150 (83.3%) | 127/150 (84.7%) | 101/150 (67.3%) | 129/150 (86.0%) | 133/150 (88.7%) |
 | pointmaze-large-navigate-v0 | 150,000 | 88/150 (58.7%) | 97/150 (64.7%) | — | 106/150 (70.7%) | 114/150 (76.0%) |
 | puzzle-3x3-play-v0 | 300,000 | 12/150 (8.0%) | 54/150 (36.0%) | — | — | 20/150 (13.3%) |
@@ -22,6 +23,7 @@ Deltas subtract the reference from Hybrid WM-QF3 at the same seed and budget. Sc
 | Task, three-seed pairs | Δ vs FQL | Δ vs Clipped QF3 | Δ vs WM4-nogate |
 | --- | --- | --- | --- |
 | scene-play-v0 | +16/150 (+10.7 pp) | -14/150 (-9.3 pp) | — |
+| antmaze-medium-navigate-v0 | +0/150 (+0.0 pp) | -7/150 (-4.7 pp) | +0/150 (+0.0 pp) |
 | pointmaze-medium-navigate-v0 | +8/150 (+5.3 pp) | +6/150 (+4.0 pp) | +4/150 (+2.7 pp) |
 | pointmaze-large-navigate-v0 | +26/150 (+17.3 pp) | +17/150 (+11.3 pp) | +8/150 (+5.3 pp) |
 | puzzle-3x3-play-v0 | +8/150 (+5.3 pp) | -34/150 (-22.7 pp) | — |
@@ -31,9 +33,9 @@ Deltas subtract the reference from Hybrid WM-QF3 at the same seed and budget. Sc
 | scene-play-v0 | 0 | [11/50](results/phase4/scene-play-v0/P4-SC-FQL4-300k-s0.json) · 4090-edge-04 | [19/50](results/phase4/scene-play-v0/P4-SC-QF34-300k-s0.json) · 4090-edge-04 | — | [11/50](results/phase4/scene-play-v0/P4-SC-WM4-nogate-300k-s0.json) · 4090-edge-04 | [18/50](results/phase5/scene-play-v0/P5-SC-HYB4-s0.json) · 5090-edge-11 | +7/50 (+14.0 pp) | -1/50 (-2.0 pp) | +7/50 (+14.0 pp) |
 | scene-play-v0 | 1 | [12/50](results/phase5/scene-play-v0/P5-SC-FQL4-s1.json) · 5090-edge-11 | [22/50](results/phase5/scene-play-v0/P5-SC-QF34-s1.json) · 5090-edge-11 | — | — | [11/50](results/phase5/scene-play-v0/P5-SC-HYB4-s1.json) · 5090-edge-11 | -1/50 (-2.0 pp) | -11/50 (-22.0 pp) | — |
 | scene-play-v0 | 2 | [11/50](results/phase5/scene-play-v0/P5-SC-FQL4-s2.json) · 5090-edge-11 | [23/50](results/phase5/scene-play-v0/P5-SC-QF34-s2.json) · 5090-edge-11 | — | — | [21/50](results/phase5/scene-play-v0/P5-SC-HYB4-s2.json) · 5090-edge-11 | +10/50 (+20.0 pp) | -2/50 (-4.0 pp) | — |
-| antmaze-medium-navigate-v0 | 0 | [7/50](results/phase4/antmaze-medium-navigate-v0/P4-AM-FQL4-500k-s0.json) · 5090-edge-11 | [11/50](results/phase4/antmaze-medium-navigate-v0/P4-AM-QF34-500k-s0.json) · 5090-edge-11 | — | [13/50](results/phase4/antmaze-medium-navigate-v0/P4-AM-WM4-nogate-500k-s0.json) · 5090-edge-11 | — | — | — | — |
-| antmaze-medium-navigate-v0 | 1 | [11/50](results/phase4/antmaze-medium-navigate-v0/P4-AM-FQL4-500k-s1.json) · 5090-edge-11 | [15/50](results/phase4/antmaze-medium-navigate-v0/P4-AM-QF34-500k-s1.json) · 5090-edge-11 | — | [10/50](results/phase4/antmaze-medium-navigate-v0/P4-AM-WM4-nogate-500k-s1.json) · 5090-edge-11 | — | — | — | — |
-| antmaze-medium-navigate-v0 | 2 | [10/50](results/phase4/antmaze-medium-navigate-v0/P4-AM-FQL4-500k-s2.json) · 5090-edge-11 | [9/50](results/phase4/antmaze-medium-navigate-v0/P4-AM-QF34-500k-s2.json) · 5090-edge-11 | — | [5/50](results/phase4/antmaze-medium-navigate-v0/P4-AM-WM4-nogate-500k-s2.json) · 5090-edge-11 | — | — | — | — |
+| antmaze-medium-navigate-v0 | 0 | [7/50](results/phase4/antmaze-medium-navigate-v0/P4-AM-FQL4-500k-s0.json) · 5090-edge-11 | [11/50](results/phase4/antmaze-medium-navigate-v0/P4-AM-QF34-500k-s0.json) · 5090-edge-11 | — | [13/50](results/phase4/antmaze-medium-navigate-v0/P4-AM-WM4-nogate-500k-s0.json) · 5090-edge-11 | [7/50](results/phase5/antmaze-medium-navigate-v0/P5-AM-HYB4-s0.json) · 5090-edge-11 | +0/50 (+0.0 pp) | -4/50 (-8.0 pp) | -6/50 (-12.0 pp) |
+| antmaze-medium-navigate-v0 | 1 | [11/50](results/phase4/antmaze-medium-navigate-v0/P4-AM-FQL4-500k-s1.json) · 5090-edge-11 | [15/50](results/phase4/antmaze-medium-navigate-v0/P4-AM-QF34-500k-s1.json) · 5090-edge-11 | — | [10/50](results/phase4/antmaze-medium-navigate-v0/P4-AM-WM4-nogate-500k-s1.json) · 5090-edge-11 | [8/50](results/phase5/antmaze-medium-navigate-v0/P5-AM-HYB4-s1.json) · 5090-edge-11 | -3/50 (-6.0 pp) | -7/50 (-14.0 pp) | -2/50 (-4.0 pp) |
+| antmaze-medium-navigate-v0 | 2 | [10/50](results/phase4/antmaze-medium-navigate-v0/P4-AM-FQL4-500k-s2.json) · 5090-edge-11 | [9/50](results/phase4/antmaze-medium-navigate-v0/P4-AM-QF34-500k-s2.json) · 5090-edge-11 | — | [5/50](results/phase4/antmaze-medium-navigate-v0/P4-AM-WM4-nogate-500k-s2.json) · 5090-edge-11 | [13/50](results/phase5/antmaze-medium-navigate-v0/P5-AM-HYB4-s2.json) · 5090-edge-11 | +3/50 (+6.0 pp) | +4/50 (+8.0 pp) | +8/50 (+16.0 pp) |
 | cube-single-play-v0 | 0 | [30/50](results/offline/cube-single-play-v0/E01-chunk-s0.json) · 5090-edge-11 | [38/50](results/phase2/A/A-QF3-4-s0.json) · 5090-edge-11 | [46/50](results/phase4/cube-single-play-v0/P4-C-MACRS16-s0.json) · 4090-edge-04 | [46/50](results/phase3/cube-single-play-v0/P3-C-WM4-nogate-s0.json) · 5090-edge-11 | — | — | — | — |
 | cube-single-play-v0 | 1 | [37/50](results/offline/cube-single-play-v0/E01-chunk-s1.json) · 5090-edge-11 | [41/50](results/phase3/cube-single-play-v0/P3-C-QF34-s1.json) · 5090-edge-11 | [42/50](results/phase4/cube-single-play-v0/P4-C-MACRS16-s1.json) · 4090-edge-04 | [47/50](results/phase3/cube-single-play-v0/P3-C-WM4-nogate-s1.json) · 5090-edge-11 | — | — | — | — |
 | cube-single-play-v0 | 2 | [35/50](results/offline/cube-single-play-v0/E01-chunk-s2.json) · 5090-edge-11 | [44/50](results/phase3/cube-single-play-v0/P3-C-QF34-s2.json) · 5090-edge-11 | [37/50](results/phase4/cube-single-play-v0/P4-C-MACRS16-s2.json) · 4090-edge-04 | [47/50](results/phase3/cube-single-play-v0/P3-C-WM4-nogate-s2.json) · 5090-edge-11 | — | — | — | — |
@@ -54,6 +56,7 @@ For each listed task, metrics are medians across the shown seeds at the final up
 | Task | Seeds | Standardized H-step MSE | Ensemble cosine p50 | Mean Hybrid Weight w | Effective WM/CFM | Paired Δ vs QF3 |
 | --- | --- | --- | --- | --- | --- | --- |
 | scene-play-v0 | 0, 1, 2 | 0.0091857 | 0.63136 | 0.24959 | 0.27896 | -14/150 (-9.3 pp) |
+| antmaze-medium-navigate-v0 | 0, 1, 2 | 0.056233 | 0.58692 | 0.096795 | 0.040038 | -7/150 (-4.7 pp) |
 | pointmaze-medium-navigate-v0 | 0, 1, 2 | 7.8181e-06 | 0.98829 | 0.94387 | 0.011812 | +6/150 (+4.0 pp) |
 | pointmaze-large-navigate-v0 | 0, 1, 2 | 5.4866e-06 | 0.97293 | 0.88966 | 0.021796 | +17/150 (+11.3 pp) |
 | puzzle-3x3-play-v0 | 0, 1, 2 | 0.015138 | 0.92546 | 0.60304 | 1.0974 | -34/150 (-22.7 pp) |
@@ -65,6 +68,9 @@ For each listed task, metrics are medians across the shown seeds at the final up
 | scene-play-v0 | 0 | [P5-SC-HYB4-s0](results/phase5/scene-play-v0/P5-SC-HYB4-s0.json) | 0.0091857 | 0.63136 | 0.24415 | 0.27896 | 0.19529 | 0.047747 | 0.82675 | -1/50 (-2.0 pp) |
 | scene-play-v0 | 1 | [P5-SC-HYB4-s1](results/phase5/scene-play-v0/P5-SC-HYB4-s1.json) | 0.010445 | 0.65102 | 0.24959 | 0.39837 | 0.085687 | 0.030989 | 0.6069 | -11/50 (-22.0 pp) |
 | scene-play-v0 | 2 | [P5-SC-HYB4-s2](results/phase5/scene-play-v0/P5-SC-HYB4-s2.json) | 0.0083454 | 0.56861 | 0.24996 | 0.16629 | 0.036925 | 0.041789 | 0.34473 | -2/50 (-4.0 pp) |
+| antmaze-medium-navigate-v0 | 0 | [P5-AM-HYB4-s0](results/phase5/antmaze-medium-navigate-v0/P5-AM-HYB4-s0.json) | 0.055239 | 0.59332 | 0.10853 | 0.033184 | 0.012577 | 0.0067068 | 0.17502 | -4/50 (-8.0 pp) |
+| antmaze-medium-navigate-v0 | 1 | [P5-AM-HYB4-s1](results/phase5/antmaze-medium-navigate-v0/P5-AM-HYB4-s1.json) | 0.058119 | 0.58692 | 0.096795 | 0.052232 | 0.011656 | 0.0067538 | 0.26843 | -7/50 (-14.0 pp) |
+| antmaze-medium-navigate-v0 | 2 | [P5-AM-HYB4-s2](results/phase5/antmaze-medium-navigate-v0/P5-AM-HYB4-s2.json) | 0.056233 | 0.56334 | 0.078195 | 0.040038 | 0.011098 | 0.007483 | 0.17895 | +4/50 (+8.0 pp) |
 | pointmaze-medium-navigate-v0 | 0 | [P5-PM-HYB4-s0](results/phase5/pointmaze-medium-navigate-v0/P5-PM-HYB4-s0.json) | 7.8181e-06 | 0.98658 | 0.93894 | 0.011812 | 0.089363 | 0.012839 | 0.02902 | +1/50 (+2.0 pp) |
 | pointmaze-medium-navigate-v0 | 1 | [P5-PM-HYB4-s1](results/phase5/pointmaze-medium-navigate-v0/P5-PM-HYB4-s1.json) | 1.0784e-05 | 0.98829 | 0.94387 | 0.11832 | 0.10628 | 0.013588 | 0.1196 | +7/50 (+14.0 pp) |
 | pointmaze-medium-navigate-v0 | 2 | [P5-PM-HYB4-s2](results/phase5/pointmaze-medium-navigate-v0/P5-PM-HYB4-s2.json) | 6.6876e-06 | 0.99029 | 0.95054 | 0.010422 | 0.11883 | 0.014153 | 0.012074 | -2/50 (-4.0 pp) |
@@ -80,13 +86,14 @@ For each listed task, metrics are medians across the shown seeds at the final up
 | Arm | Peak checkpoint | Peak before 500k | Final at 500k | Final minus earlier peak |
 | --- | --- | --- | --- | --- |
 | [WM4-nogate](results/phase4/antmaze-medium-navigate-v0/P4-AM-WM4-nogate-500k-s2.json) | 200,000 | 15/50 | 5/50 | -10/50 |
+| [Hybrid WM-QF3 (resln, η=0.65)](results/phase5/antmaze-medium-navigate-v0/P5-AM-HYB4-s2.json) | 400,000 | 15/50 | 13/50 | -2/50 |
 
 ### Execution and benchmark screens
 
 | Group | Task | Host | Recorded status | Decision |
 | --- | --- | --- | --- | --- |
 | A1 | scene-play-v0 | 5090-edge-11 | complete | All planned runs and JSONL receipts were verified. |
-| A2 | antmaze-medium-navigate-v0 | 5090-edge-11 | — | — |
+| A2 | antmaze-medium-navigate-v0 | 5090-edge-11 | complete | All planned runs and JSONL receipts were verified. |
 | A3 | cube-single-play-v0 | 5090-edge-11 | — | — |
 | B1 | pointmaze-medium-navigate-v0, pointmaze-large-navigate-v0 | 4090-edge-04 | complete | All planned runs and JSONL receipts were verified. |
 | B2 | puzzle-3x3-play-v0 | 4090-edge-04 | complete | All planned runs and JSONL receipts were verified. |
@@ -114,6 +121,9 @@ Puzzle seeds 1 and 2 are conditional on a seed-0 score of at least 10/50 from Cl
 
 | Group | Task | Seed | JSON run record | Status | Host | GPU | Git | Updates | Final | Best | Final eval seconds | Run wall seconds | Trace |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| A2 | antmaze-medium-navigate-v0 | 0 | [P5-AM-HYB4-s0](results/phase5/antmaze-medium-navigate-v0/P5-AM-HYB4-s0.json) | OK | 5090-edge-11 | NVIDIA GeForce RTX 5090 | f6ec6aa | 500000 | 7/50 | 14/50 | 11.442 | 1774.709 | [JSONL](results/phase5/antmaze-medium-navigate-v0/P5-AM-HYB4-s0.jsonl) |
+| A2 | antmaze-medium-navigate-v0 | 1 | [P5-AM-HYB4-s1](results/phase5/antmaze-medium-navigate-v0/P5-AM-HYB4-s1.json) | OK | 5090-edge-11 | NVIDIA GeForce RTX 5090 | f6ec6aa | 500000 | 8/50 | 18/50 | 11.177 | 1772.803 | [JSONL](results/phase5/antmaze-medium-navigate-v0/P5-AM-HYB4-s1.jsonl) |
+| A2 | antmaze-medium-navigate-v0 | 2 | [P5-AM-HYB4-s2](results/phase5/antmaze-medium-navigate-v0/P5-AM-HYB4-s2.json) | OK | 5090-edge-11 | NVIDIA GeForce RTX 5090 | f6ec6aa | 500000 | 13/50 | 15/50 | 10.632 | 1771.889 | [JSONL](results/phase5/antmaze-medium-navigate-v0/P5-AM-HYB4-s2.jsonl) |
 | B1 | pointmaze-large-navigate-v0 | 0 | [P5-PL-HYB4-s0](results/phase5/pointmaze-large-navigate-v0/P5-PL-HYB4-s0.json) | OK | 4090-edge-04 | NVIDIA GeForce RTX 4090 D | f6ec6aa | 150000 | 39/50 | 40/50 | 5.401 | 546.304 | [JSONL](results/phase5/pointmaze-large-navigate-v0/P5-PL-HYB4-s0.jsonl) |
 | B1 | pointmaze-large-navigate-v0 | 1 | [P5-PL-HYB4-s1](results/phase5/pointmaze-large-navigate-v0/P5-PL-HYB4-s1.json) | OK | 4090-edge-04 | NVIDIA GeForce RTX 4090 D | f6ec6aa | 150000 | 36/50 | 36/50 | 5.511 | 547.142 | [JSONL](results/phase5/pointmaze-large-navigate-v0/P5-PL-HYB4-s1.jsonl) |
 | B1 | pointmaze-large-navigate-v0 | 2 | [P5-PL-HYB4-s2](results/phase5/pointmaze-large-navigate-v0/P5-PL-HYB4-s2.json) | OK | 4090-edge-04 | NVIDIA GeForce RTX 4090 D | f6ec6aa | 150000 | 39/50 | 39/50 | 5.338 | 546.742 | [JSONL](results/phase5/pointmaze-large-navigate-v0/P5-PL-HYB4-s2.jsonl) |
