@@ -2,7 +2,7 @@
 
 ## Phase 2 Summary Table
 
-Stage A cleared 40% with the repaired pure CFM H=4 control (56% final). Stage B uses the same XYZ and HIT25 Cube training protocol for the three Direct-Chunk variants.
+Stage B Cube final success was 82% for C1 (H=4 direct), 92% for C2 (H=4 direct + gate), and 46% for C3 (H=8 direct + gate), following the 56% repaired CFM gate.
 
 Each checkpoint uses the frozen 50-episode evaluation. Phase 1 Section 5 is historical.
 
@@ -33,6 +33,7 @@ Each checkpoint uses the frozen 50-episode evaluation. Phase 1 Section 5 is hist
 - [chunk-stratification-preflight](results/phase2/analysis/chunk-stratification-preflight.json)
 - [fql-teacher-execution](results/phase2/analysis/fql-teacher-execution.json)
 - [historical-actor-norms](results/phase2/analysis/historical-actor-norms.json)
+- [stage-b-assessment](results/phase2/analysis/stage-b-assessment.json)
 - [xyz-cfm-ode-and-execution](results/phase2/analysis/xyz-cfm-ode-and-execution.json)
 - [P2-C1-s0](results/phase2/probes/P2-C1-s0.json)
 - [P2-C2-s0](results/phase2/probes/P2-C2-s0.json)
@@ -113,6 +114,10 @@ The critic-tail ratio adds a learned continuation value on the simulator and mod
 - All Stage B variants use three direct ensemble members, a 10,000-update WM warmup, paper velocity clipping at alpha=1, CFM weight 0.5 and WM weight 1.
 - The directional gate uses clip((mean pairwise cosine - eta)/(1 - eta), 0, 1) at eta=0.5. C1 and C2 match at H=4; C3 increases H to 8. The registered direct variants use only velocity clipping and the specified directional gate.
 - The first-hit enriched Cube sampler is shared by matching Stage B runs. Phase 1 used a different sampler, so Phase 1 contrasts are descriptive.
+- C2 gained five successes of 50 over C1 on the shared H=4 setting. This comparison uses one training seed.
+- H=8 C3 ended with effective WM/CFM actor-gradient ratio 3.0981459617614746 versus 0.8238174915313721 for H=4 C2. A higher ensemble cosine did not imply higher Cube success.
+- C3 paired simulation had median critic-tail ratio 0.6773767999406455 (historical Phase 1 H=8 0.008279042973831007). The comparison changes world-model architecture, actor objective and training data conditioning. The actual sparse reward differed in two of 32 C3 pairs.
+- C2 reached higher evaluation success than C1, while its median critic-tail ratio was lower. Interpret the probe and learned policy metrics separately.
 
 ## Phase 1 Archive
 

@@ -1,7 +1,7 @@
 {
-  "stage": "B",
+  "stage": "B-complete",
   "cfm_gate_passed": true,
-  "summary": "Stage A cleared 40% with the repaired pure CFM H=4 control (56% final). Stage B uses the same XYZ and HIT25 Cube training protocol for the three Direct-Chunk variants.",
+  "summary": "Stage B Cube final success was 82% for C1 (H=4 direct), 92% for C2 (H=4 direct + gate), and 46% for C3 (H=8 direct + gate), following the 56% repaired CFM gate.",
   "observations": [
     "The reported Phase 1 FQL H=4 result of 68% averages three seeds. Its seed-zero deployed actor scored 60%.",
     "The fixed-checkpoint Euler/execution sweep peaked at 36%. The frozen evaluation compared both first-action replanning and full-chunk open-loop execution.",
@@ -16,11 +16,16 @@
     "HIT25 cleared the gate with the standard 10-step, first-action replanning evaluation. The separate inference sweeps do not determine pass status.",
     "All Stage B variants use three direct ensemble members, a 10,000-update WM warmup, paper velocity clipping at alpha=1, CFM weight 0.5 and WM weight 1.",
     "The directional gate uses clip((mean pairwise cosine - eta)/(1 - eta), 0, 1) at eta=0.5. C1 and C2 match at H=4; C3 increases H to 8. The registered direct variants use only velocity clipping and the specified directional gate.",
-    "The first-hit enriched Cube sampler is shared by matching Stage B runs. Phase 1 used a different sampler, so Phase 1 contrasts are descriptive."
+    "The first-hit enriched Cube sampler is shared by matching Stage B runs. Phase 1 used a different sampler, so Phase 1 contrasts are descriptive.",
+    "C2 gained five successes of 50 over C1 on the shared H=4 setting. This comparison uses one training seed.",
+    "H=8 C3 ended with effective WM/CFM actor-gradient ratio 3.0981459617614746 versus 0.8238174915313721 for H=4 C2. A higher ensemble cosine did not imply higher Cube success.",
+    "C3 paired simulation had median critic-tail ratio 0.6773767999406455 (historical Phase 1 H=8 0.008279042973831007). The comparison changes world-model architecture, actor objective and training data conditioning. The actual sparse reward differed in two of 32 C3 pairs.",
+    "C2 reached higher evaluation success than C1, while its median critic-tail ratio was lower. Interpret the probe and learned policy metrics separately."
   ],
   "gate_source": "results/phase2/A/A-CFM4-HIT25-s0.json",
   "cube_training_protocol": {
     "goal_features": "cube-xyz",
     "chunk_hit_fraction": 0.25
-  }
+  },
+  "stage_b_complete": true
 }
