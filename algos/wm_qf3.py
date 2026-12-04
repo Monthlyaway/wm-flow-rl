@@ -21,6 +21,11 @@ def filter_gradient(gradient, endpoint, reference, tau, prox_delta, cap, tau_min
     return gradient * (tau >= tau_min).unsqueeze(-1), keep, triggered
 
 
+def parameter_gradient_norm(loss, parameters, *, retain_graph=False):
+    gradients = torch.autograd.grad(loss, parameters, retain_graph=retain_graph)
+    return torch.linalg.vector_norm(torch.cat([gradient.flatten() for gradient in gradients]))
+
+
 class Agent(ActorCritic):
     def __init__(self, obs_dim, action_dim, config, device):
         super().__init__(obs_dim, action_dim, config, device, critic_horizon=config.horizon)
@@ -119,12 +124,19 @@ class Agent(ActorCritic):
         with torch.no_grad():
             predicted = self.world_model.predict_chunk(chunk_obs, chunk_actions).mean(dim=0)
             step_mse = self.world_model.state_error(predicted, batch["chunk_next_obs"]).mean(dim=(0, 2))
-            _, endpoint, tau = self._flow_terms(chunk_obs, chunk_actions, self.diagnostic_generator)
 
+        cfm_loss, endpoint, tau = self._flow_terms(chunk_obs, chunk_actions, self.diagnostic_generator)
         raw_gradient = self._return_gradient(chunk_obs, endpoint, self.diagnostic_generator)
-        _, keep, triggered = filter_gradient(
-            raw_gradient, endpoint, chunk_actions, tau, self.prox_delta, self.cap, self.tau_min
+        filtered_gradient, keep, triggered = filter_gradient(
+            raw_gradient, endpoint.detach(), chunk_actions, tau, self.prox_delta, self.cap, self.tau_min
         )
+        actor_parameters = tuple(self.flow.parameters())
+        cfm_norm = parameter_gradient_norm(cfm_loss, actor_parameters, retain_graph=True)
+        wm_loss = -(filtered_gradient * endpoint).mean()
+        wm_norm = parameter_gradient_norm(wm_loss, actor_parameters)
+        ratio = None if cfm_norm.item() == 0 else wm_norm / cfm_norm
+        effective_weight = abs(self.lambda_wm) if self.updates >= self.wm_warmup else 0.0
+
         norms = torch.linalg.vector_norm(raw_gradient.flatten(start_dim=1), dim=1)
         q_actions = endpoint[:32].flatten(start_dim=1).detach().requires_grad_(True)
         q_values = self.critic.minimum(chunk_obs[:32], q_actions)
@@ -143,4 +155,8 @@ class Agent(ActorCritic):
             "cap_trigger_ratio": triggered.float().mean(),
             "late_tau_ratio": (tau >= self.tau_min).float().mean(),
             "grad_sim_agreement": agreement,
+            "actor_grad_norm_wm": wm_norm,
+            "actor_grad_norm_cfm": cfm_norm,
+            "actor_grad_ratio": ratio,
+            "actor_grad_ratio_effective": None if ratio is None else ratio * effective_weight,
         }
