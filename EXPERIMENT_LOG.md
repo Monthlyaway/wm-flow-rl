@@ -2,7 +2,7 @@
 
 ## Phase 4 Summary Table
 
-17 core runs · 13 successful · 0 other recorded outcomes · 4 pending.
+17 core runs · 17 successful · 0 other recorded outcomes · 0 pending.
 
 All scores use the frozen 50-episode evaluator. Phase 4 uses H=4, batch size 256, ten Euler steps, full OGBench goal features and geometric relabeling.
 
@@ -11,7 +11,7 @@ All scores use the frozen 50-episode evaluator. Phase 4 uses H=4, batch size 256
 | Task | Host | Updates | FQL | Clipped QF3 | Direct-Chunk WM-QF3, gate off | Direct-Chunk WM-QF3, gate η = 0.5 |
 | --- | --- | --- | --- | --- | --- | --- |
 | antmaze-medium-navigate-v0 | 5090-edge-11 | 500,000 | [7/50](results/phase4/antmaze-medium-navigate-v0/P4-AM-FQL4-500k-s0.json) | [11/50](results/phase4/antmaze-medium-navigate-v0/P4-AM-QF34-500k-s0.json) | [13/50](results/phase4/antmaze-medium-navigate-v0/P4-AM-WM4-nogate-500k-s0.json) | [12/50](results/phase4/antmaze-medium-navigate-v0/P4-AM-WM4-gate-500k-s0.json) |
-| cube-double-play-v0 | 5090-edge-11 | 500,000 | Pending | Pending | Pending | Pending |
+| cube-double-play-v0 | 5090-edge-11 | 500,000 | [0/50](results/phase4/cube-double-play-v0/P4-CD-FQL4-500k-s0.json) | [1/50](results/phase4/cube-double-play-v0/P4-CD-QF34-500k-s0.json) | [0/50](results/phase4/cube-double-play-v0/P4-CD-WM4-nogate-500k-s0.json) | [1/50](results/phase4/cube-double-play-v0/P4-CD-WM4-gate-500k-s0.json) |
 | scene-play-v0 | 4090-edge-04 | 300,000 | [11/50](results/phase4/scene-play-v0/P4-SC-FQL4-300k-s0.json) | [19/50](results/phase4/scene-play-v0/P4-SC-QF34-300k-s0.json) | [11/50](results/phase4/scene-play-v0/P4-SC-WM4-nogate-300k-s0.json) | [15/50](results/phase4/scene-play-v0/P4-SC-WM4-gate-300k-s0.json) |
 
 #### Held-out H-step state prediction error
@@ -22,8 +22,8 @@ Raw MSE uses the original observation coordinates. Standardized MSE is dimension
 | --- | --- | --- | --- | --- | --- | --- |
 | antmaze-medium-navigate-v0 | Direct-Chunk WM-QF3, gate off | [0.14643](results/phase3/antmaze-medium-navigate-v0/P3-AM-WM4-s0.json) | 0.1277 | [0.10683](results/phase3/antmaze-medium-navigate-v0/P3-AM-WM4-s0.json) | 0.099069 | 0.070272 |
 | antmaze-medium-navigate-v0 | Direct-Chunk WM-QF3, gate η = 0.5 | [0.14643](results/phase3/antmaze-medium-navigate-v0/P3-AM-WM4-s0.json) | 0.1277 | [0.10683](results/phase3/antmaze-medium-navigate-v0/P3-AM-WM4-s0.json) | 0.099069 | 0.070272 |
-| cube-double-play-v0 | Direct-Chunk WM-QF3, gate off | [0.00038295](results/phase3/cube-double-play-v0/P3-CD-WM4-s0.json) | — | [0.00026719](results/phase3/cube-double-play-v0/P3-CD-WM4-s0.json) | — | — |
-| cube-double-play-v0 | Direct-Chunk WM-QF3, gate η = 0.5 | [0.00038295](results/phase3/cube-double-play-v0/P3-CD-WM4-s0.json) | — | [0.00026719](results/phase3/cube-double-play-v0/P3-CD-WM4-s0.json) | — | — |
+| cube-double-play-v0 | Direct-Chunk WM-QF3, gate off | [0.00038295](results/phase3/cube-double-play-v0/P3-CD-WM4-s0.json) | 0.00048521 | [0.00026719](results/phase3/cube-double-play-v0/P3-CD-WM4-s0.json) | 0.00070619 | 0.013743 |
+| cube-double-play-v0 | Direct-Chunk WM-QF3, gate η = 0.5 | [0.00038295](results/phase3/cube-double-play-v0/P3-CD-WM4-s0.json) | 0.00048521 | [0.00026719](results/phase3/cube-double-play-v0/P3-CD-WM4-s0.json) | 0.00070619 | 0.013743 |
 | scene-play-v0 | Direct-Chunk WM-QF3, gate off | — | 0.0010793 | — | 0.0010507 | 0.011575 |
 | scene-play-v0 | Direct-Chunk WM-QF3, gate η = 0.5 | — | 0.0010793 | — | 0.0010507 | 0.011575 |
 
@@ -134,6 +134,10 @@ Paired differences and ratios from the two checkpoint replays on RTX 4090 D
 | A1 | antmaze-medium-navigate-v0 | [P4-AM-QF34-500k-s0](results/phase4/antmaze-medium-navigate-v0/P4-AM-QF34-500k-s0.json) | OK | 5090-edge-11 | NVIDIA GeForce RTX 5090 | 25373fa | 500000 | 11/50 | 13/50 | 11.312 | 968.334 | [JSONL](results/phase4/antmaze-medium-navigate-v0/P4-AM-QF34-500k-s0.jsonl) |
 | A1 | antmaze-medium-navigate-v0 | [P4-AM-WM4-gate-500k-s0](results/phase4/antmaze-medium-navigate-v0/P4-AM-WM4-gate-500k-s0.json) | OK | 5090-edge-11 | NVIDIA GeForce RTX 5090 | 25373fa | 500000 | 12/50 | 12/50 | 11.149 | 1546.506 | [JSONL](results/phase4/antmaze-medium-navigate-v0/P4-AM-WM4-gate-500k-s0.jsonl) |
 | A1 | antmaze-medium-navigate-v0 | [P4-AM-WM4-nogate-500k-s0](results/phase4/antmaze-medium-navigate-v0/P4-AM-WM4-nogate-500k-s0.json) | OK | 5090-edge-11 | NVIDIA GeForce RTX 5090 | 25373fa | 500000 | 13/50 | 13/50 | 11.020 | 1545.311 | [JSONL](results/phase4/antmaze-medium-navigate-v0/P4-AM-WM4-nogate-500k-s0.jsonl) |
+| A2 | cube-double-play-v0 | [P4-CD-FQL4-500k-s0](results/phase4/cube-double-play-v0/P4-CD-FQL4-500k-s0.json) | OK | 5090-edge-11 | NVIDIA GeForce RTX 5090 | 25373fa | 500000 | 0/50 | 1/50 | 18.029 | 1088.471 | [JSONL](results/phase4/cube-double-play-v0/P4-CD-FQL4-500k-s0.jsonl) |
+| A2 | cube-double-play-v0 | [P4-CD-QF34-500k-s0](results/phase4/cube-double-play-v0/P4-CD-QF34-500k-s0.json) | OK | 5090-edge-11 | NVIDIA GeForce RTX 5090 | 25373fa | 500000 | 1/50 | 3/50 | 19.244 | 1005.440 | [JSONL](results/phase4/cube-double-play-v0/P4-CD-QF34-500k-s0.jsonl) |
+| A2 | cube-double-play-v0 | [P4-CD-WM4-gate-500k-s0](results/phase4/cube-double-play-v0/P4-CD-WM4-gate-500k-s0.json) | OK | 5090-edge-11 | NVIDIA GeForce RTX 5090 | 25373fa | 500000 | 1/50 | 1/50 | 19.187 | 1585.321 | [JSONL](results/phase4/cube-double-play-v0/P4-CD-WM4-gate-500k-s0.jsonl) |
+| A2 | cube-double-play-v0 | [P4-CD-WM4-nogate-500k-s0](results/phase4/cube-double-play-v0/P4-CD-WM4-nogate-500k-s0.json) | OK | 5090-edge-11 | NVIDIA GeForce RTX 5090 | 25373fa | 500000 | 0/50 | 1/50 | 19.901 | 1583.555 | [JSONL](results/phase4/cube-double-play-v0/P4-CD-WM4-nogate-500k-s0.jsonl) |
 | B2 | cube-single-play-v0 | [P4-C-MACRS16-s0](results/phase4/cube-single-play-v0/P4-C-MACRS16-s0.json) | OK | 4090-edge-04 | NVIDIA GeForce RTX 4090 D | 25373fa | 150000 | 46/50 | 46/50 | 6.984 | 311.759 | [JSONL](results/phase4/cube-single-play-v0/P4-C-MACRS16-s0.jsonl) |
 | B2 | cube-single-play-v0 | [P4-C-MACRS16-s1](results/phase4/cube-single-play-v0/P4-C-MACRS16-s1.json) | OK | 4090-edge-04 | NVIDIA GeForce RTX 4090 D | 25373fa | 150000 | 42/50 | 42/50 | 7.330 | 312.121 | [JSONL](results/phase4/cube-single-play-v0/P4-C-MACRS16-s1.jsonl) |
 | B2 | cube-single-play-v0 | [P4-C-MACRS16-s2](results/phase4/cube-single-play-v0/P4-C-MACRS16-s2.json) | OK | 4090-edge-04 | NVIDIA GeForce RTX 4090 D | 25373fa | 150000 | 37/50 | 37/50 | 7.623 | 311.969 | [JSONL](results/phase4/cube-single-play-v0/P4-C-MACRS16-s2.jsonl) |
@@ -154,6 +158,8 @@ Paired differences and ratios from the two checkpoint replays on RTX 4090 D
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | [P4-AM-WM4-gate-500k-s0](results/phase4/antmaze-medium-navigate-v0/P4-AM-WM4-gate-500k-s0.json) | 500000 | 0.099069 | 0.070272 | 0.014577 | 0.56582 | 0.625 | 0.5377 |
 | [P4-AM-WM4-nogate-500k-s0](results/phase4/antmaze-medium-navigate-v0/P4-AM-WM4-nogate-500k-s0.json) | 500000 | 0.099069 | 0.070272 | 0.014577 | 0.63003 | 1 | 0.37742 |
+| [P4-CD-WM4-gate-500k-s0](results/phase4/cube-double-play-v0/P4-CD-WM4-gate-500k-s0.json) | 500000 | 0.00070619 | 0.013743 | 0.011177 | 0.73367 | 0.75 | 0.37522 |
+| [P4-CD-WM4-nogate-500k-s0](results/phase4/cube-double-play-v0/P4-CD-WM4-nogate-500k-s0.json) | 500000 | 0.00070619 | 0.013743 | 0.011177 | 0.69913 | 1 | 1.2282 |
 | [P4-C-MACRS16-s0](results/phase4/cube-single-play-v0/P4-C-MACRS16-s0.json) | 150000 | 0.00019468 | — | 8.4645e-05 | 0.85332 | 1 | 0 |
 | [P4-C-MACRS16-s1](results/phase4/cube-single-play-v0/P4-C-MACRS16-s1.json) | 150000 | 0.00021706 | — | 4.905e-05 | 0.88965 | 1 | 0 |
 | [P4-C-MACRS16-s2](results/phase4/cube-single-play-v0/P4-C-MACRS16-s2.json) | 150000 | 0.00021225 | — | 0.0001425 | 0.95232 | 1 | 0 |
