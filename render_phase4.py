@@ -291,15 +291,26 @@ def expansions(root, decisions):
     if decisions:
         lines += [f"[Queue decisions]({RESULTS / 'queue-status.json'})", ""]
     lines += table(("Group", "Task", "Host", "Decision", "Reason"), rows)
-    attempts = []
-    for task in (ANT, DOUBLE):
-        for path in sorted((root / RESULTS / task).glob("*.json")):
-            data = read_json(root, path.relative_to(root))
-            if data.get("group") == "A3":
-                run = Record(path.relative_to(root), data, A)
-                attempts.append((task, data.get("config", {}).get("seed"), run.link(), score(run)))
-    if attempts:
-        lines += ["", *table(("A3 task", "Seed", "Run", "Final successes"), attempts)]
+    expansion = decisions.get("A3") or {}
+    if expansion.get("status") == "complete":
+        arms = {ANT: ANT_ARMS, DOUBLE: DOUBLE_ARMS}[expansion["task"]]
+        fql, clipped, gate_off, gate_on = arms
+        selected_wm = {"on": gate_on, "off": gate_off}[expansion["gate_selection"]]
+        matched = []
+        for arm in (fql, clipped, selected_wm):
+            records = [load(root, arm, seed) for seed in SEEDS]
+            matched.append((arm.task, arm.method, *(score(record) for record in records), total(records)))
+        lines += ["", *table(("A3 task", "Arm", "Seed 0", "Seed 1", "Seed 2", "Final successes"), matched)]
+    else:
+        attempts = []
+        for task in (ANT, DOUBLE):
+            for path in sorted((root / RESULTS / task).glob("P4-*.json")):
+                data = read_json(root, path.relative_to(root))
+                if data.get("group") == "A3":
+                    run = Record(path.relative_to(root), data, A)
+                    attempts.append((task, data.get("config", {}).get("seed"), score(run)))
+        if attempts:
+            lines += ["", *table(("A3 task", "Seed", "Final successes"), attempts)]
     dataset_path = RESULTS / "datasets" / f"{SCENE}.json"
     dataset = read_json(root, dataset_path)
     if dataset:
