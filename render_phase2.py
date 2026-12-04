@@ -47,7 +47,8 @@ def main():
     lines = ["# WM-QF3 experiment log", "", "## Phase 2 Summary Table", "",
              status.get("summary", "Stage A is isolating the Cube H=4 flow policy."),
              "", "Each checkpoint uses the frozen 50-episode evaluation. Phase 1 Section 5 is historical.",
-             "", *table(("Stage", "Run", "Task", "H", "Seed", "Goal features", "Updates", "Final success", "Best success",
+             "", *table(("Stage", "Run", "Task", "H", "Seed", "Goal features", "Hindsight sampler",
+                        "Updates", "Final success", "Best success",
                         "Wall seconds", "Peak GB", "Git source", "Status"))]
     runs = []
     for path in sorted(base.glob("[ABC]/*.json")):
@@ -55,8 +56,11 @@ def main():
         config = data["config"]
         metrics = data.get("final") or {}
         name = f"[{path.stem}]({path.relative_to(root).as_posix()})"
+        sampler = "geometric"
+        if fraction := config.get("chunk_hit_fraction"):
+            sampler += f" + {fraction} success stratum"
         lines.append(row(data["stage"], name, config.get("task"), config.get("horizon"), config.get("seed"),
-                         config.get("goal_features", "full"),
+                         config.get("goal_features", "full"), sampler,
                          data.get("updates"), metrics.get("success_rate"), data.get("best_return"),
                          data.get("wall_time_s"), data.get("peak_vram_gb"), data["git_hash"], data["status"]))
         runs.append((name, data))
