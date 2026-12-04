@@ -8,13 +8,13 @@ Each checkpoint uses the frozen 50-episode evaluation. Phase 1 Section 5 is hist
 
 ### PointMaze matched-horizon verification
 
-2 / 20 new Stage C runs verified.
+3 / 20 new Stage C runs verified.
 
 | Configuration | H | Seed 0 | Seed 1 | Seed 2 | Final total | 25k total |
 | --- | --- | --- | --- | --- | --- | --- |
 | FQL | 4 | 40/50 | — | — | 40/50 | 32/50 |
 | Velocity-clipped QF3 | 4 | 46/50 | — | — | 46/50 | 30/50 |
-| Direct WM-QF3 | 4 | — | — | — | — | — |
+| Direct WM-QF3 | 4 | 42/50 | — | — | 42/50 | 33/50 |
 | FQL | 8 | — | — | — | — | — |
 | Velocity-clipped QF3 | 8 | — | — | — | — | — |
 | Direct WM-QF3 | 8 | — | — | — | — | — |
@@ -26,8 +26,8 @@ Counts are successful episodes in the corresponding frozen evaluations.
 
 | H | Comparator | Seed 0 | Seed 1 | Seed 2 | Paired success-count difference |
 | --- | --- | --- | --- | --- | --- |
-| 4 | FQL | — | — | — | — |
-| 4 | Velocity-clipped QF3 | — | — | — | — |
+| 4 | FQL | +2 | — | — | +2/50 |
+| 4 | Velocity-clipped QF3 | -4 | — | — | -4/50 |
 | 8 | FQL | — | — | — | — |
 | 8 | Velocity-clipped QF3 | — | — | — | — |
 | 8 | Original autoregressive E08 | — | — | — | — |
@@ -48,6 +48,7 @@ Stage C horizon-matched comparisons are descriptive. The legacy E08 comparison a
 | B | [P2-C3-s0](results/phase2/B/P2-C3-s0.json) | cube-single-play-v0 | 8 | 0 | cube-xyz | geometric + 0.25 success stratum | 150000 | 0.46 | 0.54 | 505.0620250060456 | 0.071533568 | bfd52d8 | OK |
 | C | [P2-P-FQL4-s0](results/phase2/C/P2-P-FQL4-s0.json) | pointmaze-medium-navigate-v0 | 4 | 0 | full | geometric | 150000 | 0.8 | 0.88 | 306.37458104500547 | 0.037202432 | 1591f38 | OK |
 | C | [P2-P-QF34-s0](results/phase2/C/P2-P-QF34-s0.json) | pointmaze-medium-navigate-v0 | 4 | 0 | full | geometric | 150000 | 0.92 | 0.92 | 298.2918196909595 | 0.034450432 | 7d79e88 | OK |
+| C | [P2-P-WM4-s0](results/phase2/C/P2-P-WM4-s0.json) | pointmaze-medium-navigate-v0 | 4 | 0 | full | geometric | 150000 | 0.84 | 1.0 | 448.391855996917 | 0.066710528 | 72733e7 | OK |
 
 ### Phase 2 checkpoints and diagnostics
 
@@ -61,6 +62,7 @@ Stage C horizon-matched comparisons are descriptive. The legacy E08 comparison a
 - [P2-C3-s0](results/phase2/B/P2-C3-s0.json) 25000 → 0.2, 50000 → 0.18, 75000 → 0.52, 100000 → 0.22, 125000 → 0.54, 150000 → 0.46.
 - [P2-P-FQL4-s0](results/phase2/C/P2-P-FQL4-s0.json) 25000 → 0.64, 50000 → 0.88, 75000 → 0.7, 100000 → 0.68, 125000 → 0.76, 150000 → 0.8.
 - [P2-P-QF34-s0](results/phase2/C/P2-P-QF34-s0.json) 25000 → 0.6, 50000 → 0.8, 75000 → 0.7, 100000 → 0.66, 125000 → 0.86, 150000 → 0.92.
+- [P2-P-WM4-s0](results/phase2/C/P2-P-WM4-s0.json) 25000 → 0.66, 50000 → 0.9, 75000 → 1.0, 100000 → 1.0, 125000 → 0.94, 150000 → 0.84.
 - [cfm-action-sensitivity](results/phase2/analysis/cfm-action-sensitivity.json)
 - [cfm-goal-counterfactual](results/phase2/analysis/cfm-goal-counterfactual.json)
 - [cfm-ode-and-execution](results/phase2/analysis/cfm-ode-and-execution.json)
@@ -121,6 +123,7 @@ Stage C horizon-matched comparisons are descriptive. The legacy E08 comparison a
 | [P2-C1-s0](results/phase2/B/P2-C1-s0.json) | 150000 | — | 0.00043240623199380934 | 3.0961793527239934e-05 | 0.02453703247010708 / 1.5164421796798706 / 6.863486289978027 | 0.9273437857627869 | 0.8200217485427856 | 1.0 | 1.0 | 0.4628157913684845 | 0.925631582736969 | 0.2776498794555664 |
 | [P2-C2-s0](results/phase2/B/P2-C2-s0.json) | 150000 | — | 0.00043240623199380934 | 3.0961793527239934e-05 | 0.02315540425479412 / 1.4948203563690186 / 3.5695056915283203 | 0.932812511920929 | 0.8354988098144531 | 0.875 | 0.5790291428565979 | 0.41190874576568604 | 0.8238174915313721 | 0.4365123212337494 |
 | [P2-C3-s0](results/phase2/B/P2-C3-s0.json) | 150000 | — | 0.00038895796751603484 | 0.004014670383185148 | 0.04789874330163002 / 2.2683534622192383 / 7.070950508117676 | 0.905468761920929 | 0.8777495622634888 | 0.8125 | 0.6026832461357117 | 1.5490729808807373 | 3.0981459617614746 | 0.2394028902053833 |
+| [P2-P-WM4-s0](results/phase2/C/P2-P-WM4-s0.json) | 150000 | — | 4.657144017983228e-05 | 0.0003492137184366584 | 0.024008050560951233 / 0.05178004875779152 / 2.600665330886841 | 0.751953125 | 0.999183177947998 | 0.984375 | 0.9770705103874207 | 0.46045130491256714 | 0.9209026098251343 | 0.906851589679718 |
 
 #### Paired simulator perturbations
 
