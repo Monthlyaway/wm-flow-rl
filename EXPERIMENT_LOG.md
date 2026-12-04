@@ -8,14 +8,14 @@ Each checkpoint uses the frozen 50-episode evaluation. Phase 1 Section 5 is hist
 
 ### PointMaze matched-horizon verification
 
-3 / 20 new Stage C runs verified.
+4 / 20 new Stage C runs verified.
 
 | Configuration | H | Seed 0 | Seed 1 | Seed 2 | Final total | 25k total |
 | --- | --- | --- | --- | --- | --- | --- |
 | FQL | 4 | 40/50 | — | — | 40/50 | 32/50 |
 | Velocity-clipped QF3 | 4 | 46/50 | — | — | 46/50 | 30/50 |
 | Direct WM-QF3 | 4 | 42/50 | — | — | 42/50 | 33/50 |
-| FQL | 8 | — | — | — | — | — |
+| FQL | 8 | 29/50 | — | — | 29/50 | 34/50 |
 | Velocity-clipped QF3 | 8 | — | — | — | — | — |
 | Direct WM-QF3 | 8 | — | — | — | — | — |
 | Original autoregressive E08 | 8 | 42/50 (Phase 1) | — | — | 42/50 | 35/50 |
@@ -47,6 +47,7 @@ Stage C horizon-matched comparisons are descriptive. The legacy E08 comparison a
 | B | [P2-C2-s0](results/phase2/B/P2-C2-s0.json) | cube-single-play-v0 | 4 | 0 | cube-xyz | geometric + 0.25 success stratum | 150000 | 0.92 | 0.94 | 485.4132143430179 | 0.07012864 | 350aea7 | OK |
 | B | [P2-C3-s0](results/phase2/B/P2-C3-s0.json) | cube-single-play-v0 | 8 | 0 | cube-xyz | geometric + 0.25 success stratum | 150000 | 0.46 | 0.54 | 505.0620250060456 | 0.071533568 | bfd52d8 | OK |
 | C | [P2-P-FQL4-s0](results/phase2/C/P2-P-FQL4-s0.json) | pointmaze-medium-navigate-v0 | 4 | 0 | full | geometric | 150000 | 0.8 | 0.88 | 306.37458104500547 | 0.037202432 | 1591f38 | OK |
+| C | [P2-P-FQL8-s0](results/phase2/C/P2-P-FQL8-s0.json) | pointmaze-medium-navigate-v0 | 8 | 0 | full | geometric | 150000 | 0.58 | 0.86 | 310.00521053699777 | 0.037595648 | 3812dc1 | OK |
 | C | [P2-P-QF34-s0](results/phase2/C/P2-P-QF34-s0.json) | pointmaze-medium-navigate-v0 | 4 | 0 | full | geometric | 150000 | 0.92 | 0.92 | 298.2918196909595 | 0.034450432 | 7d79e88 | OK |
 | C | [P2-P-WM4-s0](results/phase2/C/P2-P-WM4-s0.json) | pointmaze-medium-navigate-v0 | 4 | 0 | full | geometric | 150000 | 0.84 | 1.0 | 448.391855996917 | 0.066710528 | 72733e7 | OK |
 
@@ -61,6 +62,7 @@ Stage C horizon-matched comparisons are descriptive. The legacy E08 comparison a
 - [P2-C2-s0](results/phase2/B/P2-C2-s0.json) 25000 → 0.76, 50000 → 0.58, 75000 → 0.94, 100000 → 0.94, 125000 → 0.9, 150000 → 0.92.
 - [P2-C3-s0](results/phase2/B/P2-C3-s0.json) 25000 → 0.2, 50000 → 0.18, 75000 → 0.52, 100000 → 0.22, 125000 → 0.54, 150000 → 0.46.
 - [P2-P-FQL4-s0](results/phase2/C/P2-P-FQL4-s0.json) 25000 → 0.64, 50000 → 0.88, 75000 → 0.7, 100000 → 0.68, 125000 → 0.76, 150000 → 0.8.
+- [P2-P-FQL8-s0](results/phase2/C/P2-P-FQL8-s0.json) 25000 → 0.68, 50000 → 0.54, 75000 → 0.86, 100000 → 0.66, 125000 → 0.7, 150000 → 0.58.
 - [P2-P-QF34-s0](results/phase2/C/P2-P-QF34-s0.json) 25000 → 0.6, 50000 → 0.8, 75000 → 0.7, 100000 → 0.66, 125000 → 0.86, 150000 → 0.92.
 - [P2-P-WM4-s0](results/phase2/C/P2-P-WM4-s0.json) 25000 → 0.66, 50000 → 0.9, 75000 → 1.0, 100000 → 1.0, 125000 → 0.94, 150000 → 0.84.
 - [cfm-action-sensitivity](results/phase2/analysis/cfm-action-sensitivity.json)
