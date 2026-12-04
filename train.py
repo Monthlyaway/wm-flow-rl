@@ -241,6 +241,8 @@ def argument_parser(description):
     parser.add_argument("--fql-alpha", type=float, default=10.0)
     parser.add_argument("--lambda-wm", type=float, default=1.0)
     parser.add_argument("--wm-warmup", type=int, default=0)
+    parser.add_argument("--chunk-wm", action="store_true")
+    parser.add_argument("--dir-gate-eta", type=float)
     parser.add_argument("--cap", type=float)
     parser.add_argument("--tau-min", type=float, default=0.0)
     parser.add_argument("--cpu-threads", type=int, default=1)
@@ -263,6 +265,10 @@ def validate_args(parser, config, *, online):
         parser.error("Gate and exploration probabilities must be within [0, 1]")
     if config.algo == "wm_qf3" and config.horizon < 2:
         parser.error("WM-QF3 requires a multi-step action chunk")
+    if config.chunk_wm and config.algo != "wm_qf3":
+        parser.error("The direct chunk model is available only in WM-QF3")
+    if config.dir_gate_eta is not None and (not config.chunk_wm or not -1 <= config.dir_gate_eta < 1):
+        parser.error("The directional gate requires a direct chunk model and −1 <= eta < 1")
     if config.replay_capacity // 5 < config.horizon:
         parser.error("Replay and holdout capacity must accommodate a full action chunk")
     return config

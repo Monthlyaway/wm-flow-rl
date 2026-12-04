@@ -1,9 +1,27 @@
+import math
+
 import torch
 from torch.nn import functional as F
 
+from algos.qf3_clipped import clipped_endpoint
 from models.critic import ActorCritic
-from models.flow_policy import FlowPolicy, conditional_flow_loss, proximity_mask
-from models.world_model import WorldModel
+from models.flow_policy import FlowPolicy, action_noise, conditional_flow_loss, proximity_mask
+from models.world_model import DirectChunkWorldModel, WorldModel
+
+
+def directional_agreement(member_gradients):
+    """Mean cosine over all distinct ensemble-member pairs for each chunk."""
+    normalized = F.normalize(member_gradients.flatten(start_dim=2), dim=-1, eps=1e-8)
+    members = normalized.shape[0]
+    # Expand the squared sum and remove the diagonal self-products.
+    off_diagonal = normalized.sum(dim=0).square().sum(dim=-1) - normalized.square().sum(dim=(0, 2))
+    return (off_diagonal / (members * (members - 1))).clamp(-1, 1)
+
+
+def directional_weights(agreement, eta):
+    if eta is None:
+        return torch.ones_like(agreement)
+    return ((agreement - eta) / (1 - eta)).clamp(0, 1)
 
 
 def filter_gradient(gradient, endpoint, reference, tau, prox_delta, cap, tau_min):
@@ -40,7 +58,23 @@ class Agent(ActorCritic):
         self.updates = 0
         self.flow = FlowPolicy(obs_dim, self.horizon * action_dim, config.hidden_dim).to(device)
         goal_dim = getattr(config, "goal_dim", 0)
-        self.world_model = WorldModel(obs_dim, action_dim, config.hidden_dim, goal_dim).to(device)
+        self.chunk_wm = getattr(config, "chunk_wm", False)
+        self.dir_gate_eta = getattr(config, "dir_gate_eta", None)
+        if self.chunk_wm:
+            eta = self.dir_gate_eta
+            if eta is not None and (not math.isfinite(eta) or not -1 <= eta < 1):
+                raise ValueError("Directional agreement threshold must be finite and in [-1, 1).")
+            self.direct_alpha = getattr(config, "qf3_alpha", 1.0)
+            self.direct_cfm_weight = getattr(config, "qf3_lambda_cfm", 0.5)
+            if not math.isfinite(self.direct_alpha) or self.direct_alpha <= 0:
+                raise ValueError("Direct WM velocity clipping threshold must be finite and positive.")
+            if not math.isfinite(self.direct_cfm_weight) or self.direct_cfm_weight <= 0:
+                raise ValueError("Direct WM CFM weight must be finite and positive.")
+            self.world_model = DirectChunkWorldModel(
+                obs_dim, action_dim, config.hidden_dim, goal_dim, self.horizon
+            ).to(device)
+        else:
+            self.world_model = WorldModel(obs_dim, action_dim, config.hidden_dim, goal_dim).to(device)
         self.actor_optimizer = torch.optim.Adam(self.flow.parameters(), lr=config.lr)
         wm_lr = getattr(config, "wm_lr", None)
         self.model_optimizer = torch.optim.Adam(
@@ -55,7 +89,28 @@ class Agent(ActorCritic):
     def act(self, obs, generator=None):
         return self.sample_chunk(obs, generator)[:, :self.action_dim]
 
+    @torch.no_grad()
+    def sample_member_chunks(self, member_states, generator=None):
+        """Sample a detached full tail chunk per predicted state with shared member noise."""
+        members, batch_size, _ = member_states.shape
+        noise = action_noise(member_states[0], self.flow.action_dim, generator)
+        shared_noise = noise.unsqueeze(0).expand(members, -1, -1).flatten(end_dim=1)
+        chunks = self.flow.integrate(member_states.flatten(end_dim=1), shared_noise, self.flow_steps)
+        return chunks.reshape(members, batch_size, self.flow.action_dim)
+
+    def member_return_gradients(self, obs, base, generator=None):
+        """Differentiate each direct model member's return through its own action chunk."""
+        members = self.world_model.ensemble_size
+        actions = base.detach().unsqueeze(0).expand(members, -1, -1, -1).clone().requires_grad_(True)
+        states, rewards = self.world_model.step(obs, actions, freeze_parameters=True)
+        tail_chunks = self.sample_member_chunks(states.detach(), generator)
+        tail_values = self.target_critic.minimum(states, tail_chunks)
+        returns = rewards + self.critic_discount * tail_values
+        return torch.autograd.grad(returns.sum(), actions)[0]
+
     def _return_gradient(self, obs, endpoint, generator=None):
+        if self.chunk_wm:
+            return self.member_return_gradients(obs, endpoint, generator).mean(dim=0)
         actions = endpoint.detach().requires_grad_(True)
         states = self.world_model.initial_states(obs)
         total_return = 0.0
@@ -73,12 +128,41 @@ class Agent(ActorCritic):
         return torch.autograd.grad(member_returns.mean(dim=0).sum(), actions)[0]
 
     def _flow_terms(self, obs, chunk_actions, generator=None):
+        if self.chunk_wm:
+            cfm_loss, query, tau, _ = self._direct_flow_terms(obs, chunk_actions, generator)
+            return cfm_loss, query, tau
         cfm_loss, endpoint, tau = conditional_flow_loss(
             self.flow, obs, chunk_actions.flatten(start_dim=1), generator=generator
         )
         return cfm_loss, endpoint.reshape_as(chunk_actions), tau
 
+    def _direct_flow_terms(self, obs, chunk_actions, generator=None):
+        replay_actions = chunk_actions.detach().flatten(start_dim=1)
+        noise = action_noise(obs, self.flow.action_dim, generator)
+        tau = torch.rand((obs.shape[0], 1), dtype=obs.dtype, device=obs.device, generator=generator)
+        x_tau = torch.lerp(noise, replay_actions, tau)
+        gap = self.flow(obs, x_tau, tau) - (replay_actions - noise)
+        query, keep = clipped_endpoint(replay_actions, gap, tau, self.direct_alpha)
+        return gap.square().mean(), query.reshape_as(chunk_actions), tau, keep
+
+    def _direct_guidance(self, obs, query, tau, generator=None):
+        member_gradients = self.member_return_gradients(obs, query, generator)
+        agreement = directional_agreement(member_gradients)
+        weights = directional_weights(agreement, self.dir_gate_eta)
+        averaged = member_gradients.mean(dim=0)
+        cap_triggered = None
+        if self.cap is not None or self.tau_min > 0:
+            averaged, _, cap_triggered = filter_gradient(
+                averaged, query.detach(), query.detach(), tau, None, self.cap, self.tau_min
+            )
+        weighted = averaged * weights[:, None, None]
+        # Match QF3's batch mean of per-sample inner products over the action chunk.
+        guidance = (weighted.detach() * query).sum(dim=(1, 2)).mean()
+        return guidance, member_gradients, agreement, weights, cap_triggered
+
     def update(self, batch):
+        if self.chunk_wm:
+            return self._update_direct(batch)
         chunk_obs = batch["chunk_obs"]
         chunk_actions = batch["chunk_actions"]
         critic_batch = self.critic_batch(batch)
@@ -117,8 +201,42 @@ class Agent(ActorCritic):
             "wm_reward_loss": reward_mse.detach(),
         }
 
+    def _update_direct(self, batch):
+        chunk_obs = batch["chunk_obs"]
+        chunk_actions = batch["chunk_actions"]
+        critic_batch = self.critic_batch(batch)
+        next_actions = self.sample_chunk(critic_batch["next_obs"])
+        state_mse, reward_mse = self.world_model.loss(
+            chunk_obs, chunk_actions, batch["chunk_next_obs"][:, -1], critic_batch["rewards"]
+        )
+        self.model_optimizer.zero_grad(set_to_none=True)
+        (state_mse + reward_mse).backward()
+        self.model_optimizer.step()
+
+        cfm_loss, query, tau, velocity_keep = self._direct_flow_terms(chunk_obs, chunk_actions)
+        guidance = cfm_loss.new_zeros(())
+        if self.updates >= self.wm_warmup:
+            guidance, _, _, _, _ = self._direct_guidance(chunk_obs, query, tau)
+        actor_loss = self.direct_cfm_weight * cfm_loss - self.lambda_wm * guidance
+        self.actor_optimizer.zero_grad(set_to_none=True)
+        actor_loss.backward()
+        self.actor_optimizer.step()
+        critic_loss = self.update_critic(critic_batch, next_actions)
+        self.updates += 1
+        return {
+            "actor_loss": actor_loss.detach(),
+            "cfm_loss": cfm_loss.detach(),
+            "wm_guidance": guidance.detach(),
+            "critic_loss": critic_loss,
+            "wm_state_loss": state_mse.detach(),
+            "wm_reward_loss": reward_mse.detach(),
+            "velocity_keep_ratio": velocity_keep.float().mean(),
+        }
+
     @torch.enable_grad()
     def diagnostics(self, batch):
+        if self.chunk_wm:
+            return self._diagnostics_direct(batch)
         chunk_obs = batch["chunk_obs"]
         chunk_actions = batch["chunk_actions"]
         with torch.no_grad():
@@ -155,6 +273,53 @@ class Agent(ActorCritic):
             "cap_trigger_ratio": triggered.float().mean(),
             "late_tau_ratio": (tau >= self.tau_min).float().mean(),
             "grad_sim_agreement": agreement,
+            "actor_grad_norm_wm": wm_norm,
+            "actor_grad_norm_cfm": cfm_norm,
+            "actor_grad_ratio": ratio,
+            "actor_grad_ratio_effective": None if ratio is None else ratio * effective_weight,
+        }
+
+    def _diagnostics_direct(self, batch):
+        chunk_obs = batch["chunk_obs"]
+        chunk_actions = batch["chunk_actions"]
+        with torch.no_grad():
+            states, rewards = self.world_model.step(chunk_obs, chunk_actions)
+            step_mse = self.world_model.state_error(states.mean(dim=0), batch["chunk_next_obs"][:, -1]).mean()
+            target_returns = self.critic_batch(batch)["rewards"]
+            reward_mse = (rewards.mean(dim=0) - target_returns).square().mean()
+
+        rng = self.diagnostic_generator
+        cfm_loss, query, tau, velocity_keep = self._direct_flow_terms(chunk_obs, chunk_actions, rng)
+        guidance, member_gradients, dir_cos, weights, cap_triggered = self._direct_guidance(
+            chunk_obs, query, tau, rng
+        )
+        actor_parameters = tuple(self.flow.parameters())
+        cfm_norm = parameter_gradient_norm(cfm_loss, actor_parameters, retain_graph=True)
+        wm_norm = parameter_gradient_norm(-guidance, actor_parameters)
+        ratio = None if cfm_norm.item() == 0 else wm_norm / cfm_norm
+        effective_weight = abs(self.lambda_wm) / self.direct_cfm_weight if self.updates >= self.wm_warmup else 0.0
+
+        averaged = member_gradients.mean(dim=0).flatten(start_dim=1)
+        norms = torch.linalg.vector_norm(averaged, dim=1)
+        q_actions = query[:32].flatten(start_dim=1).detach().requires_grad_(True)
+        q_values = self.critic.minimum(chunk_obs[:32], q_actions)
+        q_gradients = torch.autograd.grad(q_values.sum(), q_actions)[0]
+        critic_cos = F.cosine_similarity(averaged[:32], q_gradients, dim=1).mean()
+        return {
+            "wm_mse_1step": None,
+            "wm_mse_Hstep": step_mse,
+            "wm_reward_mse_Hstep": reward_mse,
+            "grad_norm_p50": norms.median(),
+            "grad_norm_p95": norms.quantile(0.95),
+            "grad_norm_max": norms.max(),
+            "prox_keep_ratio": None,
+            "cap_trigger_ratio": None if cap_triggered is None else cap_triggered.float().mean(),
+            "late_tau_ratio": None if self.tau_min == 0 else (tau >= self.tau_min).float().mean(),
+            "grad_sim_agreement": critic_cos,
+            "ens_grad_cos_p50": dir_cos.median(),
+            "dir_gate_keep_ratio": (weights > 0).float().mean(),
+            "dir_gate_mean_weight": weights.mean(),
+            "velocity_keep_ratio": velocity_keep.float().mean(),
             "actor_grad_norm_wm": wm_norm,
             "actor_grad_norm_cfm": cfm_norm,
             "actor_grad_ratio": ratio,

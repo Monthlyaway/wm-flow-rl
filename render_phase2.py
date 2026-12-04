@@ -39,6 +39,42 @@ def stage_a_details(base):
     return lines
 
 
+def phase2_diagnostics(base, runs):
+    entries = [(name, run["diagnostics"][-1]) for name, run in runs if run.get("diagnostics")]
+    lines = []
+    if entries:
+        lines += ["", "#### Last held-out diagnostic batch", "", *table((
+            "Run", "Update", "State MSE 1-step", "State MSE H-step", "Reward MSE H-step",
+            "Action grad p50 / p95 / max", "Velocity keep", "Ensemble cosine p50",
+            "Direction keep", "Mean direction weight", "WM/CFM actor norms", "Effective WM/CFM", "WM–critic cosine",
+        ))]
+        for name, d in entries:
+            lines.append(row(
+                name, d["updates"], d.get("wm_mse_1step"), d.get("wm_mse_Hstep"), d.get("wm_reward_mse_Hstep"),
+                " / ".join(str(d.get(f"grad_norm_{key}")) for key in ("p50", "p95", "max")),
+                d.get("velocity_keep_ratio", d.get("prox_keep_ratio")), d.get("ens_grad_cos_p50"),
+                d.get("dir_gate_keep_ratio"), d.get("dir_gate_mean_weight"),
+                d.get("actor_grad_ratio"), d.get("actor_grad_ratio_effective"), d.get("grad_sim_agreement"),
+            ))
+    probes = sorted((base / "probes").glob("*.json"))
+    if probes:
+        lines += ["", "#### Paired simulator perturbations", "", *table((
+            "Probe", "Exact pairs", "Nonzero sparse reward contrasts", "Sparse reward ratio median",
+            "Critic-tail ratio median", "Critic-tail denominator support",
+        ))]
+        for path in probes:
+            d = json.loads(path.read_text())
+            reward, hybrid = d["reward_contrast_summary"], d["hybrid_contrast_summary"]
+            lines.append(row(
+                f"[{path.stem}](results/phase2/probes/{path.name})", reward["paired_states"],
+                reward["nonzero_realized_delta_states"], reward["median_sim_to_model_delta_ratio"],
+                hybrid["median_sim_to_model_delta_ratio"], hybrid["denominator_supported_states"],
+            ))
+        lines += ["", "The critic-tail ratio adds a learned continuation value on the simulator and model endpoints. "
+                  "The sparse-reward column identifies effects measured directly from the simulator reward."]
+    return lines
+
+
 def main():
     root = Path(__file__).resolve().parent
     base = root / "results" / "phase2"
@@ -75,6 +111,7 @@ def main():
         for path in sorted((base / folder).glob("*.json")):
             lines.append(f"- [{path.stem}]({path.relative_to(root).as_posix()})")
     lines.extend(stage_a_details(base))
+    lines.extend(phase2_diagnostics(base, runs))
     lines += ["", "### Phase 2 interpretation", ""]
     lines.extend(f"- {item}" for item in status.get("observations", []))
     archive = subprocess.check_output(["git", "show", f"{ARCHIVED_HEAD}:EXPERIMENT_LOG.md"], cwd=root, text=True)

@@ -16,16 +16,20 @@ from train import git_hash, write_json
 
 TASK_CUBE = "cube-single-play-v0"
 TASK_POINT = "pointmaze-medium-navigate-v0"
+DIRECT_WM = {"chunk_wm": True, "wm_warmup": 10_000, "lambda_wm": 1.0,
+             "qf3_alpha": 1.0, "qf3_lambda_cfm": 0.5}
+CUBE_REPAIR = {"goal_features": "cube-xyz", "chunk_hit_fraction": 0.25}
 RUNS = {
     "A-CFM4": ("A", TASK_CUBE, "cfm_bc", 4, (0,), {"lambda_q": 0.0, "lambda_wm": 0.0}),
     "A-QF3-1": ("A", TASK_CUBE, "qf3_clipped", 1, (0,), {}),
     "A-QF3-4": ("A", TASK_CUBE, "qf3_clipped", 4, (0,), {}),
     "A-CFM4-XYZ": ("A", TASK_CUBE, "cfm_bc", 4, (0,),
                   {"lambda_q": 0.0, "lambda_wm": 0.0, "goal_features": "cube-xyz"}),
-    "A-QF3-1-XYZ": ("A", TASK_CUBE, "qf3_clipped", 1, (0,), {"goal_features": "cube-xyz"}),
-    "A-QF3-4-XYZ": ("A", TASK_CUBE, "qf3_clipped", 4, (0,), {"goal_features": "cube-xyz"}),
     "A-CFM4-HIT25": ("A", TASK_CUBE, "cfm_bc", 4, (0,),
-                    {"lambda_q": 0.0, "lambda_wm": 0.0, "goal_features": "cube-xyz", "chunk_hit_fraction": 0.25}),
+                    {"lambda_q": 0.0, "lambda_wm": 0.0, **CUBE_REPAIR}),
+    "P2-C1": ("B", TASK_CUBE, "wm_qf3", 4, (0,), {**DIRECT_WM, **CUBE_REPAIR}),
+    "P2-C2": ("B", TASK_CUBE, "wm_qf3", 4, (0,), {**DIRECT_WM, **CUBE_REPAIR, "dir_gate_eta": 0.5}),
+    "P2-C3": ("B", TASK_CUBE, "wm_qf3", 8, (0,), {**DIRECT_WM, **CUBE_REPAIR, "dir_gate_eta": 0.5}),
 }
 
 
@@ -88,6 +92,14 @@ def main():
     os.environ.setdefault("CUDA_VISIBLE_DEVICES", "0")
     os.environ.setdefault("MUJOCO_GL", "egl")
     os.environ.setdefault("OMP_NUM_THREADS", "1")
+    if args.stage == "B":
+        source = result_path("A", "A-CFM4-HIT25", 0)
+        gate = json.loads(source.read_text()) if source.exists() else {}
+        status_path = Path("results/phase2/status.json")
+        phase = json.loads(status_path.read_text()) if status_path.exists() else {}
+        if (gate.get("status") != "OK" or (gate.get("final") or {}).get("success_rate", -1) < 0.4
+                or not phase.get("cfm_gate_passed")):
+            raise SystemExit("Stage B requires the committed Stage A Cube CFM gate at 40% or higher.")
     with Path(".run.lock").open("w") as lock:
         fcntl.flock(lock.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
         for name, (stage, _, _, _, seeds, _) in RUNS.items():

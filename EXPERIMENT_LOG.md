@@ -2,7 +2,7 @@
 
 ## Phase 2 Summary Table
 
-Stage A passed the Cube gate after success-stratified relabeling. Pure CFM H=4 finished at 56% and peaked at 80% on the corrected dataset protocol.
+Stage A cleared 40% with the repaired pure CFM H=4 control (56% final). Stage B uses the same XYZ and HIT25 Cube training protocol for the three Direct-Chunk variants.
 
 Each checkpoint uses the frozen 50-episode evaluation. Phase 1 Section 5 is historical.
 
@@ -83,6 +83,9 @@ Each checkpoint uses the frozen 50-episode evaluation. Phase 1 Section 5 is hist
 - The successful repair uses the same XYZ-only encoder as the 24% control. It replaces one quarter of each training chunk batch with same-trajectory hindsight samples that start outside the goal tolerance and achieve their first success at H. Primitive transitions and validation are sampled from the original protocol.
 - The paper QF3 §3 controls finished at 92% (H=1) and 76% (H=4) on the original Cube relabeling. They used the shared Twin-Q backbone with alpha=1 and CFM weight=0.5. The Stage B model comparisons use the repaired Cube sampler.
 - HIT25 cleared the gate with the standard 10-step, first-action replanning evaluation. The separate inference sweeps do not determine pass status.
+- All Stage B variants use three direct ensemble members, a 10,000-update WM warmup, paper velocity clipping at alpha=1, CFM weight 0.5 and WM weight 1.
+- The directional gate uses clip((mean pairwise cosine - eta)/(1 - eta), 0, 1) at eta=0.5. C1 and C2 match at H=4; C3 increases H to 8. The registered direct variants use only velocity clipping and the specified directional gate.
+- The first-hit enriched Cube sampler is shared by matching Stage B runs. Phase 1 used a different sampler, so Phase 1 contrasts are descriptive.
 
 ## Phase 1 Archive
 

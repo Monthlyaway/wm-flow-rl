@@ -10,6 +10,7 @@ import numpy as np
 import torch
 
 from envs import make_eval_env
+from goal_features import encode_observation
 from train import Policy, build_agent, git_hash, write_json
 
 
@@ -78,6 +79,9 @@ def simulate(env, actions, gamma):
 
 @torch.no_grad()
 def model_rollout(agent, observation, actions):
+    if getattr(agent, "chunk_wm", False):
+        states, returns = agent.world_model.step(observation, actions)
+        return float(returns.mean()), states.flatten(end_dim=1)
     states = agent.world_model.initial_states(observation)
     returns = observation.new_zeros(states.shape[:2] + (1,))
     for step, action in enumerate(actions.unbind(dim=1)):
@@ -108,6 +112,29 @@ def contrast(branches, sim_key, model_key):
     }
 
 
+def raw_direction(agent, observation, base_actions, tail_seed):
+    generator = torch.Generator().manual_seed(tail_seed)
+    if not getattr(agent, "chunk_wm", False):
+        gradient = agent._return_gradient(observation, base_actions, generator)
+        return gradient[0].numpy(), {}
+
+    from algos.wm_qf3 import directional_agreement, directional_weights
+
+    members = agent.member_return_gradients(observation, base_actions, generator=generator).detach()
+    if not bool(torch.isfinite(members).all()):
+        raise FloatingPointError(f"Nonfinite direct world-model member gradient with tail seed {tail_seed}")
+    agreement = directional_agreement(members)
+    weights = directional_weights(agreement, agent.dir_gate_eta)
+    if not bool(torch.isfinite(agreement).all() and torch.isfinite(weights).all()):
+        raise FloatingPointError(f"Nonfinite directional trust score with tail seed {tail_seed}")
+    member_norms = torch.linalg.vector_norm(members[:, 0].flatten(start_dim=1), dim=1)
+    return members.mean(dim=0)[0].numpy(), {
+        "member_gradient_norms": member_norms.tolist(),
+        "directional_agreement": float(agreement[0]),
+        "directional_gate_weight": float(weights[0]),
+    }
+
+
 def probe_state(env, agent, seed, goal, reference_policy_factory=None):
     low, high = env.action_space.low, env.action_space.high
     rng = np.random.default_rng(seed)
@@ -129,7 +156,8 @@ def probe_state(env, agent, seed, goal, reference_policy_factory=None):
             "prefix_actions_sha256": hashlib.sha256(prefix.tobytes()).hexdigest(),
         }
 
-    observation = torch.from_numpy(initial[0]).unsqueeze(0)
+    goal_features = getattr(agent, "goal_features", "full")
+    observation = encode_observation(torch.from_numpy(initial[0]).unsqueeze(0), goal_features)
     reference = rng.uniform(low, high, (agent.horizon, agent.action_dim)).astype(np.float32)
     flow_seed = seed + 2**32
     tail_seed = seed + 2 * 2**32
@@ -140,15 +168,21 @@ def probe_state(env, agent, seed, goal, reference_policy_factory=None):
         base = np.clip(endpoint_np, low, high)
         base_tensor = torch.from_numpy(base).unsqueeze(0)
         _, terminal_states = model_rollout(agent, observation, base_tensor)
-        terminal_actions = agent.sample_chunk(terminal_states, generator=torch.Generator().manual_seed(tail_seed))
+        tail_generator = torch.Generator().manual_seed(tail_seed)
+        if getattr(agent, "chunk_wm", False):
+            terminal_actions = agent.sample_member_chunks(terminal_states.unsqueeze(1), generator=tail_generator)
+            terminal_actions = terminal_actions.flatten(end_dim=1)
+        else:
+            terminal_actions = agent.sample_chunk(terminal_states, generator=tail_generator)
 
-    gradient = agent._return_gradient(observation, base_tensor, torch.Generator().manual_seed(tail_seed))[0].numpy()
+    gradient, trust = raw_direction(agent, observation, base_tensor, tail_seed)
     gradient_norm = float(np.linalg.norm(gradient))
     row = {
         "reset_seed": seed,
         "goal_id": goal,
         "prefix_steps": len(prefix),
         **prefix_metadata,
+        **trust,
         "flow_time": float(tau.item()),
         "raw_gradient_norm": gradient_norm,
         "base_clipped_coordinates": int(np.count_nonzero(base != endpoint_np)),
@@ -173,7 +207,8 @@ def probe_state(env, agent, seed, goal, reference_policy_factory=None):
             raise RuntimeError(f"Paired simulator start differs for branch {name}, reset seed {seed}")
         realized, final_obs, finished, rewards = simulate(env, actions, agent.gamma)
         predicted, predicted_states = model_rollout(agent, observation, torch.from_numpy(actions).unsqueeze(0))
-        terminal_obs = torch.from_numpy(final_obs).expand(terminal_actions.shape[0], -1)
+        terminal_obs = encode_observation(torch.from_numpy(final_obs), goal_features)
+        terminal_obs = terminal_obs.expand(terminal_actions.shape[0], -1)
         discount = agent.gamma**agent.horizon
         model_tail = discount * tail_value(agent, predicted_states, terminal_actions)
         simulator_tail = 0.0 if finished else discount * tail_value(agent, terminal_obs, terminal_actions)
@@ -208,6 +243,27 @@ def summarize(rows, key):
     }
 
 
+def summarize_directional_support(rows, eta):
+    agreement = [row["directional_agreement"] for row in rows]
+    weights = [row["directional_gate_weight"] for row in rows]
+    summary = {
+        "eta": eta,
+        "agreement_median": float(np.median(agreement)),
+        "mean_gate_weight": float(np.mean(weights)),
+        "positive_weight_states": sum(weight > 0 for weight in weights),
+        "zero_weight_states": sum(weight == 0 for weight in weights),
+    }
+    if eta is not None:
+        for name, retained in (("positive_weight", True), ("zero_weight", False)):
+            group = [row for row in rows if (row["directional_gate_weight"] > 0) == retained]
+            summary[name] = {
+                "states": len(group),
+                "reward_contrast_summary": summarize(group, "reward_contrast"),
+                "hybrid_contrast_summary": summarize(group, "hybrid_contrast"),
+            }
+    return summary
+
+
 def probe(env, agent, reference_policy_factory=None):
     rows = []
     rejected = []
@@ -229,7 +285,7 @@ def probe(env, agent, reference_policy_factory=None):
             "Reference-checkpoint policy over a seeded 0-96 step prefix, clipped to action bounds and shortened "
             "to the last nonterminal state if needed, with round-robin goals when applicable"
         )
-    return {
+    result = {
         "protocol": {
             "state_count": STATES,
             "first_reset_seed": FIRST_SEED,
@@ -250,6 +306,16 @@ def probe(env, agent, reference_policy_factory=None):
         "rejected_prefixes": rejected,
         "samples": rows,
     }
+    if getattr(agent, "chunk_wm", False):
+        result["protocol"].update(
+            nominal_action_chunk="Support-clipped CFM training query for a seeded uniform reference, bounded to the actuator range",
+            model_return="Direct model of H-step discounted rewards plus a discounted critic tail",
+            tail_action_sampling="Shared latent across ensemble members, with each member's actions fixed at the nominal endpoint",
+            directional_gate="Gate weight stratifies support only; every perturbation uses the raw mean member gradient",
+            directional_gate_eta=agent.dir_gate_eta,
+        )
+        result["directional_gate_support_summary"] = summarize_directional_support(rows, agent.dir_gate_eta)
+    return result
 
 
 def main():
@@ -287,12 +353,14 @@ def main():
         reference_metadata = {
             "reference_checkpoint": str(args.reference_checkpoint),
             "reference_checkpoint_sha256": hashlib.sha256(reference_bytes).hexdigest(),
+            "reference_goal_features": getattr(reference_agent, "goal_features", "full"),
         }
     env = make_eval_env(config.task)
     try:
         result = probe(env, agent, reference_policy_factory)
         result.update(task=config.task, checkpoint=str(args.checkpoint), probe_git_hash=git_hash(),
                       checkpoint_sha256=hashlib.sha256(args.checkpoint.read_bytes()).hexdigest(),
+                      goal_features=getattr(agent, "goal_features", "full"),
                       **reference_metadata)
         write_json(args.output, result)
         print(json.dumps({key: value for key, value in result.items() if key.endswith("summary")}, allow_nan=False))
