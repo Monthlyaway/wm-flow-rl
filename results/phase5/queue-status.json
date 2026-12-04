@@ -1,0 +1,27 @@
+{
+  "B1": {
+    "deadline_unix_s": 1796399535.728819,
+    "finished_unix_s": 1796392010.0864174,
+    "group": "B1",
+    "host": "4090-edge-04",
+    "preflight": "f6ec6aa1784e27ebe0056293d4aca72676ad1bf2",
+    "queue_elapsed_s": 3274.357598543167,
+    "queue_start_unix_s": 1796388735.728819,
+    "reason": "All planned runs and JSONL receipts were verified.",
+    "run_ids": [
+      "P5-PM-HYB4-s0",
+      "P5-PM-HYB4-s1",
+      "P5-PM-HYB4-s2",
+      "P5-PL-HYB4-s0",
+      "P5-PL-HYB4-s1",
+      "P5-PL-HYB4-s2"
+    ],
+    "started_unix_s": 1796388736.9354463,
+    "status": "complete",
+    "training_finished_unix_s": 1796392009.944747,
+    "wall_time_s": 3273.15097117424,
+    "worker_exit": 0,
+    "worker_pid": 3596754,
+    "worker_started_unix_s": 1796388735.728819
+  }
+}
