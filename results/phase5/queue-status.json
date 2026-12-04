@@ -105,5 +105,23 @@
     "worker_exit": 0,
     "worker_pid": 3712061,
     "worker_started_unix_s": 1796395799.8254118
+  },
+  "B3": {
+    "deadline_unix_s": 1796399535.728819,
+    "decided_unix_s": 1796400481.350077,
+    "gate_evidence": {
+      "b2_expanded": true,
+      "b2_finished_unix_s": 1796400438.3644693,
+      "threshold_queue_seconds": 10800,
+      "threshold_time_passed": false
+    },
+    "group": "B3",
+    "host": "4090-edge-04",
+    "preflight": "f6ec6aa1784e27ebe0056293d4aca72676ad1bf2",
+    "queue_elapsed_s": 11702.635650396347,
+    "queue_start_unix_s": 1796388735.728819,
+    "reason": "B1 and all selected B2 work ended at or after 180 minutes.",
+    "run_ids": [],
+    "status": "not-triggered"
   }
 }

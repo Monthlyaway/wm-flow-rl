@@ -90,7 +90,7 @@ For each listed task, metrics are medians across the shown seeds at the final up
 | A3 | cube-single-play-v0 | 5090-edge-11 | — | — |
 | B1 | pointmaze-medium-navigate-v0, pointmaze-large-navigate-v0 | 4090-edge-04 | complete | All planned runs and JSONL receipts were verified. |
 | B2 | puzzle-3x3-play-v0 | 4090-edge-04 | complete | All planned runs and JSONL receipts were verified. |
-| B3 | pointmaze-giant-navigate-v0 | 4090-edge-04 | — | — |
+| B3 | pointmaze-giant-navigate-v0 | 4090-edge-04 | not-triggered | B1 and all selected B2 work ended at or after 180 minutes. |
 
 [Queue decisions and elapsed times](results/phase5/queue-status.json)
 
