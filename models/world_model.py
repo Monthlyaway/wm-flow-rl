@@ -21,7 +21,7 @@ class EnsembleLinear(nn.Module):
 
 
 class _ResidualWorldModel(nn.Module):
-    def __init__(self, obs_dim, action_features, hidden_dim, goal_dim, ensemble_size):
+    def __init__(self, obs_dim, action_features, hidden_dim, goal_dim, ensemble_size, *, residual=False):
         super().__init__()
         if not 0 <= goal_dim < obs_dim:
             raise ValueError("goal_dim must be nonnegative and smaller than obs_dim")
@@ -29,9 +29,11 @@ class _ResidualWorldModel(nn.Module):
         self.hidden_dim = hidden_dim
         self.state_dim = obs_dim - goal_dim
         self.goal_dim = goal_dim
+        input_dim = obs_dim + action_features
+        self.input_projection = EnsembleLinear(ensemble_size, input_dim, hidden_dim) if residual else None
         self.hidden_layers = nn.ModuleList(
             [
-                EnsembleLinear(ensemble_size, obs_dim + action_features, hidden_dim),
+                EnsembleLinear(ensemble_size, hidden_dim if residual else input_dim, hidden_dim),
                 EnsembleLinear(ensemble_size, hidden_dim, hidden_dim),
                 EnsembleLinear(ensemble_size, hidden_dim, hidden_dim),
             ]
@@ -45,8 +47,13 @@ class _ResidualWorldModel(nn.Module):
 
     def _output(self, states, member_actions, freeze_parameters):
         hidden = torch.cat((states, member_actions), dim=-1)
+        residual = self.input_projection is not None
+        if residual:
+            projected = self.input_projection(hidden, freeze_parameters)
+            hidden = F.silu(F.layer_norm(projected, (self.hidden_dim,)))
         for layer in self.hidden_layers:
-            hidden = F.silu(F.layer_norm(layer(hidden, freeze_parameters), (self.hidden_dim,)))
+            activation = F.silu(F.layer_norm(layer(hidden, freeze_parameters), (self.hidden_dim,)))
+            hidden = hidden + activation if residual else activation
         return self.output(hidden, freeze_parameters)
 
     def _next_states(self, states, delta):
@@ -105,10 +112,14 @@ class WorldModel(_ResidualWorldModel):
 class DirectChunkWorldModel(_ResidualWorldModel):
     """Three independent models of the state delta and discounted return of a full chunk."""
 
-    def __init__(self, obs_dim, action_dim, hidden_dim, goal_dim, horizon, *, obs_norm=False):
+    def __init__(self, obs_dim, action_dim, hidden_dim, goal_dim, horizon, *, obs_norm=False, arch="mlp"):
         if horizon <= 0:
             raise ValueError("Chunk horizon must be positive.")
-        super().__init__(obs_dim, action_dim * horizon, hidden_dim, goal_dim, ensemble_size=3)
+        if arch not in ("mlp", "resln"):
+            raise ValueError(f"Unknown direct chunk world-model architecture: {arch!r}.")
+        residual = arch == "resln"
+        wm_width = 512 if residual else hidden_dim
+        super().__init__(obs_dim, action_dim * horizon, wm_width, goal_dim, ensemble_size=3, residual=residual)
         self.horizon = horizon
         self.action_dim = action_dim
         if obs_norm and goal_dim not in (0, self.state_dim):

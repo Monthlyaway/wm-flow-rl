@@ -143,6 +143,7 @@ def offline_argument_parser():
 def parse_offline_args(argv=None):
     parser = offline_argument_parser()
     config = validate_args(parser, parser.parse_args(argv), online=False)
+    config.wm_obs_norm = config.wm_obs_norm or config.wm_arch == "resln"
     if config.wm_obs_norm and (not config.chunk_wm or config.goal_features != "full"):
         parser.error("--wm-obs-norm requires --chunk-wm and full goal features")
     if config.num_candidates <= 0:

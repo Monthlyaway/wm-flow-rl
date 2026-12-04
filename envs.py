@@ -8,6 +8,8 @@ import numpy as np
 
 
 SCENE_TASK = "scene-play-v0"
+PUZZLE_TASK = "puzzle-3x3-play-v0"
+GIANT_TASK = "pointmaze-giant-navigate-v0"
 OGBENCH_TASKS = (
     "cube-single-play-v0",
     "pointmaze-medium-navigate-v0",
@@ -15,6 +17,8 @@ OGBENCH_TASKS = (
     "antmaze-medium-navigate-v0",
     "cube-double-play-v0",
     SCENE_TASK,
+    PUZZLE_TASK,
+    GIANT_TASK,
 )
 MUJOCO_TASKS = ("HalfCheetah-v5", "Ant-v5")
 TASKS = OGBENCH_TASKS + MUJOCO_TASKS
@@ -77,9 +81,11 @@ def _environment(task, dataset_dir):
     if task in OGBENCH_TASKS:
         import ogbench
 
-        if task in ("cube-single-play-v0", "cube-double-play-v0", SCENE_TASK):
+        if task in ("cube-single-play-v0", "cube-double-play-v0", SCENE_TASK, PUZZLE_TASK):
             if task == SCENE_TASK:
                 from ogbench.manipspace.envs.scene_env import SceneEnv as ManipulationEnv
+            elif task == PUZZLE_TASK:
+                from ogbench.manipspace.envs.puzzle_env import PuzzleEnv as ManipulationEnv
             else:
                 from ogbench.manipspace.envs.cube_env import CubeEnv as ManipulationEnv
 

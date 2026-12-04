@@ -3,7 +3,7 @@
 import numpy as np
 import torch
 
-from envs import SCENE_TASK, make_eval_env
+from envs import GIANT_TASK, PUZZLE_TASK, SCENE_TASK, make_eval_env
 
 
 TASK = "cube-single-play-v0"
@@ -13,11 +13,15 @@ GOAL_GEOMETRY = {
     TASK: (slice(14, 17), 1, 3, 0.04),
     POINTMAZE_TASK: (slice(0, 2), 1, 2, 1.0),
     "pointmaze-large-navigate-v0": (slice(0, 2), 1, 2, 1.0),
+    GIANT_TASK: (slice(0, 2), 1, 2, 1.0),
     "antmaze-medium-navigate-v0": (slice(0, 2), 1, 2, 0.5),
     "cube-double-play-v0": ((14, 15, 16, 21, 22, 23), 2, 3, 0.04),
     # Scene concatenates cube XYZ, drawer/window slide positions, and two button states.
     SCENE_TASK: ((14, 15, 16, 23, 24), 1, 7, 0.04),
+    # Puzzle's official success condition is equality of the whole button grid.
+    PUZZLE_TASK: (slice(0, 0), 1, 9, 0.0),
 }
+BUTTON_COUNTS = {SCENE_TASK: 2, PUZZLE_TASK: 9}
 SUCCESS_BANK_TARGET = 8_192
 SUCCESS_BANK_MAX_PROPOSALS = 1_048_576
 SUCCESS_BANK_PROPOSAL_BATCH = 16_384
@@ -36,10 +40,11 @@ class OfflineSampler:
         self.observations = np.asarray(data["observations"], dtype=np.float32)
         self.actions = np.asarray(data["actions"], dtype=np.float32)
         positions = data["qpos"][:, position_index]
-        if task == SCENE_TASK:
+        if task in BUTTON_COUNTS:
             buttons = np.asarray(data.get("button_states"))
-            if buttons.shape != (len(self.observations), 2) or not ((buttons == 0) | (buttons == 1)).all():
-                raise ValueError("OGBench Scene requires two binary button states per observation.")
+            count = BUTTON_COUNTS[task]
+            if buttons.shape != (len(self.observations), count) or not ((buttons == 0) | (buttons == 1)).all():
+                raise ValueError(f"{task} requires {count} binary button states per observation.")
             positions = np.column_stack((positions, buttons))
         self.achieved_positions = np.ascontiguousarray(positions)
         valid = np.asarray(data["valids"], dtype=bool)

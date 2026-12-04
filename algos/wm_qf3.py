@@ -1,4 +1,5 @@
 import math
+from typing import NamedTuple
 
 import torch
 from torch.nn import functional as F
@@ -22,6 +23,29 @@ def directional_weights(agreement, eta):
     if eta is None:
         return torch.ones_like(agreement)
     return ((agreement - eta) / (1 - eta)).clamp(0, 1)
+
+
+def blend_chunk_gradients(wm, qf3, weights):
+    """Match action-gradient RMS before applying each chunk's consensus weight."""
+    wm, qf3 = wm.detach(), qf3.detach()
+    weights = weights.detach()[:, None, None]
+    wm_rms = wm.square().mean().sqrt()
+    qf3_rms = qf3.square().mean().sqrt()
+    epsilon = 1e-8
+    match = (qf3_rms + epsilon) / (wm_rms + epsilon)
+    wm_component = weights * (wm * match)
+    hybrid = wm_component + (1 - weights) * qf3
+    return hybrid, wm_component, wm_rms, qf3_rms
+
+
+class HybridGradient(NamedTuple):
+    blended: torch.Tensor
+    wm_component: torch.Tensor
+    qf3: torch.Tensor
+    members: torch.Tensor
+    agreement: torch.Tensor
+    weights: torch.Tensor
+    metrics: dict[str, torch.Tensor]
 
 
 def rms_scale(gradient, velocity_keep, target):
@@ -66,13 +90,21 @@ class Agent(ActorCritic):
         self.flow = FlowPolicy(obs_dim, self.horizon * action_dim, config.hidden_dim).to(device)
         goal_dim = getattr(config, "goal_dim", 0)
         self.chunk_wm = getattr(config, "chunk_wm", False)
+        self.hybrid_qf3_fallback = getattr(config, "hybrid_qf3_fallback", False)
         self.dir_gate_eta = getattr(config, "dir_gate_eta", None)
+        if self.hybrid_qf3_fallback and self.dir_gate_eta is None:
+            self.dir_gate_eta = 0.65
         self.wm_grad_rms_target = None
         if getattr(config, "wm_grad_norm", "none") == "rms":
             target = getattr(config, "wm_grad_rms_target", None)
             if not self.chunk_wm or target is None or not math.isfinite(target) or target <= 0:
                 raise ValueError("WM gradient RMS requires Direct-Chunk WM and a finite positive target.")
             self.wm_grad_rms_target = target
+        if self.hybrid_qf3_fallback and (
+            not self.chunk_wm or self.lambda_wm != 1.0 or self.prox_delta is not None
+            or self.cap is not None or self.tau_min != 0 or self.wm_grad_rms_target is not None
+        ):
+            raise ValueError("Hybrid QF3 requires Direct-Chunk WM, unit value guidance, and no legacy filtering.")
         if self.chunk_wm:
             eta = self.dir_gate_eta
             if eta is not None and (not math.isfinite(eta) or not -1 <= eta < 1):
@@ -86,6 +118,7 @@ class Agent(ActorCritic):
             self.world_model = DirectChunkWorldModel(
                 obs_dim, action_dim, config.hidden_dim, goal_dim, self.horizon,
                 obs_norm=getattr(config, "wm_obs_norm", False),
+                arch=getattr(config, "wm_arch", "mlp"),
             ).to(device)
         else:
             self.world_model = WorldModel(obs_dim, action_dim, config.hidden_dim, goal_dim).to(device)
@@ -187,6 +220,27 @@ class Agent(ActorCritic):
         guidance = (weighted.detach() * query).sum(dim=(1, 2)).mean()
         return guidance, member_gradients, agreement, weights, cap_triggered, normalization
 
+    def _critic_chunk_gradient(self, obs, query):
+        # QF3 uses the online minimum critic at the velocity-clipped action chunk.
+        actions = query.detach().flatten(start_dim=1).requires_grad_(True)
+        values = self.critic.minimum(obs, actions)
+        return torch.autograd.grad(values.sum(), actions)[0].reshape_as(query)
+
+    def _hybrid_gradient(self, obs, query, generator=None):
+        members = self.member_return_gradients(obs, query, generator)
+        qf3 = self._critic_chunk_gradient(obs, query)
+        agreement = directional_agreement(members)
+        weights = directional_weights(agreement, self.dir_gate_eta)
+        if self.updates < self.wm_warmup:
+            weights = torch.zeros_like(weights)
+        blended, wm_component, wm_rms, qf3_rms = blend_chunk_gradients(members.mean(dim=0), qf3, weights)
+        metrics = {
+            "hybrid_wm_rms_raw": wm_rms,
+            "hybrid_qf3_rms_raw": qf3_rms,
+            "hybrid_weight_mean": weights.mean(),
+        }
+        return HybridGradient(blended, wm_component, qf3, members, agreement, weights, metrics)
+
     def update(self, batch):
         if self.chunk_wm:
             return self._update_direct(batch)
@@ -243,7 +297,18 @@ class Agent(ActorCritic):
         cfm_loss, query, tau, velocity_keep = self._direct_flow_terms(chunk_obs, chunk_actions)
         guidance = cfm_loss.new_zeros(())
         normalization = {}
-        if self.lambda_wm != 0 and self.updates >= self.wm_warmup:
+        if self.hybrid_qf3_fallback:
+            if self.updates >= self.wm_warmup:
+                hybrid = self._hybrid_gradient(chunk_obs, query)
+                gradient = hybrid.blended
+                normalization = hybrid.metrics
+            else:
+                gradient = self._critic_chunk_gradient(chunk_obs, query)
+                normalization = {"hybrid_qf3_rms_raw": gradient.square().mean().sqrt(),
+                                 "hybrid_weight_mean": cfm_loss.new_zeros(())}
+            # The clipped query supplies the residual mask and (1 - tau) Jacobian once.
+            guidance = (gradient * query).sum(dim=(1, 2)).mean()
+        elif self.lambda_wm != 0 and self.updates >= self.wm_warmup:
             guidance, _, _, _, _, normalization = self._direct_guidance(chunk_obs, query, tau, velocity_keep)
         actor_loss = self.direct_cfm_weight * cfm_loss - self.lambda_wm * guidance
         self.actor_optimizer.zero_grad(set_to_none=True)
@@ -323,20 +388,35 @@ class Agent(ActorCritic):
 
         rng = self.diagnostic_generator
         cfm_loss, query, tau, velocity_keep = self._direct_flow_terms(chunk_obs, chunk_actions, rng)
-        guidance, member_gradients, dir_cos, weights, cap_triggered, normalization = self._direct_guidance(
-            chunk_obs, query, tau, velocity_keep, rng
-        )
+        hybrid = None
+        if self.hybrid_qf3_fallback:
+            hybrid = self._hybrid_gradient(chunk_obs, query, rng)
+            member_gradients, dir_cos, weights = hybrid.members, hybrid.agreement, hybrid.weights
+            cap_triggered = None
+            normalization = hybrid.metrics
+            guidance = (hybrid.wm_component * query).sum(dim=(1, 2)).mean()
+        else:
+            guidance, member_gradients, dir_cos, weights, cap_triggered, normalization = self._direct_guidance(
+                chunk_obs, query, tau, velocity_keep, rng
+            )
         actor_parameters = tuple(self.flow.parameters())
         cfm_norm = parameter_gradient_norm(cfm_loss, actor_parameters, retain_graph=True)
+        if hybrid is not None:
+            blended_loss = -(hybrid.blended * query).sum(dim=(1, 2)).mean()
+            hybrid_norm = parameter_gradient_norm(blended_loss, actor_parameters, retain_graph=True)
+            normalization["hybrid_actor_grad_ratio_effective"] = (
+                None if cfm_norm.item() == 0 else hybrid_norm / (self.direct_cfm_weight * cfm_norm)
+            )
         wm_norm = parameter_gradient_norm(-guidance, actor_parameters)
         ratio = None if cfm_norm.item() == 0 else wm_norm / cfm_norm
         effective_weight = abs(self.lambda_wm) / self.direct_cfm_weight if self.updates >= self.wm_warmup else 0.0
 
         averaged = member_gradients.mean(dim=0).flatten(start_dim=1)
         norms = torch.linalg.vector_norm(averaged, dim=1)
-        q_actions = query[:32].flatten(start_dim=1).detach().requires_grad_(True)
-        q_values = self.critic.minimum(chunk_obs[:32], q_actions)
-        q_gradients = torch.autograd.grad(q_values.sum(), q_actions)[0]
+        if hybrid is None:
+            q_gradients = self._critic_chunk_gradient(chunk_obs[:32], query[:32]).flatten(start_dim=1)
+        else:
+            q_gradients = hybrid.qf3[:32].flatten(start_dim=1)
         critic_cos = F.cosine_similarity(averaged[:32], q_gradients, dim=1).mean()
         return {
             "wm_mse_1step": None,

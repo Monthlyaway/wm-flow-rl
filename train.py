@@ -242,7 +242,9 @@ def argument_parser(description):
     parser.add_argument("--lambda-wm", type=float, default=1.0)
     parser.add_argument("--wm-warmup", type=int, default=0)
     parser.add_argument("--chunk-wm", action="store_true")
-    parser.add_argument("--dir-gate-eta", type=float)
+    parser.add_argument("--dir-gate-eta", type=float, help="Ensemble consensus threshold, default 0.65 for hybrid.")
+    parser.add_argument("--hybrid-qf3-fallback", action="store_true")
+    parser.add_argument("--wm-arch", choices=("mlp", "resln"), default="mlp")
     parser.add_argument("--wm-grad-norm", choices=("none", "rms"), default="none")
     parser.add_argument("--wm-grad-rms-target", type=float)
     parser.add_argument("--cap", type=float)
@@ -269,6 +271,16 @@ def validate_args(parser, config, *, online):
         parser.error("WM-QF3 requires a multi-step action chunk")
     if config.chunk_wm and config.algo != "wm_qf3":
         parser.error("The direct chunk model is available only in WM-QF3")
+    if config.wm_arch == "resln" and (online or not config.chunk_wm):
+        parser.error("--wm-arch resln requires an offline direct chunk world model")
+    if config.hybrid_qf3_fallback:
+        if not config.chunk_wm or config.goal_features != "full":
+            parser.error("--hybrid-qf3-fallback requires a direct chunk world model and full goal features")
+        if (config.lambda_wm != 1.0 or config.prox_delta is not None or config.cap is not None
+                or config.tau_min != 0 or config.wm_grad_norm != "none"):
+            parser.error("Hybrid guidance uses unit value weight and its own RMS matching and consensus weights")
+        if config.dir_gate_eta is None:
+            config.dir_gate_eta = 0.65
     if config.dir_gate_eta is not None and (not config.chunk_wm or not -1 <= config.dir_gate_eta < 1):
         parser.error("The directional gate requires a direct chunk model and −1 <= eta < 1")
     if config.wm_grad_norm == "rms":
