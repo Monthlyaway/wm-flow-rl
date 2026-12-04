@@ -29,6 +29,8 @@ GATE_ON = "Direct-Chunk WM-QF3, gate η = 0.5"
 MAC_RS = "MAC-RS-16"
 RAW_MSE = "wm_mse_Hstep"
 NORMALIZED_MSE = "wm_normalized_mse_Hstep"
+ANT_NORM_PILOT = RESULTS / "wm-obs-norm-smoke.json"
+SCENE_NORM_PILOT = RESULTS / "scene-obs-norm-smoke.json"
 
 
 @dataclass(frozen=True)
@@ -179,14 +181,15 @@ def observation_errors(root):
     lines = ["", "#### Held-out H-step state prediction error", "",
              "Raw MSE uses the original observation coordinates. Standardized MSE is dimensionless and uses the offline training split standard deviation. The 100k columns align update counts. The Phase 3 references use the gate-on arm.", "",
              *table(fields, rows)]
-    smoke_path = RESULTS / "wm-obs-norm-smoke.json"
-    smoke = read_json(root, smoke_path)
-    if smoke:
+    for task, smoke_path, host in (("AntMaze", ANT_NORM_PILOT, A), ("Scene", SCENE_NORM_PILOT, B)):
+        smoke = read_json(root, smoke_path)
+        if not smoke:
+            continue
         variants = (("Unnormalized training", smoke.get("control") or {}),
                     ("Observation-normalized training", smoke.get("normalized") or {}))
         smoke_rows = [(name, entry.get("seed"), numeric(entry.get("raw_mse")),
                        numeric(entry.get("standardized_mse"))) for name, entry in variants]
-        lines += ["", f"[Matched 5k-update AntMaze pilot]({smoke_path.as_posix()}) on {smoke.get('host', A)}. Both standardized errors use the same training-split standard deviations and fixed hold-out batches.", "",
+        lines += ["", f"[Matched 5k-update {task} pilot]({smoke_path.as_posix()}) on {smoke.get('host', host)}. Both standardized errors use the same training-split standard deviations and fixed hold-out batches.", "",
                   *table(("Training objective", "Seed", "Raw H-step MSE", "Standardized H-step MSE"), smoke_rows)]
     return lines
 

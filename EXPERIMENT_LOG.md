@@ -34,6 +34,13 @@ Raw MSE uses the original observation coordinates. Standardized MSE is dimension
 | Unnormalized training | 0 | 0.3645 | 0.24382 |
 | Observation-normalized training | 0 | 0.31251 | 0.15694 |
 
+[Matched 5k-update Scene pilot](results/phase4/scene-obs-norm-smoke.json) on 4090-edge-04. Both standardized errors use the same training-split standard deviations and fixed hold-out batches.
+
+| Training objective | Seed | Raw H-step MSE | Standardized H-step MSE |
+| --- | --- | --- | --- |
+| Unnormalized training | 0 | 0.0033294 | 0.091052 |
+| Observation-normalized training | 0 | 0.0035205 | 0.050239 |
+
 ### First-order WM-QF3 and zeroth-order MAC-RS-16
 
 The archived first-order scores use RTX 5090. The same-hardware checkpoint replay and MAC-RS runs use RTX 4090 D. Eval wall time includes simulation and policy execution over the frozen 50 episodes. Episode termination changes the number of environment transitions.
