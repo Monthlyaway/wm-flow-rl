@@ -61,7 +61,15 @@ The PointMaze Medium gate comparison pairs seeds across hosts. The ungated B1 ar
 | Group | Task | Host | Decision | Reason |
 | --- | --- | --- | --- | --- |
 | A3 | — | 5090-edge-11 | not-triggered | No contact-rich task had an OK gated WM run above both matched baselines. |
-| B4 | — | — | Pending | — |
+| B4 | pointmaze-large-navigate-v0 | 4090-edge-04 | complete | The three seed-0 runs completed before the queue time threshold. |
+
+### B4 expansion on `pointmaze-large-navigate-v0`
+
+| Method | Host | Seed 0 | Seed 1 | Seed 2 | Final successes |
+| --- | --- | --- | --- | --- | --- |
+| FQL | 4090-edge-04 | [39/50](results/phase3/pointmaze-large-navigate-v0/P3-PL-FQL4-s0.json) | [24/50](results/phase3/pointmaze-large-navigate-v0/P3-PL-FQL4-s1.json) | [25/50](results/phase3/pointmaze-large-navigate-v0/P3-PL-FQL4-s2.json) | 88/150 |
+| Clipped QF3 | 4090-edge-04 | [32/50](results/phase3/pointmaze-large-navigate-v0/P3-PL-QF34-s0.json) | [31/50](results/phase3/pointmaze-large-navigate-v0/P3-PL-QF34-s1.json) | [34/50](results/phase3/pointmaze-large-navigate-v0/P3-PL-QF34-s2.json) | 97/150 |
+| Direct-Chunk WM-QF3, gate η = 0.5 | 4090-edge-04 | [35/50](results/phase3/pointmaze-large-navigate-v0/P3-PL-WM4-s0.json) | [29/50](results/phase3/pointmaze-large-navigate-v0/P3-PL-WM4-s1.json) | [35/50](results/phase3/pointmaze-large-navigate-v0/P3-PL-WM4-s2.json) | 99/150 |
 
 ### H=8 gradient-scale test, seed 0
 
@@ -111,6 +119,12 @@ Superseded attempts are archived as nonformal runs and excluded from summary tot
 | Phase 2 | pointmaze-medium-navigate-v0 | [P2-P-WM8-s0](results/phase2/C/P2-P-WM8-s0.json) (Phase 2) | OK | 5090-edge-11 | NVIDIA GeForce RTX 5090 | bbab663 | 150000 | 32/50 | 45/50 | 459.323 | 0.067114 | [JSONL](results/phase2/C/P2-P-WM8-s0.jsonl) |
 | B3 | pointmaze-medium-navigate-v0 | [P3-PM-WM8-norm-s0](results/phase3/pointmaze-medium-navigate-v0/P3-PM-WM8-norm-s0.json) | OK | 4090-edge-04 | NVIDIA GeForce RTX 4090 D | ae41542 | 150000 | 38/50 | 49/50 | 454.122 | 0.067116 | [JSONL](results/phase3/pointmaze-medium-navigate-v0/P3-PM-WM8-norm-s0.jsonl) |
 | B3 | cube-single-play-v0 | [P3-C-WM8-norm-s0](results/phase3/cube-single-play-v0/P3-C-WM8-norm-s0.json) | OK | 4090-edge-04 | NVIDIA GeForce RTX 4090 D | ae41542 | 150000 | 18/50 | 32/50 | 471.266 | 0.071535 | [JSONL](results/phase3/cube-single-play-v0/P3-C-WM8-norm-s0.jsonl) |
+| B4 | pointmaze-large-navigate-v0 | [P3-PL-FQL4-s1](results/phase3/pointmaze-large-navigate-v0/P3-PL-FQL4-s1.json) | OK | 4090-edge-04 | NVIDIA GeForce RTX 4090 D | ae41542 | 150000 | 24/50 | 26/50 | 267.510 | 0.037202 | [JSONL](results/phase3/pointmaze-large-navigate-v0/P3-PL-FQL4-s1.jsonl) |
+| B4 | pointmaze-large-navigate-v0 | [P3-PL-FQL4-s2](results/phase3/pointmaze-large-navigate-v0/P3-PL-FQL4-s2.json) | OK | 4090-edge-04 | NVIDIA GeForce RTX 4090 D | ae41542 | 150000 | 25/50 | 32/50 | 267.802 | 0.037202 | [JSONL](results/phase3/pointmaze-large-navigate-v0/P3-PL-FQL4-s2.jsonl) |
+| B4 | pointmaze-large-navigate-v0 | [P3-PL-QF34-s1](results/phase3/pointmaze-large-navigate-v0/P3-PL-QF34-s1.json) | OK | 4090-edge-04 | NVIDIA GeForce RTX 4090 D | ae41542 | 150000 | 31/50 | 35/50 | 267.206 | 0.03445 | [JSONL](results/phase3/pointmaze-large-navigate-v0/P3-PL-QF34-s1.jsonl) |
+| B4 | pointmaze-large-navigate-v0 | [P3-PL-QF34-s2](results/phase3/pointmaze-large-navigate-v0/P3-PL-QF34-s2.json) | OK | 4090-edge-04 | NVIDIA GeForce RTX 4090 D | ae41542 | 150000 | 34/50 | 34/50 | 268.388 | 0.03445 | [JSONL](results/phase3/pointmaze-large-navigate-v0/P3-PL-QF34-s2.jsonl) |
+| B4 | pointmaze-large-navigate-v0 | [P3-PL-WM4-s1](results/phase3/pointmaze-large-navigate-v0/P3-PL-WM4-s1.json) | OK | 4090-edge-04 | NVIDIA GeForce RTX 4090 D | ae41542 | 150000 | 29/50 | 36/50 | 457.637 | 0.066711 | [JSONL](results/phase3/pointmaze-large-navigate-v0/P3-PL-WM4-s1.jsonl) |
+| B4 | pointmaze-large-navigate-v0 | [P3-PL-WM4-s2](results/phase3/pointmaze-large-navigate-v0/P3-PL-WM4-s2.json) | OK | 4090-edge-04 | NVIDIA GeForce RTX 4090 D | ae41542 | 150000 | 35/50 | 35/50 | 457.012 | 0.066711 | [JSONL](results/phase3/pointmaze-large-navigate-v0/P3-PL-WM4-s2.jsonl) |
 
 #### World-model diagnostics
 
@@ -132,6 +146,8 @@ Superseded attempts are archived as nonformal runs and excluded from summary tot
 | [P2-P-WM8-s0](results/phase2/C/P2-P-WM8-s0.json) (Phase 2) | 150000 | 5.6391e-05 | 0.00043008 | 0.99899 | 0.98438 | 3.0079 | 0.90536 |
 | [P3-PM-WM8-norm-s0](results/phase3/pointmaze-medium-navigate-v0/P3-PM-WM8-norm-s0.json) | 150000 | 5.6391e-05 | 0.00043008 | 0.99905 | 1 | 0.18728 | 0.91588 |
 | [P3-C-WM8-norm-s0](results/phase3/cube-single-play-v0/P3-C-WM8-norm-s0.json) | 150000 | 0.00022528 | 0.004465 | 0.97631 | 0.90625 | 0.57703 | 0.37049 |
+| [P3-PL-WM4-s1](results/phase3/pointmaze-large-navigate-v0/P3-PL-WM4-s1.json) | 150000 | 2.12e-05 | 0.010801 | 0.99887 | 0.98438 | 0.071279 | 0.88514 |
+| [P3-PL-WM4-s2](results/phase3/pointmaze-large-navigate-v0/P3-PL-WM4-s2.json) | 150000 | 2.9003e-05 | 0.00089849 | 0.99847 | 1 | 0.41049 | 0.98035 |
 
 ## Phase 2 Summary Table
 

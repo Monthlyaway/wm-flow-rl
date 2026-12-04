@@ -4,5 +4,11 @@
     "reason": "No contact-rich task had an OK gated WM run above both matched baselines.",
     "task": null,
     "host": "5090-edge-11"
+  },
+  "B4": {
+    "status": "complete",
+    "reason": "The three seed-0 runs completed before the queue time threshold.",
+    "task": "pointmaze-large-navigate-v0",
+    "host": "4090-edge-04"
   }
 }
