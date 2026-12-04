@@ -6,6 +6,36 @@ Stage B completed on Cube. Stage C is the three-seed PointMaze horizon-matched v
 
 Each checkpoint uses the frozen 50-episode evaluation. Phase 1 Section 5 is historical.
 
+### PointMaze matched-horizon verification
+
+1 / 20 new Stage C runs verified.
+
+| Configuration | H | Seed 0 | Seed 1 | Seed 2 | Final total | 25k total |
+| --- | --- | --- | --- | --- | --- | --- |
+| FQL | 4 | 40/50 | — | — | 40/50 | 32/50 |
+| Velocity-clipped QF3 | 4 | — | — | — | — | — |
+| Direct WM-QF3 | 4 | — | — | — | — | — |
+| FQL | 8 | — | — | — | — | — |
+| Velocity-clipped QF3 | 8 | — | — | — | — | — |
+| Direct WM-QF3 | 8 | — | — | — | — | — |
+| Original autoregressive E08 | 8 | 42/50 (Phase 1) | — | — | 42/50 | 35/50 |
+
+Counts are successful episodes in the corresponding frozen evaluations.
+
+#### Direct WM minus comparator at the final checkpoint
+
+| H | Comparator | Seed 0 | Seed 1 | Seed 2 | Paired success-count difference |
+| --- | --- | --- | --- | --- | --- |
+| 4 | FQL | — | — | — | — |
+| 4 | Velocity-clipped QF3 | — | — | — | — |
+| 8 | FQL | — | — | — | — |
+| 8 | Velocity-clipped QF3 | — | — | — | — |
+| 8 | Original autoregressive E08 | — | — | — | — |
+
+Stage C horizon-matched comparisons are descriptive. The legacy E08 comparison also changes the model and policy-gradient scheme.
+
+### Run records
+
 | Stage | Run | Task | H | Seed | Goal features | Hindsight sampler | Updates | Final success | Best success | Wall seconds | Peak GB | Git source | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | A | [A-CFM4-HIT25-s0](results/phase2/A/A-CFM4-HIT25-s0.json) | cube-single-play-v0 | 4 | 0 | cube-xyz | geometric + 0.25 success stratum | 150000 | 0.56 | 0.8 | 160.09573587297928 | 0.032527872 | ece0832 | OK |
@@ -16,6 +46,7 @@ Each checkpoint uses the frozen 50-episode evaluation. Phase 1 Section 5 is hist
 | B | [P2-C1-s0](results/phase2/B/P2-C1-s0.json) | cube-single-play-v0 | 4 | 0 | cube-xyz | geometric + 0.25 success stratum | 150000 | 0.82 | 0.88 | 486.9296153780306 | 0.07012864 | 1d6c37e | OK |
 | B | [P2-C2-s0](results/phase2/B/P2-C2-s0.json) | cube-single-play-v0 | 4 | 0 | cube-xyz | geometric + 0.25 success stratum | 150000 | 0.92 | 0.94 | 485.4132143430179 | 0.07012864 | 350aea7 | OK |
 | B | [P2-C3-s0](results/phase2/B/P2-C3-s0.json) | cube-single-play-v0 | 8 | 0 | cube-xyz | geometric + 0.25 success stratum | 150000 | 0.46 | 0.54 | 505.0620250060456 | 0.071533568 | bfd52d8 | OK |
+| C | [P2-P-FQL4-s0](results/phase2/C/P2-P-FQL4-s0.json) | pointmaze-medium-navigate-v0 | 4 | 0 | full | geometric | 150000 | 0.8 | 0.88 | 306.37458104500547 | 0.037202432 | 1591f38 | OK |
 
 ### Phase 2 checkpoints and diagnostics
 
@@ -27,6 +58,7 @@ Each checkpoint uses the frozen 50-episode evaluation. Phase 1 Section 5 is hist
 - [P2-C1-s0](results/phase2/B/P2-C1-s0.json) 25000 → 0.68, 50000 → 0.82, 75000 → 0.7, 100000 → 0.72, 125000 → 0.88, 150000 → 0.82.
 - [P2-C2-s0](results/phase2/B/P2-C2-s0.json) 25000 → 0.76, 50000 → 0.58, 75000 → 0.94, 100000 → 0.94, 125000 → 0.9, 150000 → 0.92.
 - [P2-C3-s0](results/phase2/B/P2-C3-s0.json) 25000 → 0.2, 50000 → 0.18, 75000 → 0.52, 100000 → 0.22, 125000 → 0.54, 150000 → 0.46.
+- [P2-P-FQL4-s0](results/phase2/C/P2-P-FQL4-s0.json) 25000 → 0.64, 50000 → 0.88, 75000 → 0.7, 100000 → 0.68, 125000 → 0.76, 150000 → 0.8.
 - [cfm-action-sensitivity](results/phase2/analysis/cfm-action-sensitivity.json)
 - [cfm-goal-counterfactual](results/phase2/analysis/cfm-goal-counterfactual.json)
 - [cfm-ode-and-execution](results/phase2/analysis/cfm-ode-and-execution.json)
@@ -90,13 +122,13 @@ Each checkpoint uses the frozen 50-episode evaluation. Phase 1 Section 5 is hist
 
 #### Paired simulator perturbations
 
-| Probe | Exact pairs | Nonzero sparse reward contrasts | Sparse reward ratio median | Critic-tail ratio median | Critic-tail denominator support |
-| --- | --- | --- | --- | --- | --- |
-| [P2-C1-s0](results/phase2/probes/P2-C1-s0.json) | 32 | 2 | 0.0 | 0.5199182870086503 | 32 |
-| [P2-C2-s0](results/phase2/probes/P2-C2-s0.json) | 32 | 0 | 0.0 | 0.25073591941589934 | 32 |
-| [P2-C3-s0](results/phase2/probes/P2-C3-s0.json) | 32 | 2 | 0.0 | 0.6773767999406455 | 32 |
+| Probe | Exact pairs | Nonzero sparse reward contrasts | Sparse reward ratio median | Critic-tail ratio median | Critic-tail + / 0 / − | Critic-tail denominator support |
+| --- | --- | --- | --- | --- | --- | --- |
+| [P2-C1-s0](results/phase2/probes/P2-C1-s0.json) | 32 | 2 | 0.0 | 0.5199182870086503 | 21 / 5 / 6 | 32 |
+| [P2-C2-s0](results/phase2/probes/P2-C2-s0.json) | 32 | 0 | 0.0 | 0.25073591941589934 | 22 / 5 / 5 | 32 |
+| [P2-C3-s0](results/phase2/probes/P2-C3-s0.json) | 32 | 2 | 0.0 | 0.6773767999406455 | 20 / 6 / 6 | 32 |
 
-The critic-tail ratio adds a learned continuation value on the simulator and model endpoints. The sparse-reward column identifies effects measured directly from the simulator reward.
+The critic-tail ratio adds a learned continuation value on the simulator and model endpoints. The sparse-reward column identifies effects measured directly from the simulator reward. The perturbation uses the raw mean gradient; gate-positive and zero-weight strata are descriptive.
 
 ### Phase 2 interpretation
 
