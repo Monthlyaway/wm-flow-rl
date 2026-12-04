@@ -2,7 +2,7 @@
 
 ## Phase 2 Summary Table
 
-Stage B completed on Cube. Stage C is the three-seed PointMaze horizon-matched verification, followed by two additional seed runs for the original E08.
+Phase 2 completed. On PointMaze H=4, Direct WM, FQL and clipped QF3 recorded 137/150, 125/150 and 127/150 final successes. At H=8 they recorded 113/150, 105/150 and 119/150. Original E08 recorded 119/150, including the archived Phase 1 seed zero.
 
 Each checkpoint uses the frozen 50-episode evaluation. Phase 1 Section 5 is historical.
 
@@ -103,6 +103,7 @@ Stage C horizon-matched comparisons are descriptive. The legacy E08 comparison a
 - [chunk-stratification-preflight](results/phase2/analysis/chunk-stratification-preflight.json)
 - [fql-teacher-execution](results/phase2/analysis/fql-teacher-execution.json)
 - [historical-actor-norms](results/phase2/analysis/historical-actor-norms.json)
+- [pointmaze-summary](results/phase2/analysis/pointmaze-summary.json)
 - [stage-b-assessment](results/phase2/analysis/stage-b-assessment.json)
 - [xyz-cfm-ode-and-execution](results/phase2/analysis/xyz-cfm-ode-and-execution.json)
 - [P2-C1-s0](results/phase2/probes/P2-C1-s0.json)
@@ -199,6 +200,10 @@ The critic-tail ratio adds a learned continuation value on the simulator and mod
 - PointMaze uses the original official offline splits, full goal observations, geometric relabeling and no Cube success stratification for every method.
 - The six matched variants use seeds 0, 1 and 2 at H=4 or H=8. The original autoregressive E08 contributes two new seeds and its historical Phase 1 seed-0 measurement.
 - All Stage C runs use 150,000 updates, batch size 256, ten Euler steps and checkpoints at 25,000-update intervals.
+- Stage A debugging and the sampler repair extended beyond the nominal 15-minute sanity window. The fixed-checkpoint inference sweeps and separate Cube repair trials are recorded above.
+- Every PointMaze training seed reuses the same 50 frozen evaluation starts. The pooled counts and per-seed differences are descriptive.
+- Stage C compares the full Direct-Chunk and gate configuration against horizon-matched baselines. The effect of changing the gate alone is measured only by the Cube H=4 C1/C2 comparison.
+- The original E08 comparison changes the actor gradient and world model jointly. Its seed-zero record is from Phase 1.
 
 ## Phase 1 Archive
 

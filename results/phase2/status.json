@@ -1,7 +1,7 @@
 {
-  "stage": "C",
+  "stage": "complete",
   "cfm_gate_passed": true,
-  "summary": "Stage B completed on Cube. Stage C is the three-seed PointMaze horizon-matched verification, followed by two additional seed runs for the original E08.",
+  "summary": "Phase 2 completed. On PointMaze H=4, Direct WM, FQL and clipped QF3 recorded 137/150, 125/150 and 127/150 final successes. At H=8 they recorded 113/150, 105/150 and 119/150. Original E08 recorded 119/150, including the archived Phase 1 seed zero.",
   "observations": [
     "The reported Phase 1 FQL H=4 result of 68% averages three seeds. Its seed-zero deployed actor scored 60%.",
     "The fixed-checkpoint Euler/execution sweep peaked at 36%. The frozen evaluation compared both first-action replanning and full-chunk open-loop execution.",
@@ -23,12 +23,17 @@
     "C2 reached higher evaluation success than C1, while its median critic-tail ratio was lower. Interpret the probe and learned policy metrics separately.",
     "PointMaze uses the original official offline splits, full goal observations, geometric relabeling and no Cube success stratification for every method.",
     "The six matched variants use seeds 0, 1 and 2 at H=4 or H=8. The original autoregressive E08 contributes two new seeds and its historical Phase 1 seed-0 measurement.",
-    "All Stage C runs use 150,000 updates, batch size 256, ten Euler steps and checkpoints at 25,000-update intervals."
+    "All Stage C runs use 150,000 updates, batch size 256, ten Euler steps and checkpoints at 25,000-update intervals.",
+    "Stage A debugging and the sampler repair extended beyond the nominal 15-minute sanity window. The fixed-checkpoint inference sweeps and separate Cube repair trials are recorded above.",
+    "Every PointMaze training seed reuses the same 50 frozen evaluation starts. The pooled counts and per-seed differences are descriptive.",
+    "Stage C compares the full Direct-Chunk and gate configuration against horizon-matched baselines. The effect of changing the gate alone is measured only by the Cube H=4 C1/C2 comparison.",
+    "The original E08 comparison changes the actor gradient and world model jointly. Its seed-zero record is from Phase 1."
   ],
   "gate_source": "results/phase2/A/A-CFM4-HIT25-s0.json",
   "cube_training_protocol": {
     "goal_features": "cube-xyz",
     "chunk_hit_fraction": 0.25
   },
-  "stage_b_complete": true
+  "stage_b_complete": true,
+  "stage_c_complete": true
 }

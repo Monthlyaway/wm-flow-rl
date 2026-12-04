@@ -1,0 +1,2008 @@
+{
+  "groups": {
+    "P2-P-E08": {
+      "algorithm": "wm_qf3",
+      "completed_seeds": [
+        0,
+        1,
+        2
+      ],
+      "horizon": 8,
+      "label": "Original autoregressive E08",
+      "mean_final_success_rate": 0.7933333333333333,
+      "runs": [
+        {
+          "comparison_config": {
+            "batch_size": 256,
+            "chunk_hit_fraction": 0.0,
+            "cube_tabletop_goals": false,
+            "flow_steps": 10,
+            "gamma": 0.99,
+            "goal_features": "full",
+            "hidden_dim": 256,
+            "lr": 0.0003,
+            "target_tau": 0.005
+          },
+          "early": {
+            "eval_episodes": 50,
+            "step": 25000,
+            "success_count": 35,
+            "success_rate": 0.7
+          },
+          "evaluations": [
+            {
+              "eval_episodes": 50,
+              "step": 25000,
+              "success_count": 35,
+              "success_rate": 0.7
+            },
+            {
+              "eval_episodes": 50,
+              "step": 50000,
+              "success_count": 32,
+              "success_rate": 0.64
+            },
+            {
+              "eval_episodes": 50,
+              "step": 75000,
+              "success_count": 36,
+              "success_rate": 0.72
+            },
+            {
+              "eval_episodes": 50,
+              "step": 100000,
+              "success_count": 40,
+              "success_rate": 0.8
+            },
+            {
+              "eval_episodes": 50,
+              "step": 125000,
+              "success_count": 37,
+              "success_rate": 0.74
+            },
+            {
+              "eval_episodes": 50,
+              "step": 150000,
+              "success_count": 42,
+              "success_rate": 0.84
+            }
+          ],
+          "final": {
+            "eval_episodes": 50,
+            "step": 150000,
+            "success_count": 42,
+            "success_rate": 0.84
+          },
+          "git_hash": "0a0c66c",
+          "mean_checkpoint_success_rate": 0.7399999999999999,
+          "origin": "phase1_historical",
+          "seed": 0,
+          "source": "results/offline/pointmaze-medium-navigate-v0/E08-s0.json",
+          "source_run_id": "E08",
+          "source_status": "OK",
+          "status": "OK"
+        },
+        {
+          "comparison_config": {
+            "batch_size": 256,
+            "chunk_hit_fraction": 0.0,
+            "cube_tabletop_goals": false,
+            "flow_steps": 10,
+            "gamma": 0.99,
+            "goal_features": "full",
+            "hidden_dim": 256,
+            "lr": 0.0003,
+            "target_tau": 0.005
+          },
+          "early": {
+            "eval_episodes": 50,
+            "step": 25000,
+            "success_count": 42,
+            "success_rate": 0.84
+          },
+          "evaluations": [
+            {
+              "eval_episodes": 50,
+              "step": 25000,
+              "success_count": 42,
+              "success_rate": 0.84
+            },
+            {
+              "eval_episodes": 50,
+              "step": 50000,
+              "success_count": 35,
+              "success_rate": 0.7
+            },
+            {
+              "eval_episodes": 50,
+              "step": 75000,
+              "success_count": 28,
+              "success_rate": 0.56
+            },
+            {
+              "eval_episodes": 50,
+              "step": 100000,
+              "success_count": 36,
+              "success_rate": 0.72
+            },
+            {
+              "eval_episodes": 50,
+              "step": 125000,
+              "success_count": 30,
+              "success_rate": 0.6
+            },
+            {
+              "eval_episodes": 50,
+              "step": 150000,
+              "success_count": 34,
+              "success_rate": 0.68
+            }
+          ],
+          "final": {
+            "eval_episodes": 50,
+            "step": 150000,
+            "success_count": 34,
+            "success_rate": 0.68
+          },
+          "git_hash": "fbfa382",
+          "mean_checkpoint_success_rate": 0.6833333333333332,
+          "origin": "phase2_stage_c",
+          "seed": 1,
+          "source": "results/phase2/C/P2-P-E08-s1.json",
+          "source_run_id": "P2-P-E08",
+          "source_status": "OK",
+          "status": "OK"
+        },
+        {
+          "comparison_config": {
+            "batch_size": 256,
+            "chunk_hit_fraction": 0.0,
+            "cube_tabletop_goals": false,
+            "flow_steps": 10,
+            "gamma": 0.99,
+            "goal_features": "full",
+            "hidden_dim": 256,
+            "lr": 0.0003,
+            "target_tau": 0.005
+          },
+          "early": {
+            "eval_episodes": 50,
+            "step": 25000,
+            "success_count": 31,
+            "success_rate": 0.62
+          },
+          "evaluations": [
+            {
+              "eval_episodes": 50,
+              "step": 25000,
+              "success_count": 31,
+              "success_rate": 0.62
+            },
+            {
+              "eval_episodes": 50,
+              "step": 50000,
+              "success_count": 27,
+              "success_rate": 0.54
+            },
+            {
+              "eval_episodes": 50,
+              "step": 75000,
+              "success_count": 44,
+              "success_rate": 0.88
+            },
+            {
+              "eval_episodes": 50,
+              "step": 100000,
+              "success_count": 40,
+              "success_rate": 0.8
+            },
+            {
+              "eval_episodes": 50,
+              "step": 125000,
+              "success_count": 32,
+              "success_rate": 0.64
+            },
+            {
+              "eval_episodes": 50,
+              "step": 150000,
+              "success_count": 43,
+              "success_rate": 0.86
+            }
+          ],
+          "final": {
+            "eval_episodes": 50,
+            "step": 150000,
+            "success_count": 43,
+            "success_rate": 0.86
+          },
+          "git_hash": "d69ed60",
+          "mean_checkpoint_success_rate": 0.7233333333333333,
+          "origin": "phase2_stage_c",
+          "seed": 2,
+          "source": "results/phase2/C/P2-P-E08-s2.json",
+          "source_run_id": "P2-P-E08",
+          "source_status": "OK",
+          "status": "OK"
+        }
+      ]
+    },
+    "P2-P-FQL4": {
+      "algorithm": "fql",
+      "completed_seeds": [
+        0,
+        1,
+        2
+      ],
+      "horizon": 4,
+      "label": "FQL",
+      "mean_final_success_rate": 0.8333333333333334,
+      "runs": [
+        {
+          "comparison_config": {
+            "batch_size": 256,
+            "chunk_hit_fraction": 0.0,
+            "cube_tabletop_goals": false,
+            "flow_steps": 10,
+            "gamma": 0.99,
+            "goal_features": "full",
+            "hidden_dim": 256,
+            "lr": 0.0003,
+            "target_tau": 0.005
+          },
+          "early": {
+            "eval_episodes": 50,
+            "step": 25000,
+            "success_count": 32,
+            "success_rate": 0.64
+          },
+          "evaluations": [
+            {
+              "eval_episodes": 50,
+              "step": 25000,
+              "success_count": 32,
+              "success_rate": 0.64
+            },
+            {
+              "eval_episodes": 50,
+              "step": 50000,
+              "success_count": 44,
+              "success_rate": 0.88
+            },
+            {
+              "eval_episodes": 50,
+              "step": 75000,
+              "success_count": 35,
+              "success_rate": 0.7
+            },
+            {
+              "eval_episodes": 50,
+              "step": 100000,
+              "success_count": 34,
+              "success_rate": 0.68
+            },
+            {
+              "eval_episodes": 50,
+              "step": 125000,
+              "success_count": 38,
+              "success_rate": 0.76
+            },
+            {
+              "eval_episodes": 50,
+              "step": 150000,
+              "success_count": 40,
+              "success_rate": 0.8
+            }
+          ],
+          "final": {
+            "eval_episodes": 50,
+            "step": 150000,
+            "success_count": 40,
+            "success_rate": 0.8
+          },
+          "git_hash": "1591f38",
+          "mean_checkpoint_success_rate": 0.7433333333333333,
+          "origin": "phase2_stage_c",
+          "seed": 0,
+          "source": "results/phase2/C/P2-P-FQL4-s0.json",
+          "source_run_id": "P2-P-FQL4",
+          "source_status": "OK",
+          "status": "OK"
+        },
+        {
+          "comparison_config": {
+            "batch_size": 256,
+            "chunk_hit_fraction": 0.0,
+            "cube_tabletop_goals": false,
+            "flow_steps": 10,
+            "gamma": 0.99,
+            "goal_features": "full",
+            "hidden_dim": 256,
+            "lr": 0.0003,
+            "target_tau": 0.005
+          },
+          "early": {
+            "eval_episodes": 50,
+            "step": 25000,
+            "success_count": 30,
+            "success_rate": 0.6
+          },
+          "evaluations": [
+            {
+              "eval_episodes": 50,
+              "step": 25000,
+              "success_count": 30,
+              "success_rate": 0.6
+            },
+            {
+              "eval_episodes": 50,
+              "step": 50000,
+              "success_count": 29,
+              "success_rate": 0.58
+            },
+            {
+              "eval_episodes": 50,
+              "step": 75000,
+              "success_count": 39,
+              "success_rate": 0.78
+            },
+            {
+              "eval_episodes": 50,
+              "step": 100000,
+              "success_count": 40,
+              "success_rate": 0.8
+            },
+            {
+              "eval_episodes": 50,
+              "step": 125000,
+              "success_count": 32,
+              "success_rate": 0.64
+            },
+            {
+              "eval_episodes": 50,
+              "step": 150000,
+              "success_count": 45,
+              "success_rate": 0.9
+            }
+          ],
+          "final": {
+            "eval_episodes": 50,
+            "step": 150000,
+            "success_count": 45,
+            "success_rate": 0.9
+          },
+          "git_hash": "72c9a70",
+          "mean_checkpoint_success_rate": 0.7166666666666667,
+          "origin": "phase2_stage_c",
+          "seed": 1,
+          "source": "results/phase2/C/P2-P-FQL4-s1.json",
+          "source_run_id": "P2-P-FQL4",
+          "source_status": "OK",
+          "status": "OK"
+        },
+        {
+          "comparison_config": {
+            "batch_size": 256,
+            "chunk_hit_fraction": 0.0,
+            "cube_tabletop_goals": false,
+            "flow_steps": 10,
+            "gamma": 0.99,
+            "goal_features": "full",
+            "hidden_dim": 256,
+            "lr": 0.0003,
+            "target_tau": 0.005
+          },
+          "early": {
+            "eval_episodes": 50,
+            "step": 25000,
+            "success_count": 20,
+            "success_rate": 0.4
+          },
+          "evaluations": [
+            {
+              "eval_episodes": 50,
+              "step": 25000,
+              "success_count": 20,
+              "success_rate": 0.4
+            },
+            {
+              "eval_episodes": 50,
+              "step": 50000,
+              "success_count": 25,
+              "success_rate": 0.5
+            },
+            {
+              "eval_episodes": 50,
+              "step": 75000,
+              "success_count": 29,
+              "success_rate": 0.58
+            },
+            {
+              "eval_episodes": 50,
+              "step": 100000,
+              "success_count": 31,
+              "success_rate": 0.62
+            },
+            {
+              "eval_episodes": 50,
+              "step": 125000,
+              "success_count": 40,
+              "success_rate": 0.8
+            },
+            {
+              "eval_episodes": 50,
+              "step": 150000,
+              "success_count": 40,
+              "success_rate": 0.8
+            }
+          ],
+          "final": {
+            "eval_episodes": 50,
+            "step": 150000,
+            "success_count": 40,
+            "success_rate": 0.8
+          },
+          "git_hash": "7a316e3",
+          "mean_checkpoint_success_rate": 0.6166666666666667,
+          "origin": "phase2_stage_c",
+          "seed": 2,
+          "source": "results/phase2/C/P2-P-FQL4-s2.json",
+          "source_run_id": "P2-P-FQL4",
+          "source_status": "OK",
+          "status": "OK"
+        }
+      ]
+    },
+    "P2-P-FQL8": {
+      "algorithm": "fql",
+      "completed_seeds": [
+        0,
+        1,
+        2
+      ],
+      "horizon": 8,
+      "label": "FQL",
+      "mean_final_success_rate": 0.7000000000000001,
+      "runs": [
+        {
+          "comparison_config": {
+            "batch_size": 256,
+            "chunk_hit_fraction": 0.0,
+            "cube_tabletop_goals": false,
+            "flow_steps": 10,
+            "gamma": 0.99,
+            "goal_features": "full",
+            "hidden_dim": 256,
+            "lr": 0.0003,
+            "target_tau": 0.005
+          },
+          "early": {
+            "eval_episodes": 50,
+            "step": 25000,
+            "success_count": 34,
+            "success_rate": 0.68
+          },
+          "evaluations": [
+            {
+              "eval_episodes": 50,
+              "step": 25000,
+              "success_count": 34,
+              "success_rate": 0.68
+            },
+            {
+              "eval_episodes": 50,
+              "step": 50000,
+              "success_count": 27,
+              "success_rate": 0.54
+            },
+            {
+              "eval_episodes": 50,
+              "step": 75000,
+              "success_count": 43,
+              "success_rate": 0.86
+            },
+            {
+              "eval_episodes": 50,
+              "step": 100000,
+              "success_count": 33,
+              "success_rate": 0.66
+            },
+            {
+              "eval_episodes": 50,
+              "step": 125000,
+              "success_count": 35,
+              "success_rate": 0.7
+            },
+            {
+              "eval_episodes": 50,
+              "step": 150000,
+              "success_count": 29,
+              "success_rate": 0.58
+            }
+          ],
+          "final": {
+            "eval_episodes": 50,
+            "step": 150000,
+            "success_count": 29,
+            "success_rate": 0.58
+          },
+          "git_hash": "3812dc1",
+          "mean_checkpoint_success_rate": 0.6699999999999999,
+          "origin": "phase2_stage_c",
+          "seed": 0,
+          "source": "results/phase2/C/P2-P-FQL8-s0.json",
+          "source_run_id": "P2-P-FQL8",
+          "source_status": "OK",
+          "status": "OK"
+        },
+        {
+          "comparison_config": {
+            "batch_size": 256,
+            "chunk_hit_fraction": 0.0,
+            "cube_tabletop_goals": false,
+            "flow_steps": 10,
+            "gamma": 0.99,
+            "goal_features": "full",
+            "hidden_dim": 256,
+            "lr": 0.0003,
+            "target_tau": 0.005
+          },
+          "early": {
+            "eval_episodes": 50,
+            "step": 25000,
+            "success_count": 35,
+            "success_rate": 0.7
+          },
+          "evaluations": [
+            {
+              "eval_episodes": 50,
+              "step": 25000,
+              "success_count": 35,
+              "success_rate": 0.7
+            },
+            {
+              "eval_episodes": 50,
+              "step": 50000,
+              "success_count": 27,
+              "success_rate": 0.54
+            },
+            {
+              "eval_episodes": 50,
+              "step": 75000,
+              "success_count": 24,
+              "success_rate": 0.48
+            },
+            {
+              "eval_episodes": 50,
+              "step": 100000,
+              "success_count": 29,
+              "success_rate": 0.58
+            },
+            {
+              "eval_episodes": 50,
+              "step": 125000,
+              "success_count": 45,
+              "success_rate": 0.9
+            },
+            {
+              "eval_episodes": 50,
+              "step": 150000,
+              "success_count": 44,
+              "success_rate": 0.88
+            }
+          ],
+          "final": {
+            "eval_episodes": 50,
+            "step": 150000,
+            "success_count": 44,
+            "success_rate": 0.88
+          },
+          "git_hash": "f19adc8",
+          "mean_checkpoint_success_rate": 0.68,
+          "origin": "phase2_stage_c",
+          "seed": 1,
+          "source": "results/phase2/C/P2-P-FQL8-s1.json",
+          "source_run_id": "P2-P-FQL8",
+          "source_status": "OK",
+          "status": "OK"
+        },
+        {
+          "comparison_config": {
+            "batch_size": 256,
+            "chunk_hit_fraction": 0.0,
+            "cube_tabletop_goals": false,
+            "flow_steps": 10,
+            "gamma": 0.99,
+            "goal_features": "full",
+            "hidden_dim": 256,
+            "lr": 0.0003,
+            "target_tau": 0.005
+          },
+          "early": {
+            "eval_episodes": 50,
+            "step": 25000,
+            "success_count": 28,
+            "success_rate": 0.56
+          },
+          "evaluations": [
+            {
+              "eval_episodes": 50,
+              "step": 25000,
+              "success_count": 28,
+              "success_rate": 0.56
+            },
+            {
+              "eval_episodes": 50,
+              "step": 50000,
+              "success_count": 30,
+              "success_rate": 0.6
+            },
+            {
+              "eval_episodes": 50,
+              "step": 75000,
+              "success_count": 33,
+              "success_rate": 0.66
+            },
+            {
+              "eval_episodes": 50,
+              "step": 100000,
+              "success_count": 34,
+              "success_rate": 0.68
+            },
+            {
+              "eval_episodes": 50,
+              "step": 125000,
+              "success_count": 28,
+              "success_rate": 0.56
+            },
+            {
+              "eval_episodes": 50,
+              "step": 150000,
+              "success_count": 32,
+              "success_rate": 0.64
+            }
+          ],
+          "final": {
+            "eval_episodes": 50,
+            "step": 150000,
+            "success_count": 32,
+            "success_rate": 0.64
+          },
+          "git_hash": "4a19159",
+          "mean_checkpoint_success_rate": 0.6166666666666667,
+          "origin": "phase2_stage_c",
+          "seed": 2,
+          "source": "results/phase2/C/P2-P-FQL8-s2.json",
+          "source_run_id": "P2-P-FQL8",
+          "source_status": "OK",
+          "status": "OK"
+        }
+      ]
+    },
+    "P2-P-QF34": {
+      "algorithm": "qf3_clipped",
+      "completed_seeds": [
+        0,
+        1,
+        2
+      ],
+      "horizon": 4,
+      "label": "Velocity-clipped QF3",
+      "mean_final_success_rate": 0.8466666666666667,
+      "runs": [
+        {
+          "comparison_config": {
+            "batch_size": 256,
+            "chunk_hit_fraction": 0.0,
+            "cube_tabletop_goals": false,
+            "flow_steps": 10,
+            "gamma": 0.99,
+            "goal_features": "full",
+            "hidden_dim": 256,
+            "lr": 0.0003,
+            "target_tau": 0.005
+          },
+          "early": {
+            "eval_episodes": 50,
+            "step": 25000,
+            "success_count": 30,
+            "success_rate": 0.6
+          },
+          "evaluations": [
+            {
+              "eval_episodes": 50,
+              "step": 25000,
+              "success_count": 30,
+              "success_rate": 0.6
+            },
+            {
+              "eval_episodes": 50,
+              "step": 50000,
+              "success_count": 40,
+              "success_rate": 0.8
+            },
+            {
+              "eval_episodes": 50,
+              "step": 75000,
+              "success_count": 35,
+              "success_rate": 0.7
+            },
+            {
+              "eval_episodes": 50,
+              "step": 100000,
+              "success_count": 33,
+              "success_rate": 0.66
+            },
+            {
+              "eval_episodes": 50,
+              "step": 125000,
+              "success_count": 43,
+              "success_rate": 0.86
+            },
+            {
+              "eval_episodes": 50,
+              "step": 150000,
+              "success_count": 46,
+              "success_rate": 0.92
+            }
+          ],
+          "final": {
+            "eval_episodes": 50,
+            "step": 150000,
+            "success_count": 46,
+            "success_rate": 0.92
+          },
+          "git_hash": "7d79e88",
+          "mean_checkpoint_success_rate": 0.7566666666666667,
+          "origin": "phase2_stage_c",
+          "seed": 0,
+          "source": "results/phase2/C/P2-P-QF34-s0.json",
+          "source_run_id": "P2-P-QF34",
+          "source_status": "OK",
+          "status": "OK"
+        },
+        {
+          "comparison_config": {
+            "batch_size": 256,
+            "chunk_hit_fraction": 0.0,
+            "cube_tabletop_goals": false,
+            "flow_steps": 10,
+            "gamma": 0.99,
+            "goal_features": "full",
+            "hidden_dim": 256,
+            "lr": 0.0003,
+            "target_tau": 0.005
+          },
+          "early": {
+            "eval_episodes": 50,
+            "step": 25000,
+            "success_count": 31,
+            "success_rate": 0.62
+          },
+          "evaluations": [
+            {
+              "eval_episodes": 50,
+              "step": 25000,
+              "success_count": 31,
+              "success_rate": 0.62
+            },
+            {
+              "eval_episodes": 50,
+              "step": 50000,
+              "success_count": 35,
+              "success_rate": 0.7
+            },
+            {
+              "eval_episodes": 50,
+              "step": 75000,
+              "success_count": 31,
+              "success_rate": 0.62
+            },
+            {
+              "eval_episodes": 50,
+              "step": 100000,
+              "success_count": 29,
+              "success_rate": 0.58
+            },
+            {
+              "eval_episodes": 50,
+              "step": 125000,
+              "success_count": 40,
+              "success_rate": 0.8
+            },
+            {
+              "eval_episodes": 50,
+              "step": 150000,
+              "success_count": 38,
+              "success_rate": 0.76
+            }
+          ],
+          "final": {
+            "eval_episodes": 50,
+            "step": 150000,
+            "success_count": 38,
+            "success_rate": 0.76
+          },
+          "git_hash": "a715337",
+          "mean_checkpoint_success_rate": 0.68,
+          "origin": "phase2_stage_c",
+          "seed": 1,
+          "source": "results/phase2/C/P2-P-QF34-s1.json",
+          "source_run_id": "P2-P-QF34",
+          "source_status": "OK",
+          "status": "OK"
+        },
+        {
+          "comparison_config": {
+            "batch_size": 256,
+            "chunk_hit_fraction": 0.0,
+            "cube_tabletop_goals": false,
+            "flow_steps": 10,
+            "gamma": 0.99,
+            "goal_features": "full",
+            "hidden_dim": 256,
+            "lr": 0.0003,
+            "target_tau": 0.005
+          },
+          "early": {
+            "eval_episodes": 50,
+            "step": 25000,
+            "success_count": 34,
+            "success_rate": 0.68
+          },
+          "evaluations": [
+            {
+              "eval_episodes": 50,
+              "step": 25000,
+              "success_count": 34,
+              "success_rate": 0.68
+            },
+            {
+              "eval_episodes": 50,
+              "step": 50000,
+              "success_count": 30,
+              "success_rate": 0.6
+            },
+            {
+              "eval_episodes": 50,
+              "step": 75000,
+              "success_count": 37,
+              "success_rate": 0.74
+            },
+            {
+              "eval_episodes": 50,
+              "step": 100000,
+              "success_count": 42,
+              "success_rate": 0.84
+            },
+            {
+              "eval_episodes": 50,
+              "step": 125000,
+              "success_count": 39,
+              "success_rate": 0.78
+            },
+            {
+              "eval_episodes": 50,
+              "step": 150000,
+              "success_count": 43,
+              "success_rate": 0.86
+            }
+          ],
+          "final": {
+            "eval_episodes": 50,
+            "step": 150000,
+            "success_count": 43,
+            "success_rate": 0.86
+          },
+          "git_hash": "e590374",
+          "mean_checkpoint_success_rate": 0.75,
+          "origin": "phase2_stage_c",
+          "seed": 2,
+          "source": "results/phase2/C/P2-P-QF34-s2.json",
+          "source_run_id": "P2-P-QF34",
+          "source_status": "OK",
+          "status": "OK"
+        }
+      ]
+    },
+    "P2-P-QF38": {
+      "algorithm": "qf3_clipped",
+      "completed_seeds": [
+        0,
+        1,
+        2
+      ],
+      "horizon": 8,
+      "label": "Velocity-clipped QF3",
+      "mean_final_success_rate": 0.7933333333333333,
+      "runs": [
+        {
+          "comparison_config": {
+            "batch_size": 256,
+            "chunk_hit_fraction": 0.0,
+            "cube_tabletop_goals": false,
+            "flow_steps": 10,
+            "gamma": 0.99,
+            "goal_features": "full",
+            "hidden_dim": 256,
+            "lr": 0.0003,
+            "target_tau": 0.005
+          },
+          "early": {
+            "eval_episodes": 50,
+            "step": 25000,
+            "success_count": 43,
+            "success_rate": 0.86
+          },
+          "evaluations": [
+            {
+              "eval_episodes": 50,
+              "step": 25000,
+              "success_count": 43,
+              "success_rate": 0.86
+            },
+            {
+              "eval_episodes": 50,
+              "step": 50000,
+              "success_count": 38,
+              "success_rate": 0.76
+            },
+            {
+              "eval_episodes": 50,
+              "step": 75000,
+              "success_count": 34,
+              "success_rate": 0.68
+            },
+            {
+              "eval_episodes": 50,
+              "step": 100000,
+              "success_count": 33,
+              "success_rate": 0.66
+            },
+            {
+              "eval_episodes": 50,
+              "step": 125000,
+              "success_count": 35,
+              "success_rate": 0.7
+            },
+            {
+              "eval_episodes": 50,
+              "step": 150000,
+              "success_count": 37,
+              "success_rate": 0.74
+            }
+          ],
+          "final": {
+            "eval_episodes": 50,
+            "step": 150000,
+            "success_count": 37,
+            "success_rate": 0.74
+          },
+          "git_hash": "3333466",
+          "mean_checkpoint_success_rate": 0.7333333333333334,
+          "origin": "phase2_stage_c",
+          "seed": 0,
+          "source": "results/phase2/C/P2-P-QF38-s0.json",
+          "source_run_id": "P2-P-QF38",
+          "source_status": "OK",
+          "status": "OK"
+        },
+        {
+          "comparison_config": {
+            "batch_size": 256,
+            "chunk_hit_fraction": 0.0,
+            "cube_tabletop_goals": false,
+            "flow_steps": 10,
+            "gamma": 0.99,
+            "goal_features": "full",
+            "hidden_dim": 256,
+            "lr": 0.0003,
+            "target_tau": 0.005
+          },
+          "early": {
+            "eval_episodes": 50,
+            "step": 25000,
+            "success_count": 33,
+            "success_rate": 0.66
+          },
+          "evaluations": [
+            {
+              "eval_episodes": 50,
+              "step": 25000,
+              "success_count": 33,
+              "success_rate": 0.66
+            },
+            {
+              "eval_episodes": 50,
+              "step": 50000,
+              "success_count": 24,
+              "success_rate": 0.48
+            },
+            {
+              "eval_episodes": 50,
+              "step": 75000,
+              "success_count": 38,
+              "success_rate": 0.76
+            },
+            {
+              "eval_episodes": 50,
+              "step": 100000,
+              "success_count": 43,
+              "success_rate": 0.86
+            },
+            {
+              "eval_episodes": 50,
+              "step": 125000,
+              "success_count": 40,
+              "success_rate": 0.8
+            },
+            {
+              "eval_episodes": 50,
+              "step": 150000,
+              "success_count": 36,
+              "success_rate": 0.72
+            }
+          ],
+          "final": {
+            "eval_episodes": 50,
+            "step": 150000,
+            "success_count": 36,
+            "success_rate": 0.72
+          },
+          "git_hash": "3fa3398",
+          "mean_checkpoint_success_rate": 0.7133333333333334,
+          "origin": "phase2_stage_c",
+          "seed": 1,
+          "source": "results/phase2/C/P2-P-QF38-s1.json",
+          "source_run_id": "P2-P-QF38",
+          "source_status": "OK",
+          "status": "OK"
+        },
+        {
+          "comparison_config": {
+            "batch_size": 256,
+            "chunk_hit_fraction": 0.0,
+            "cube_tabletop_goals": false,
+            "flow_steps": 10,
+            "gamma": 0.99,
+            "goal_features": "full",
+            "hidden_dim": 256,
+            "lr": 0.0003,
+            "target_tau": 0.005
+          },
+          "early": {
+            "eval_episodes": 50,
+            "step": 25000,
+            "success_count": 30,
+            "success_rate": 0.6
+          },
+          "evaluations": [
+            {
+              "eval_episodes": 50,
+              "step": 25000,
+              "success_count": 30,
+              "success_rate": 0.6
+            },
+            {
+              "eval_episodes": 50,
+              "step": 50000,
+              "success_count": 30,
+              "success_rate": 0.6
+            },
+            {
+              "eval_episodes": 50,
+              "step": 75000,
+              "success_count": 45,
+              "success_rate": 0.9
+            },
+            {
+              "eval_episodes": 50,
+              "step": 100000,
+              "success_count": 46,
+              "success_rate": 0.92
+            },
+            {
+              "eval_episodes": 50,
+              "step": 125000,
+              "success_count": 41,
+              "success_rate": 0.82
+            },
+            {
+              "eval_episodes": 50,
+              "step": 150000,
+              "success_count": 46,
+              "success_rate": 0.92
+            }
+          ],
+          "final": {
+            "eval_episodes": 50,
+            "step": 150000,
+            "success_count": 46,
+            "success_rate": 0.92
+          },
+          "git_hash": "f5f1856",
+          "mean_checkpoint_success_rate": 0.7933333333333333,
+          "origin": "phase2_stage_c",
+          "seed": 2,
+          "source": "results/phase2/C/P2-P-QF38-s2.json",
+          "source_run_id": "P2-P-QF38",
+          "source_status": "OK",
+          "status": "OK"
+        }
+      ]
+    },
+    "P2-P-WM4": {
+      "algorithm": "wm_qf3",
+      "completed_seeds": [
+        0,
+        1,
+        2
+      ],
+      "horizon": 4,
+      "label": "Direct WM-QF3",
+      "mean_final_success_rate": 0.9133333333333334,
+      "runs": [
+        {
+          "comparison_config": {
+            "batch_size": 256,
+            "chunk_hit_fraction": 0.0,
+            "cube_tabletop_goals": false,
+            "flow_steps": 10,
+            "gamma": 0.99,
+            "goal_features": "full",
+            "hidden_dim": 256,
+            "lr": 0.0003,
+            "target_tau": 0.005
+          },
+          "early": {
+            "eval_episodes": 50,
+            "step": 25000,
+            "success_count": 33,
+            "success_rate": 0.66
+          },
+          "evaluations": [
+            {
+              "eval_episodes": 50,
+              "step": 25000,
+              "success_count": 33,
+              "success_rate": 0.66
+            },
+            {
+              "eval_episodes": 50,
+              "step": 50000,
+              "success_count": 45,
+              "success_rate": 0.9
+            },
+            {
+              "eval_episodes": 50,
+              "step": 75000,
+              "success_count": 50,
+              "success_rate": 1.0
+            },
+            {
+              "eval_episodes": 50,
+              "step": 100000,
+              "success_count": 50,
+              "success_rate": 1.0
+            },
+            {
+              "eval_episodes": 50,
+              "step": 125000,
+              "success_count": 47,
+              "success_rate": 0.94
+            },
+            {
+              "eval_episodes": 50,
+              "step": 150000,
+              "success_count": 42,
+              "success_rate": 0.84
+            }
+          ],
+          "final": {
+            "eval_episodes": 50,
+            "step": 150000,
+            "success_count": 42,
+            "success_rate": 0.84
+          },
+          "git_hash": "72733e7",
+          "mean_checkpoint_success_rate": 0.89,
+          "origin": "phase2_stage_c",
+          "seed": 0,
+          "source": "results/phase2/C/P2-P-WM4-s0.json",
+          "source_run_id": "P2-P-WM4",
+          "source_status": "OK",
+          "status": "OK"
+        },
+        {
+          "comparison_config": {
+            "batch_size": 256,
+            "chunk_hit_fraction": 0.0,
+            "cube_tabletop_goals": false,
+            "flow_steps": 10,
+            "gamma": 0.99,
+            "goal_features": "full",
+            "hidden_dim": 256,
+            "lr": 0.0003,
+            "target_tau": 0.005
+          },
+          "early": {
+            "eval_episodes": 50,
+            "step": 25000,
+            "success_count": 28,
+            "success_rate": 0.56
+          },
+          "evaluations": [
+            {
+              "eval_episodes": 50,
+              "step": 25000,
+              "success_count": 28,
+              "success_rate": 0.56
+            },
+            {
+              "eval_episodes": 50,
+              "step": 50000,
+              "success_count": 41,
+              "success_rate": 0.82
+            },
+            {
+              "eval_episodes": 50,
+              "step": 75000,
+              "success_count": 49,
+              "success_rate": 0.98
+            },
+            {
+              "eval_episodes": 50,
+              "step": 100000,
+              "success_count": 45,
+              "success_rate": 0.9
+            },
+            {
+              "eval_episodes": 50,
+              "step": 125000,
+              "success_count": 50,
+              "success_rate": 1.0
+            },
+            {
+              "eval_episodes": 50,
+              "step": 150000,
+              "success_count": 49,
+              "success_rate": 0.98
+            }
+          ],
+          "final": {
+            "eval_episodes": 50,
+            "step": 150000,
+            "success_count": 49,
+            "success_rate": 0.98
+          },
+          "git_hash": "cf98ac4",
+          "mean_checkpoint_success_rate": 0.8733333333333334,
+          "origin": "phase2_stage_c",
+          "seed": 1,
+          "source": "results/phase2/C/P2-P-WM4-s1.json",
+          "source_run_id": "P2-P-WM4",
+          "source_status": "OK",
+          "status": "OK"
+        },
+        {
+          "comparison_config": {
+            "batch_size": 256,
+            "chunk_hit_fraction": 0.0,
+            "cube_tabletop_goals": false,
+            "flow_steps": 10,
+            "gamma": 0.99,
+            "goal_features": "full",
+            "hidden_dim": 256,
+            "lr": 0.0003,
+            "target_tau": 0.005
+          },
+          "early": {
+            "eval_episodes": 50,
+            "step": 25000,
+            "success_count": 34,
+            "success_rate": 0.68
+          },
+          "evaluations": [
+            {
+              "eval_episodes": 50,
+              "step": 25000,
+              "success_count": 34,
+              "success_rate": 0.68
+            },
+            {
+              "eval_episodes": 50,
+              "step": 50000,
+              "success_count": 41,
+              "success_rate": 0.82
+            },
+            {
+              "eval_episodes": 50,
+              "step": 75000,
+              "success_count": 38,
+              "success_rate": 0.76
+            },
+            {
+              "eval_episodes": 50,
+              "step": 100000,
+              "success_count": 39,
+              "success_rate": 0.78
+            },
+            {
+              "eval_episodes": 50,
+              "step": 125000,
+              "success_count": 35,
+              "success_rate": 0.7
+            },
+            {
+              "eval_episodes": 50,
+              "step": 150000,
+              "success_count": 46,
+              "success_rate": 0.92
+            }
+          ],
+          "final": {
+            "eval_episodes": 50,
+            "step": 150000,
+            "success_count": 46,
+            "success_rate": 0.92
+          },
+          "git_hash": "9ae4056",
+          "mean_checkpoint_success_rate": 0.7766666666666667,
+          "origin": "phase2_stage_c",
+          "seed": 2,
+          "source": "results/phase2/C/P2-P-WM4-s2.json",
+          "source_run_id": "P2-P-WM4",
+          "source_status": "OK",
+          "status": "OK"
+        }
+      ]
+    },
+    "P2-P-WM8": {
+      "algorithm": "wm_qf3",
+      "completed_seeds": [
+        0,
+        1,
+        2
+      ],
+      "horizon": 8,
+      "label": "Direct WM-QF3",
+      "mean_final_success_rate": 0.7533333333333333,
+      "runs": [
+        {
+          "comparison_config": {
+            "batch_size": 256,
+            "chunk_hit_fraction": 0.0,
+            "cube_tabletop_goals": false,
+            "flow_steps": 10,
+            "gamma": 0.99,
+            "goal_features": "full",
+            "hidden_dim": 256,
+            "lr": 0.0003,
+            "target_tau": 0.005
+          },
+          "early": {
+            "eval_episodes": 50,
+            "step": 25000,
+            "success_count": 32,
+            "success_rate": 0.64
+          },
+          "evaluations": [
+            {
+              "eval_episodes": 50,
+              "step": 25000,
+              "success_count": 32,
+              "success_rate": 0.64
+            },
+            {
+              "eval_episodes": 50,
+              "step": 50000,
+              "success_count": 31,
+              "success_rate": 0.62
+            },
+            {
+              "eval_episodes": 50,
+              "step": 75000,
+              "success_count": 38,
+              "success_rate": 0.76
+            },
+            {
+              "eval_episodes": 50,
+              "step": 100000,
+              "success_count": 37,
+              "success_rate": 0.74
+            },
+            {
+              "eval_episodes": 50,
+              "step": 125000,
+              "success_count": 45,
+              "success_rate": 0.9
+            },
+            {
+              "eval_episodes": 50,
+              "step": 150000,
+              "success_count": 32,
+              "success_rate": 0.64
+            }
+          ],
+          "final": {
+            "eval_episodes": 50,
+            "step": 150000,
+            "success_count": 32,
+            "success_rate": 0.64
+          },
+          "git_hash": "bbab663",
+          "mean_checkpoint_success_rate": 0.7166666666666667,
+          "origin": "phase2_stage_c",
+          "seed": 0,
+          "source": "results/phase2/C/P2-P-WM8-s0.json",
+          "source_run_id": "P2-P-WM8",
+          "source_status": "OK",
+          "status": "OK"
+        },
+        {
+          "comparison_config": {
+            "batch_size": 256,
+            "chunk_hit_fraction": 0.0,
+            "cube_tabletop_goals": false,
+            "flow_steps": 10,
+            "gamma": 0.99,
+            "goal_features": "full",
+            "hidden_dim": 256,
+            "lr": 0.0003,
+            "target_tau": 0.005
+          },
+          "early": {
+            "eval_episodes": 50,
+            "step": 25000,
+            "success_count": 32,
+            "success_rate": 0.64
+          },
+          "evaluations": [
+            {
+              "eval_episodes": 50,
+              "step": 25000,
+              "success_count": 32,
+              "success_rate": 0.64
+            },
+            {
+              "eval_episodes": 50,
+              "step": 50000,
+              "success_count": 46,
+              "success_rate": 0.92
+            },
+            {
+              "eval_episodes": 50,
+              "step": 75000,
+              "success_count": 38,
+              "success_rate": 0.76
+            },
+            {
+              "eval_episodes": 50,
+              "step": 100000,
+              "success_count": 33,
+              "success_rate": 0.66
+            },
+            {
+              "eval_episodes": 50,
+              "step": 125000,
+              "success_count": 44,
+              "success_rate": 0.88
+            },
+            {
+              "eval_episodes": 50,
+              "step": 150000,
+              "success_count": 34,
+              "success_rate": 0.68
+            }
+          ],
+          "final": {
+            "eval_episodes": 50,
+            "step": 150000,
+            "success_count": 34,
+            "success_rate": 0.68
+          },
+          "git_hash": "527e028",
+          "mean_checkpoint_success_rate": 0.7566666666666667,
+          "origin": "phase2_stage_c",
+          "seed": 1,
+          "source": "results/phase2/C/P2-P-WM8-s1.json",
+          "source_run_id": "P2-P-WM8",
+          "source_status": "OK",
+          "status": "OK"
+        },
+        {
+          "comparison_config": {
+            "batch_size": 256,
+            "chunk_hit_fraction": 0.0,
+            "cube_tabletop_goals": false,
+            "flow_steps": 10,
+            "gamma": 0.99,
+            "goal_features": "full",
+            "hidden_dim": 256,
+            "lr": 0.0003,
+            "target_tau": 0.005
+          },
+          "early": {
+            "eval_episodes": 50,
+            "step": 25000,
+            "success_count": 30,
+            "success_rate": 0.6
+          },
+          "evaluations": [
+            {
+              "eval_episodes": 50,
+              "step": 25000,
+              "success_count": 30,
+              "success_rate": 0.6
+            },
+            {
+              "eval_episodes": 50,
+              "step": 50000,
+              "success_count": 32,
+              "success_rate": 0.64
+            },
+            {
+              "eval_episodes": 50,
+              "step": 75000,
+              "success_count": 33,
+              "success_rate": 0.66
+            },
+            {
+              "eval_episodes": 50,
+              "step": 100000,
+              "success_count": 33,
+              "success_rate": 0.66
+            },
+            {
+              "eval_episodes": 50,
+              "step": 125000,
+              "success_count": 40,
+              "success_rate": 0.8
+            },
+            {
+              "eval_episodes": 50,
+              "step": 150000,
+              "success_count": 47,
+              "success_rate": 0.94
+            }
+          ],
+          "final": {
+            "eval_episodes": 50,
+            "step": 150000,
+            "success_count": 47,
+            "success_rate": 0.94
+          },
+          "git_hash": "fca4799",
+          "mean_checkpoint_success_rate": 0.7166666666666667,
+          "origin": "phase2_stage_c",
+          "seed": 2,
+          "source": "results/phase2/C/P2-P-WM8-s2.json",
+          "source_run_id": "P2-P-WM8",
+          "source_status": "OK",
+          "status": "OK"
+        }
+      ]
+    }
+  },
+  "notes": [
+    "Differences are descriptive and use available complete, configuration-matched seed pairs.",
+    "Original E08 seed 0 is a Phase 1 historical run. E08 seeds 1 and 2 use the original method in Stage C.",
+    "Saved results record counts and schedule, while the per-episode seed list lives in the frozen evaluator."
+  ],
+  "paired_comparisons": [
+    {
+      "baseline": "P2-P-FQL4",
+      "complete": true,
+      "direct": "P2-P-WM4",
+      "excluded_seeds": [],
+      "horizon": 4,
+      "mean_final_percentage_point_difference": 8.0,
+      "pairs": [
+        {
+          "baseline_origin": "phase2_stage_c",
+          "seed": 0,
+          "success_count_difference": {
+            "early": 1,
+            "final": 2
+          },
+          "success_counts": {
+            "early": {
+              "baseline": 32,
+              "direct": 33
+            },
+            "final": {
+              "baseline": 40,
+              "direct": 42
+            }
+          },
+          "success_percentage_point_difference": {
+            "early": 2.0,
+            "final": 4.0
+          }
+        },
+        {
+          "baseline_origin": "phase2_stage_c",
+          "seed": 1,
+          "success_count_difference": {
+            "early": -2,
+            "final": 4
+          },
+          "success_counts": {
+            "early": {
+              "baseline": 30,
+              "direct": 28
+            },
+            "final": {
+              "baseline": 45,
+              "direct": 49
+            }
+          },
+          "success_percentage_point_difference": {
+            "early": -4.0,
+            "final": 8.0
+          }
+        },
+        {
+          "baseline_origin": "phase2_stage_c",
+          "seed": 2,
+          "success_count_difference": {
+            "early": 14,
+            "final": 6
+          },
+          "success_counts": {
+            "early": {
+              "baseline": 20,
+              "direct": 34
+            },
+            "final": {
+              "baseline": 40,
+              "direct": 46
+            }
+          },
+          "success_percentage_point_difference": {
+            "early": 28.0,
+            "final": 12.0
+          }
+        }
+      ]
+    },
+    {
+      "baseline": "P2-P-QF34",
+      "complete": true,
+      "direct": "P2-P-WM4",
+      "excluded_seeds": [],
+      "horizon": 4,
+      "mean_final_percentage_point_difference": 6.666666666666667,
+      "pairs": [
+        {
+          "baseline_origin": "phase2_stage_c",
+          "seed": 0,
+          "success_count_difference": {
+            "early": 3,
+            "final": -4
+          },
+          "success_counts": {
+            "early": {
+              "baseline": 30,
+              "direct": 33
+            },
+            "final": {
+              "baseline": 46,
+              "direct": 42
+            }
+          },
+          "success_percentage_point_difference": {
+            "early": 6.0,
+            "final": -8.0
+          }
+        },
+        {
+          "baseline_origin": "phase2_stage_c",
+          "seed": 1,
+          "success_count_difference": {
+            "early": -3,
+            "final": 11
+          },
+          "success_counts": {
+            "early": {
+              "baseline": 31,
+              "direct": 28
+            },
+            "final": {
+              "baseline": 38,
+              "direct": 49
+            }
+          },
+          "success_percentage_point_difference": {
+            "early": -6.0,
+            "final": 22.0
+          }
+        },
+        {
+          "baseline_origin": "phase2_stage_c",
+          "seed": 2,
+          "success_count_difference": {
+            "early": 0,
+            "final": 3
+          },
+          "success_counts": {
+            "early": {
+              "baseline": 34,
+              "direct": 34
+            },
+            "final": {
+              "baseline": 43,
+              "direct": 46
+            }
+          },
+          "success_percentage_point_difference": {
+            "early": 0.0,
+            "final": 6.0
+          }
+        }
+      ]
+    },
+    {
+      "baseline": "P2-P-FQL8",
+      "complete": true,
+      "direct": "P2-P-WM8",
+      "excluded_seeds": [],
+      "horizon": 8,
+      "mean_final_percentage_point_difference": 5.333333333333333,
+      "pairs": [
+        {
+          "baseline_origin": "phase2_stage_c",
+          "seed": 0,
+          "success_count_difference": {
+            "early": -2,
+            "final": 3
+          },
+          "success_counts": {
+            "early": {
+              "baseline": 34,
+              "direct": 32
+            },
+            "final": {
+              "baseline": 29,
+              "direct": 32
+            }
+          },
+          "success_percentage_point_difference": {
+            "early": -4.0,
+            "final": 6.0
+          }
+        },
+        {
+          "baseline_origin": "phase2_stage_c",
+          "seed": 1,
+          "success_count_difference": {
+            "early": -3,
+            "final": -10
+          },
+          "success_counts": {
+            "early": {
+              "baseline": 35,
+              "direct": 32
+            },
+            "final": {
+              "baseline": 44,
+              "direct": 34
+            }
+          },
+          "success_percentage_point_difference": {
+            "early": -6.0,
+            "final": -20.0
+          }
+        },
+        {
+          "baseline_origin": "phase2_stage_c",
+          "seed": 2,
+          "success_count_difference": {
+            "early": 2,
+            "final": 15
+          },
+          "success_counts": {
+            "early": {
+              "baseline": 28,
+              "direct": 30
+            },
+            "final": {
+              "baseline": 32,
+              "direct": 47
+            }
+          },
+          "success_percentage_point_difference": {
+            "early": 4.0,
+            "final": 30.0
+          }
+        }
+      ]
+    },
+    {
+      "baseline": "P2-P-QF38",
+      "complete": true,
+      "direct": "P2-P-WM8",
+      "excluded_seeds": [],
+      "horizon": 8,
+      "mean_final_percentage_point_difference": -4.0,
+      "pairs": [
+        {
+          "baseline_origin": "phase2_stage_c",
+          "seed": 0,
+          "success_count_difference": {
+            "early": -11,
+            "final": -5
+          },
+          "success_counts": {
+            "early": {
+              "baseline": 43,
+              "direct": 32
+            },
+            "final": {
+              "baseline": 37,
+              "direct": 32
+            }
+          },
+          "success_percentage_point_difference": {
+            "early": -22.0,
+            "final": -10.0
+          }
+        },
+        {
+          "baseline_origin": "phase2_stage_c",
+          "seed": 1,
+          "success_count_difference": {
+            "early": -1,
+            "final": -2
+          },
+          "success_counts": {
+            "early": {
+              "baseline": 33,
+              "direct": 32
+            },
+            "final": {
+              "baseline": 36,
+              "direct": 34
+            }
+          },
+          "success_percentage_point_difference": {
+            "early": -2.0,
+            "final": -4.0
+          }
+        },
+        {
+          "baseline_origin": "phase2_stage_c",
+          "seed": 2,
+          "success_count_difference": {
+            "early": 0,
+            "final": 1
+          },
+          "success_counts": {
+            "early": {
+              "baseline": 30,
+              "direct": 30
+            },
+            "final": {
+              "baseline": 46,
+              "direct": 47
+            }
+          },
+          "success_percentage_point_difference": {
+            "early": 0.0,
+            "final": 2.0
+          }
+        }
+      ]
+    },
+    {
+      "baseline": "P2-P-E08",
+      "complete": true,
+      "direct": "P2-P-WM8",
+      "excluded_seeds": [],
+      "horizon": 8,
+      "mean_final_percentage_point_difference": -4.0,
+      "pairs": [
+        {
+          "baseline_origin": "phase1_historical",
+          "seed": 0,
+          "success_count_difference": {
+            "early": -3,
+            "final": -10
+          },
+          "success_counts": {
+            "early": {
+              "baseline": 35,
+              "direct": 32
+            },
+            "final": {
+              "baseline": 42,
+              "direct": 32
+            }
+          },
+          "success_percentage_point_difference": {
+            "early": -6.0,
+            "final": -20.0
+          }
+        },
+        {
+          "baseline_origin": "phase2_stage_c",
+          "seed": 1,
+          "success_count_difference": {
+            "early": -10,
+            "final": 0
+          },
+          "success_counts": {
+            "early": {
+              "baseline": 42,
+              "direct": 32
+            },
+            "final": {
+              "baseline": 34,
+              "direct": 34
+            }
+          },
+          "success_percentage_point_difference": {
+            "early": -20.0,
+            "final": 0.0
+          }
+        },
+        {
+          "baseline_origin": "phase2_stage_c",
+          "seed": 2,
+          "success_count_difference": {
+            "early": -1,
+            "final": 4
+          },
+          "success_counts": {
+            "early": {
+              "baseline": 31,
+              "direct": 30
+            },
+            "final": {
+              "baseline": 43,
+              "direct": 47
+            }
+          },
+          "success_percentage_point_difference": {
+            "early": -2.0,
+            "final": 8.0
+          }
+        }
+      ]
+    }
+  ],
+  "phase": 2,
+  "progress": {
+    "expected_new_runs": 20,
+    "historical_e08_seed0_status": "OK",
+    "new_status_counts": {
+      "OK": 20
+    }
+  },
+  "protocol": {
+    "batch_size": 256,
+    "checkpoint_steps": [
+      25000,
+      50000,
+      75000,
+      100000,
+      125000,
+      150000
+    ],
+    "chunk_hit_fraction": 0.0,
+    "cube_tabletop_goals": false,
+    "eval_episodes_per_checkpoint": 50,
+    "eval_policy_seed": 600000,
+    "flow_steps": 10,
+    "goal_features": "full",
+    "hidden_dim": 256,
+    "total_updates": 150000,
+    "training_seeds": [
+      0,
+      1,
+      2
+    ]
+  },
+  "stage": "C",
+  "status": "complete",
+  "task": "pointmaze-medium-navigate-v0"
+}
