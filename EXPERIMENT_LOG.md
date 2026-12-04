@@ -14,6 +14,7 @@ Each checkpoint uses the frozen 50-episode evaluation. Phase 1 Section 5 is hist
 | A | [A-QF3-1-s0](results/phase2/A/A-QF3-1-s0.json) | cube-single-play-v0 | 1 | 0 | full | geometric | 150000 | 0.92 | 0.92 | 301.0847285069758 | 0.0352896 | e849ffa | OK |
 | A | [A-QF3-4-s0](results/phase2/A/A-QF3-4-s0.json) | cube-single-play-v0 | 4 | 0 | full | geometric | 150000 | 0.76 | 0.9 | 315.4597523770062 | 0.036198912 | 8050bc6 | OK |
 | B | [P2-C1-s0](results/phase2/B/P2-C1-s0.json) | cube-single-play-v0 | 4 | 0 | cube-xyz | geometric + 0.25 success stratum | 150000 | 0.82 | 0.88 | 486.9296153780306 | 0.07012864 | 1d6c37e | OK |
+| B | [P2-C2-s0](results/phase2/B/P2-C2-s0.json) | cube-single-play-v0 | 4 | 0 | cube-xyz | geometric + 0.25 success stratum | 150000 | 0.92 | 0.94 | 485.4132143430179 | 0.07012864 | 350aea7 | OK |
 
 ### Phase 2 checkpoints and diagnostics
 
@@ -23,6 +24,7 @@ Each checkpoint uses the frozen 50-episode evaluation. Phase 1 Section 5 is hist
 - [A-QF3-1-s0](results/phase2/A/A-QF3-1-s0.json) 25000 → 0.44, 50000 → 0.76, 75000 → 0.88, 100000 → 0.88, 125000 → 0.9, 150000 → 0.92.
 - [A-QF3-4-s0](results/phase2/A/A-QF3-4-s0.json) 25000 → 0.46, 50000 → 0.68, 75000 → 0.66, 100000 → 0.82, 125000 → 0.9, 150000 → 0.76.
 - [P2-C1-s0](results/phase2/B/P2-C1-s0.json) 25000 → 0.68, 50000 → 0.82, 75000 → 0.7, 100000 → 0.72, 125000 → 0.88, 150000 → 0.82.
+- [P2-C2-s0](results/phase2/B/P2-C2-s0.json) 25000 → 0.76, 50000 → 0.58, 75000 → 0.94, 100000 → 0.94, 125000 → 0.9, 150000 → 0.92.
 - [cfm-action-sensitivity](results/phase2/analysis/cfm-action-sensitivity.json)
 - [cfm-goal-counterfactual](results/phase2/analysis/cfm-goal-counterfactual.json)
 - [cfm-ode-and-execution](results/phase2/analysis/cfm-ode-and-execution.json)
@@ -77,6 +79,7 @@ Each checkpoint uses the frozen 50-episode evaluation. Phase 1 Section 5 is hist
 | Run | Update | State MSE 1-step | State MSE H-step | Reward MSE H-step | Action grad p50 / p95 / max | Velocity keep | Ensemble cosine p50 | Direction keep | Mean direction weight | WM/CFM actor norms | Effective WM/CFM | WM–critic cosine |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | [P2-C1-s0](results/phase2/B/P2-C1-s0.json) | 150000 | — | 0.00043240623199380934 | 3.0961793527239934e-05 | 0.02453703247010708 / 1.5164421796798706 / 6.863486289978027 | 0.9273437857627869 | 0.8200217485427856 | 1.0 | 1.0 | 0.4628157913684845 | 0.925631582736969 | 0.2776498794555664 |
+| [P2-C2-s0](results/phase2/B/P2-C2-s0.json) | 150000 | — | 0.00043240623199380934 | 3.0961793527239934e-05 | 0.02315540425479412 / 1.4948203563690186 / 3.5695056915283203 | 0.932812511920929 | 0.8354988098144531 | 0.875 | 0.5790291428565979 | 0.41190874576568604 | 0.8238174915313721 | 0.4365123212337494 |
 
 ### Phase 2 interpretation
 
