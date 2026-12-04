@@ -60,7 +60,7 @@ The PointMaze Medium gate comparison pairs seeds across hosts. The ungated B1 ar
 
 | Group | Task | Host | Decision | Reason |
 | --- | --- | --- | --- | --- |
-| A3 | — | 5090-edge-11 | not-triggered | No contact-rich task had an OK gated WM run above both matched baselines. |
+| A3 | — | 5090-edge-11 | not-triggered | No contact-rich task had an OK gated WM run above both matched baselines. Confirmed after the authorized A2 completion. |
 | B4 | pointmaze-large-navigate-v0 | 4090-edge-04 | complete | The three seed-0 runs completed before the queue time threshold. |
 
 ### B4 expansion on `pointmaze-large-navigate-v0`
