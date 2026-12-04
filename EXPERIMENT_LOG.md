@@ -2,21 +2,56 @@
 
 ## Phase 2 Summary Table
 
-Stage A is isolating the Cube H=4 flow policy.
+The full-goal pure CFM H=4 run finished at 20%. The 40% Cube gate is closed while Stage A tests goal-encoding alignment.
 
 Each checkpoint uses the frozen 50-episode evaluation. Phase 1 Section 5 is historical.
 
-| Stage | Run | Task | H | Seed | Updates | Final success | Best success | Wall seconds | Peak GB | Git source | Status |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| A | [A-CFM4-s0](results/phase2/A/A-CFM4-s0.json) | cube-single-play-v0 | 4 | 0 | 150000 | 0.2 | 0.22 | 148.36880748393014 | 0.032525312 | bd517d6 | OK |
+| Stage | Run | Task | H | Seed | Goal features | Updates | Final success | Best success | Wall seconds | Peak GB | Git source | Status |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| A | [A-CFM4-s0](results/phase2/A/A-CFM4-s0.json) | cube-single-play-v0 | 4 | 0 | full | 150000 | 0.2 | 0.22 | 148.36880748393014 | 0.032525312 | bd517d6 | OK |
 
 ### Phase 2 checkpoints and diagnostics
 
 - [A-CFM4-s0](results/phase2/A/A-CFM4-s0.json) 25000 → 0.0, 50000 → 0.14, 75000 → 0.2, 100000 → 0.22, 125000 → 0.18, 150000 → 0.2.
+- [cfm-ode-and-execution](results/phase2/analysis/cfm-ode-and-execution.json)
+- [fql-teacher-execution](results/phase2/analysis/fql-teacher-execution.json)
 - [historical-actor-norms](results/phase2/analysis/historical-actor-norms.json)
+
+#### Pure CFM inference
+
+| Euler steps | Execution | Success | Planned chunks | Status |
+| --- | --- | --- | --- | --- |
+| 1 | replan | 0.34 | 8978 | OK |
+| 4 | replan | 0.34 | 8645 | OK |
+| 10 | replan | 0.2 | 9214 | OK |
+| 20 | replan | 0.18 | 9245 | OK |
+| 1 | open-loop | 0.36 | 2159 | OK |
+| 4 | open-loop | 0.3 | 2234 | OK |
+| 10 | open-loop | 0.28 | 2274 | OK |
+| 20 | open-loop | 0.1 | 2390 | OK |
+
+#### FQL behavior teacher inference
+
+| Euler steps | Execution | Success | Planned chunks | Status |
+| --- | --- | --- | --- | --- |
+| 10 | replan | 0.14 | 9480 | OK |
+| 10 | open-loop | 0.18 | 2296 | OK |
+
+#### Actor gradient norms on Phase 1 checkpoints
+
+| Checkpoint | WM | CFM | WM/CFM | Effective WM/CFM |
+| --- | --- | --- | --- | --- |
+| E05-s0 | 0.0037075551226735115 | 0.5897813141345978 | 0.006631014170125127 | 0.006631014170125127 |
+| E05-s0-lambda01 | 0.0036955371033400297 | 0.5905080735683441 | 0.006571004865691066 | 0.0006571005214937031 |
+| E08-s0 | 0.0011795658501796424 | 0.5241900980472565 | 0.00217170815449208 | 0.00217170815449208 |
 
 ### Phase 2 interpretation
 
+- The reported Phase 1 FQL H=4 result of 68% averages three seeds. Its seed-zero deployed actor scored 60%.
+- The fixed-checkpoint Euler/execution sweep peaked at 36%. The frozen evaluation compared both first-action replanning and full-chunk open-loop execution.
+- The behavioral teacher from the Phase 1 FQL H=4 checkpoint scored 14% with replanning and 18% open-loop at 10 Euler steps. Phase 1 deployed its separate distilled and Q-optimized student.
+- The historical reduced-guidance checkpoint had an effective WM/CFM actor-gradient ratio of 0.0006571005214937031 at the median of the held-out probe batches.
+- The next Stage A control keeps the current state and native reward and removes Cube goal features other than the target XYZ, consistently across offline training and checkpoint inference.
 
 ## Phase 1 Archive
 

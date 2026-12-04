@@ -1,0 +1,12 @@
+{
+  "stage": "A",
+  "cfm_gate_passed": false,
+  "summary": "The full-goal pure CFM H=4 run finished at 20%. The 40% Cube gate is closed while Stage A tests goal-encoding alignment.",
+  "observations": [
+    "The reported Phase 1 FQL H=4 result of 68% averages three seeds. Its seed-zero deployed actor scored 60%.",
+    "The fixed-checkpoint Euler/execution sweep peaked at 36%. The frozen evaluation compared both first-action replanning and full-chunk open-loop execution.",
+    "The behavioral teacher from the Phase 1 FQL H=4 checkpoint scored 14% with replanning and 18% open-loop at 10 Euler steps. Phase 1 deployed its separate distilled and Q-optimized student.",
+    "The historical reduced-guidance checkpoint had an effective WM/CFM actor-gradient ratio of 0.0006571005214937031 at the median of the held-out probe batches.",
+    "The next Stage A control keeps the current state and native reward and removes Cube goal features other than the target XYZ, consistently across offline training and checkpoint inference."
+  ]
+}
