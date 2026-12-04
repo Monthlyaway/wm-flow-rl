@@ -1,0 +1,55 @@
+{
+  "task": "scene-play-v0",
+  "machine": "4090-edge-04",
+  "preflight_git_hash": "25373fa9a7ec6463154ea86ae057f33812ca505c",
+  "source": "official OGBench release",
+  "official_sources": [
+    "https://rail.eecs.berkeley.edu/datasets/ogbench/scene-play-v0.npz",
+    "https://rail.eecs.berkeley.edu/datasets/ogbench/scene-play-v0-val.npz"
+  ],
+  "files": [
+    {
+      "filename": "scene-play-v0.npz",
+      "url": "https://rail.eecs.berkeley.edu/datasets/ogbench/scene-play-v0.npz",
+      "bytes": 267055508,
+      "sha256": "66625e0cd9f2fcf92f5988f4d1bedeb2aa8b1e748316e507e89f4a9afb87c341"
+    },
+    {
+      "filename": "scene-play-v0-val.npz",
+      "url": "https://rail.eecs.berkeley.edu/datasets/ogbench/scene-play-v0-val.npz",
+      "bytes": 26795398,
+      "sha256": "6700c42a1602fa4a9457414395613d9d8ad6350181662a79751ca02dc0423cb2"
+    }
+  ],
+  "started_unix_s": 1796372409.31534,
+  "deadline_s": 900,
+  "archive_verification": {
+    "machine": "4090-edge-04",
+    "archives": {
+      "scene-play-v0-val.npz": {
+        "bytes": 26795398,
+        "sha256": "6700c42a1602fa4a9457414395613d9d8ad6350181662a79751ca02dc0423cb2"
+      },
+      "scene-play-v0.npz": {
+        "bytes": 267055508,
+        "sha256": "66625e0cd9f2fcf92f5988f4d1bedeb2aa8b1e748316e507e89f4a9afb87c341"
+      }
+    }
+  },
+  "preflight": {
+    "state_dim": 40,
+    "observation_dim": 80,
+    "action_dim": 5,
+    "task_count": 5,
+    "environment_smoke_steps": 1,
+    "chunk_horizon": 4,
+    "batch_size": 64,
+    "training_transitions": 1000000,
+    "validation_transitions": 100000,
+    "training_trajectories": 1000,
+    "validation_trajectories": 100
+  },
+  "status": "ready",
+  "reason": "Official archives passed Mac ZIP and 4090 SHA-256 checks. Scene loader and CPU environment checks passed.",
+  "wall_time_s": 648.6226936993189
+}
