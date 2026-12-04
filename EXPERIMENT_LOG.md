@@ -2,7 +2,7 @@
 
 ## Phase 3 Summary Table
 
-Of 22 core runs, 3 have an OK result, 0 failed, 0 were skipped and 19 are pending.
+Of 22 core runs, 6 have an OK result, 0 failed, 0 were skipped and 16 are pending.
 Counts use the final 150,000-update checkpoint with 50 frozen evaluation episodes per seed.
 Phase 3 uses official OGBench splits, full goal features, geometric relabeling, batch size 256 and ten Euler steps.
 
@@ -36,7 +36,7 @@ The PointMaze Medium gate comparison pairs seeds across hosts. The ungated B1 ar
 
 | Task | Group | Host | FQL | Clipped QF3 | Direct-Chunk WM-QF3, gate η = 0.5 |
 | --- | --- | --- | --- | --- | --- |
-| pointmaze-large-navigate-v0 | B2 | 4090-edge-04 | Pending | Pending | Pending |
+| pointmaze-large-navigate-v0 | B2 | 4090-edge-04 | [39/50](results/phase3/pointmaze-large-navigate-v0/P3-PL-FQL4-s0.json) | [32/50](results/phase3/pointmaze-large-navigate-v0/P3-PL-QF34-s0.json) | [35/50](results/phase3/pointmaze-large-navigate-v0/P3-PL-WM4-s0.json) |
 | antmaze-medium-navigate-v0 | A2 | 5090-edge-11 | Pending | Pending | Pending |
 | cube-double-play-v0 | A2 | 5090-edge-11 | Pending | Pending | Pending |
 
@@ -44,7 +44,7 @@ The PointMaze Medium gate comparison pairs seeds across hosts. The ungated B1 ar
 
 | Task | Status | Seconds | Detail |
 | --- | --- | --- | --- |
-| pointmaze-large-navigate-v0 | Pending | — | — |
+| pointmaze-large-navigate-v0 | [Ready](results/phase3/datasets/pointmaze-large-navigate-v0.json) | 301.9 | Official archives verified on the Mac and 4090-edge-04. CPU loader and frozen evaluator passed. |
 | antmaze-medium-navigate-v0 | Pending | — | — |
 | cube-double-play-v0 | Pending | — | — |
 
@@ -89,6 +89,9 @@ Superseded attempts are archived as nonformal runs and excluded from summary tot
 | Phase 2 | pointmaze-medium-navigate-v0 | [P2-P-WM4-s0](results/phase2/C/P2-P-WM4-s0.json) (Phase 2) | OK | 5090-edge-11 | NVIDIA GeForce RTX 5090 | 72733e7 | 150000 | 42/50 | 50/50 | 448.392 | 0.066711 | [JSONL](results/phase2/C/P2-P-WM4-s0.jsonl) |
 | Phase 2 | pointmaze-medium-navigate-v0 | [P2-P-WM4-s1](results/phase2/C/P2-P-WM4-s1.json) (Phase 2) | OK | 5090-edge-11 | NVIDIA GeForce RTX 5090 | cf98ac4 | 150000 | 49/50 | 50/50 | 448.525 | 0.066711 | [JSONL](results/phase2/C/P2-P-WM4-s1.jsonl) |
 | Phase 2 | pointmaze-medium-navigate-v0 | [P2-P-WM4-s2](results/phase2/C/P2-P-WM4-s2.json) (Phase 2) | OK | 5090-edge-11 | NVIDIA GeForce RTX 5090 | 9ae4056 | 150000 | 46/50 | 46/50 | 453.383 | 0.066711 | [JSONL](results/phase2/C/P2-P-WM4-s2.jsonl) |
+| B2 | pointmaze-large-navigate-v0 | [P3-PL-FQL4-s0](results/phase3/pointmaze-large-navigate-v0/P3-PL-FQL4-s0.json) | OK | 4090-edge-04 | NVIDIA GeForce RTX 4090 D | ae41542 | 150000 | 39/50 | 39/50 | 266.414 | 0.037202 | [JSONL](results/phase3/pointmaze-large-navigate-v0/P3-PL-FQL4-s0.jsonl) |
+| B2 | pointmaze-large-navigate-v0 | [P3-PL-QF34-s0](results/phase3/pointmaze-large-navigate-v0/P3-PL-QF34-s0.json) | OK | 4090-edge-04 | NVIDIA GeForce RTX 4090 D | ae41542 | 150000 | 32/50 | 32/50 | 268.836 | 0.03445 | [JSONL](results/phase3/pointmaze-large-navigate-v0/P3-PL-QF34-s0.jsonl) |
+| B2 | pointmaze-large-navigate-v0 | [P3-PL-WM4-s0](results/phase3/pointmaze-large-navigate-v0/P3-PL-WM4-s0.json) | OK | 4090-edge-04 | NVIDIA GeForce RTX 4090 D | ae41542 | 150000 | 35/50 | 39/50 | 457.629 | 0.066711 | [JSONL](results/phase3/pointmaze-large-navigate-v0/P3-PL-WM4-s0.jsonl) |
 | Phase 2 | pointmaze-medium-navigate-v0 | [P2-P-WM8-s0](results/phase2/C/P2-P-WM8-s0.json) (Phase 2) | OK | 5090-edge-11 | NVIDIA GeForce RTX 5090 | bbab663 | 150000 | 32/50 | 45/50 | 459.323 | 0.067114 | [JSONL](results/phase2/C/P2-P-WM8-s0.jsonl) |
 
 #### World-model diagnostics
@@ -101,6 +104,7 @@ Superseded attempts are archived as nonformal runs and excluded from summary tot
 | [P2-P-WM4-s0](results/phase2/C/P2-P-WM4-s0.json) (Phase 2) | 150000 | 4.6571e-05 | 0.00034921 | 0.99918 | 0.98438 | 0.9209 | 0.90685 |
 | [P2-P-WM4-s1](results/phase2/C/P2-P-WM4-s1.json) (Phase 2) | 150000 | 2.5898e-05 | 5.2753e-06 | 0.99928 | 1 | 0.10337 | 0.88433 |
 | [P2-P-WM4-s2](results/phase2/C/P2-P-WM4-s2.json) (Phase 2) | 150000 | 6.7228e-05 | 0.0010768 | 0.99882 | 1 | 2.8606 | 0.95839 |
+| [P3-PL-WM4-s0](results/phase3/pointmaze-large-navigate-v0/P3-PL-WM4-s0.json) | 150000 | 7.7145e-05 | 0.00023215 | 0.99925 | 0.98438 | 0.087604 | 0.91164 |
 | [P2-P-WM8-s0](results/phase2/C/P2-P-WM8-s0.json) (Phase 2) | 150000 | 5.6391e-05 | 0.00043008 | 0.99899 | 0.98438 | 3.0079 | 0.90536 |
 
 ## Phase 2 Summary Table

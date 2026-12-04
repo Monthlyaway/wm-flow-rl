@@ -1,0 +1,42 @@
+{
+  "task": "pointmaze-large-navigate-v0",
+  "machine": "4090-edge-04",
+  "files": [
+    {
+      "filename": "pointmaze-large-navigate-v0.npz",
+      "url": "https://rail.eecs.berkeley.edu/datasets/ogbench/pointmaze-large-navigate-v0.npz",
+      "bytes": 20398507,
+      "sha256": "82a73ed8de90ad2b8bf89069253e961918438d127d7f7c7f09c81e642d0d2c61"
+    },
+    {
+      "filename": "pointmaze-large-navigate-v0-val.npz",
+      "url": "https://rail.eecs.berkeley.edu/datasets/ogbench/pointmaze-large-navigate-v0-val.npz",
+      "bytes": 2040807,
+      "sha256": "19e6b510c800b865d5c3f9e4335941a602731184fa683eb99face7c5405b6ec4"
+    }
+  ],
+  "deadline_s": 900,
+  "source": "official OGBench release",
+  "status": "ready",
+  "reason": "Official archives verified on the Mac and 4090-edge-04. CPU loader and frozen evaluator passed.",
+  "preflight": {
+    "observation_dim": 4,
+    "action_dim": 2,
+    "task_count": 5,
+    "goal_radius": 1.0,
+    "training_transitions": 1000000,
+    "validation_transitions": 100000,
+    "training_trajectories": 1000,
+    "validation_trajectories": 100,
+    "frozen_evaluator_cpu_smoke": {
+      "mean_return": 0.0,
+      "std_return": 0.0,
+      "success_rate": 0.0,
+      "eval_wall_time_s": 1.956033393740654,
+      "peak_vram_gb": null,
+      "eval_episodes": 50,
+      "eval_env_steps": 50000
+    }
+  },
+  "wall_time_s": 301.8635255000554
+}
