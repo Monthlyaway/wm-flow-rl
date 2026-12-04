@@ -27,6 +27,7 @@ def train(config):
     emit("loading", task=config.task, git_hash=source_hash, dataset_dir=str(config.dataset_dir))
     training, validation, eval_env = make_offline_batches(
         config.task, device, config.seed, config.dataset_dir, discount=config.gamma,
+        chunk_hit_fraction=config.chunk_hit_fraction,
     )
     try:
         train_from_dataset(config, device, training, validation, eval_env, source_hash, started)
@@ -48,6 +49,7 @@ def train_from_dataset(config, device, training, validation, eval_env, source_ha
         "validation_trajectories": validation.trajectory_count,
         "goal_sampling": "geometric_future_same_trajectory",
         "relabel_reward": "1 on next-state success, 0 otherwise",
+        "chunk_hit_fraction": training.chunk_hit_fraction,
     }
     emit("start", git_hash=source_hash, config=settings, dataset=dataset,
          obs_dim=obs_dim, action_dim=action_dim)
@@ -87,6 +89,7 @@ def train_from_dataset(config, device, training, validation, eval_env, source_ha
                 temp_checkpoint.replace(config.checkpoint)
 
     peak = torch.cuda.max_memory_allocated(device) / 10**9 if device.type == "cuda" else None
+    dataset["success_bank_sizes"] = training.success_bank_sizes
     result = {
         "status": "OK", "git_hash": source_hash, "config": settings, "dataset": dataset,
         "evaluations": evaluations, "diagnostics": diagnostics, "final": evaluations[-1],
@@ -102,4 +105,5 @@ if __name__ == "__main__":
     parser = argument_parser(__doc__)
     parser.set_defaults(total_steps=150_000, warmup=0, eval_every=25_000, progress_every=5_000)
     parser.add_argument("--dataset-dir", type=Path, default=Path(".raw/data"))
+    parser.add_argument("--chunk-hit-fraction", type=float, default=0.0)
     train(validate_args(parser, parser.parse_args(), online=False))

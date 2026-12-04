@@ -24,6 +24,8 @@ RUNS = {
                   {"lambda_q": 0.0, "lambda_wm": 0.0, "goal_features": "cube-xyz"}),
     "A-QF3-1-XYZ": ("A", TASK_CUBE, "qf3_clipped", 1, (0,), {"goal_features": "cube-xyz"}),
     "A-QF3-4-XYZ": ("A", TASK_CUBE, "qf3_clipped", 4, (0,), {"goal_features": "cube-xyz"}),
+    "A-CFM4-HIT25": ("A", TASK_CUBE, "cfm_bc", 4, (0,),
+                    {"lambda_q": 0.0, "lambda_wm": 0.0, "goal_features": "cube-xyz", "chunk_hit_fraction": 0.25}),
 }
 
 

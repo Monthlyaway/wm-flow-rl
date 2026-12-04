@@ -12,14 +12,19 @@ GOAL_GEOMETRY = {
     TASK: (slice(14, 17), 3, 0.04),  # Cube object XYZ from OGBench's reward relabeler.
     POINTMAZE_TASK: (slice(0, 2), 2, 1.0),  # PointMaze agent XY and simulator success radius.
 }
+SUCCESS_BANK_TARGET = 8_192
+SUCCESS_BANK_MAX_PROPOSALS = 1_048_576
+SUCCESS_BANK_PROPOSAL_BATCH = 16_384
 
 
 class OfflineSampler:
     """Seeded transition and episode-safe action-chunk sampling."""
 
-    def __init__(self, data, device, seed, discount=0.99, *, task=TASK):
+    def __init__(self, data, device, seed, discount=0.99, *, task=TASK, chunk_hit_fraction=0.0):
         if not 0 <= discount < 1:
             raise ValueError("Geometric future-goal discount must be in [0, 1).")
+        if not 0 <= chunk_hit_fraction <= 1:
+            raise ValueError("Chunk hit fraction must be in [0, 1].")
         position_slice, position_dim, self.goal_tolerance = GOAL_GEOMETRY[task]
         self.observations = np.asarray(data["observations"], dtype=np.float32)
         self.actions = np.asarray(data["actions"], dtype=np.float32)
@@ -35,21 +40,37 @@ class OfflineSampler:
         self.final_indices = finals[np.searchsorted(finals, self.indices)]
         self.max_horizons = self.final_indices - self.indices
         self.available = {}
-        transitions, chunks = np.random.SeedSequence(seed).spawn(2)
+        seeds = np.random.SeedSequence(seed)
+        transitions, chunks = seeds.spawn(2)
         self.transition_rng = np.random.default_rng(transitions)
         self.chunk_rng = np.random.default_rng(chunks)
+        self.chunk_hit_fraction = float(chunk_hit_fraction)
+        self.success_bank_sizes = {}
+        self._success_strata = {}
+        self._success_seed = seeds.spawn(1)[0].generate_state(4).tolist()
         self.discount = discount
         self.device = device
         self.trajectory_count = len(finals)
         self.transition_count = int(valid.sum())
 
-    def _relabeled_indices(self, batch_size, horizon, rng):
+    def _eligible_starts(self, horizon):
         if horizon not in self.available:
             self.available[horizon] = self.indices[self.max_horizons >= horizon]
         eligible = self.available[horizon]
         if not len(eligible):
             raise ValueError(f"Dataset has no complete {horizon}-step action chunks.")
+        return eligible
 
+    def _propose_goals(self, eligible, count, offsets, rng):
+        starts = rng.choice(eligible, size=count, replace=True)
+        ahead = rng.geometric(p=1 - self.discount, size=count)
+        goals = starts + np.minimum(ahead, self.max_horizons[starts])
+        successors = self.achieved_positions[starts[:, None] + offsets]
+        distances = np.linalg.norm(successors - self.achieved_positions[goals, None], axis=-1)
+        return starts, goals, distances <= self.goal_tolerance
+
+    def _relabeled_indices(self, batch_size, horizon, rng):
+        eligible = self._eligible_starts(horizon)
         # Resample chunks that would continue after a goal success. The physical
         # episode boundary is already enforced by eligible starts and goal indices.
         remaining = batch_size
@@ -57,12 +78,7 @@ class OfflineSampler:
         offsets = np.arange(1, horizon + 1)
         for _ in range(64):
             count = remaining if horizon == 1 else max(32, 4 * remaining)
-            starts = rng.choice(eligible, size=count, replace=True)
-            ahead = rng.geometric(p=1 - self.discount, size=count)
-            goals = starts + np.minimum(ahead, self.max_horizons[starts])
-            successors = self.achieved_positions[starts[:, None] + offsets]
-            distances = np.linalg.norm(successors - self.achieved_positions[goals, None], axis=-1)
-            hits = distances <= self.goal_tolerance
+            starts, goals, hits = self._propose_goals(eligible, count, offsets, rng)
             accepted = np.flatnonzero(~hits[:, :-1].any(axis=1))[:remaining]
             sampled_starts.append(starts[accepted])
             sampled_goals.append(goals[accepted])
@@ -72,8 +88,51 @@ class OfflineSampler:
                 return np.concatenate(sampled_starts), np.concatenate(sampled_goals), np.concatenate(sampled_hits)
         raise RuntimeError(f"Could not sample {batch_size} {horizon}-step chunks without crossing a goal hit.")
 
+    def _build_success_bank(self, horizon):
+        eligible = self._eligible_starts(horizon)
+        offsets = np.arange(1, horizon + 1)
+        rng = np.random.default_rng([*self._success_seed, horizon, 0])
+        blocks = []
+        remaining = SUCCESS_BANK_TARGET
+        for consumed in range(0, SUCCESS_BANK_MAX_PROPOSALS, SUCCESS_BANK_PROPOSAL_BATCH):
+            count = min(SUCCESS_BANK_PROPOSAL_BATCH, SUCCESS_BANK_MAX_PROPOSALS - consumed)
+            starts, goals, hits = self._propose_goals(eligible, count, offsets, rng)
+            first_hits = np.flatnonzero(hits[:, -1] & ~hits[:, :-1].any(axis=1))
+            initial_delta = self.achieved_positions[starts[first_hits]] - self.achieved_positions[goals[first_hits]]
+            initially_outside = np.linalg.norm(initial_delta, axis=-1) > self.goal_tolerance
+            accepted = first_hits[initially_outside][:remaining]
+            blocks.append(np.column_stack((starts[accepted], goals[accepted])))
+            remaining -= len(accepted)
+            if not remaining:
+                break
+        # Keep repeats to preserve the original proposal probabilities within the stratum.
+        bank = np.concatenate(blocks)
+        self.success_bank_sizes[horizon] = len(bank)
+        if not len(bank):
+            raise RuntimeError(
+                f"No initially outside first-hit-at-{horizon} chunks in {SUCCESS_BANK_MAX_PROPOSALS} proposals."
+            )
+        selection_rng = np.random.default_rng([*self._success_seed, horizon, 1])
+        return bank, selection_rng
+
+    def _stratify_chunks(self, starts, goals, hits, horizon):
+        replacement_count = int(len(starts) * self.chunk_hit_fraction)
+        if not replacement_count:
+            return starts, goals, hits
+        if horizon not in self._success_strata:
+            self._success_strata[horizon] = self._build_success_bank(horizon)
+        bank, rng = self._success_strata[horizon]
+        chosen = bank[rng.integers(len(bank), size=replacement_count)]
+        starts[:replacement_count], goals[:replacement_count] = chosen.T
+        hits[:replacement_count] = False
+        hits[:replacement_count, -1] = True
+        order = rng.permutation(len(starts))
+        return starts[order], goals[order], hits[order]
+
     def _numpy_batch(self, batch_size, horizon, rng):
         starts, goals, hits = self._relabeled_indices(batch_size, horizon, rng)
+        if horizon > 1 and self.chunk_hit_fraction:
+            starts, goals, hits = self._stratify_chunks(starts, goals, hits, horizon)
         positions = starts[:, None] + np.arange(horizon)
         goal_observations = self.observations[goals]
         chunk_goals = np.broadcast_to(goal_observations[:, None], (batch_size, horizon, goal_observations.shape[-1]))
@@ -100,7 +159,7 @@ class OfflineSampler:
         return {key: torch.as_tensor(value, device=self.device) for key, value in batch.items()}
 
 
-def make_offline_batches(task, device, seed, dataset_dir=None, *, discount=0.99):
+def make_offline_batches(task, device, seed, dataset_dir=None, *, discount=0.99, chunk_hit_fraction=0.0):
     """Load distinct official train and validation splits plus the frozen evaluator."""
     if task not in GOAL_GEOMETRY:
         raise ValueError(f"Offline goal relabeling does not support {task!r}.")
@@ -112,7 +171,8 @@ def make_offline_batches(task, device, seed, dataset_dir=None, *, discount=0.99)
         task, compact_dataset=True, add_info=True, **directory
     )
     original_env.close()
-    train_sampler = OfflineSampler(train_data, device, seed, discount, task=task)
+    train_sampler = OfflineSampler(train_data, device, seed, discount, task=task,
+                                  chunk_hit_fraction=chunk_hit_fraction)
     # The validation goal/anchor stream is common to all run seeds and methods.
     val_sampler = OfflineSampler(val_data, device, [0, 1], discount, task=task)
     del train_data, val_data
