@@ -2,17 +2,17 @@
 
 ## Phase 2 Summary Table
 
-Stage A remains below the 40% Cube CFM gate. Full-goal CFM ended at 20%; XYZ-only CFM ended at 24%. The paper-clipped QF3 controls ended at 92% for H=1 and 76% for H=4.
+Stage A passed the Cube gate after success-stratified relabeling. Pure CFM H=4 finished at 56% and peaked at 80% on the corrected dataset protocol.
 
 Each checkpoint uses the frozen 50-episode evaluation. Phase 1 Section 5 is historical.
 
-| Stage | Run | Task | H | Seed | Goal features | Updates | Final success | Best success | Wall seconds | Peak GB | Git source | Status |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| A | [A-CFM4-HIT25-s0](results/phase2/A/A-CFM4-HIT25-s0.json) | cube-single-play-v0 | 4 | 0 | cube-xyz | 150000 | 0.56 | 0.8 | 160.09573587297928 | 0.032527872 | ece0832 | OK |
-| A | [A-CFM4-XYZ-s0](results/phase2/A/A-CFM4-XYZ-s0.json) | cube-single-play-v0 | 4 | 0 | cube-xyz | 150000 | 0.24 | 0.32 | 161.3020675800508 | 0.032527872 | 49e85e6 | OK |
-| A | [A-CFM4-s0](results/phase2/A/A-CFM4-s0.json) | cube-single-play-v0 | 4 | 0 | full | 150000 | 0.2 | 0.22 | 148.36880748393014 | 0.032525312 | bd517d6 | OK |
-| A | [A-QF3-1-s0](results/phase2/A/A-QF3-1-s0.json) | cube-single-play-v0 | 1 | 0 | full | 150000 | 0.92 | 0.92 | 301.0847285069758 | 0.0352896 | e849ffa | OK |
-| A | [A-QF3-4-s0](results/phase2/A/A-QF3-4-s0.json) | cube-single-play-v0 | 4 | 0 | full | 150000 | 0.76 | 0.9 | 315.4597523770062 | 0.036198912 | 8050bc6 | OK |
+| Stage | Run | Task | H | Seed | Goal features | Hindsight sampler | Updates | Final success | Best success | Wall seconds | Peak GB | Git source | Status |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| A | [A-CFM4-HIT25-s0](results/phase2/A/A-CFM4-HIT25-s0.json) | cube-single-play-v0 | 4 | 0 | cube-xyz | geometric + 0.25 success stratum | 150000 | 0.56 | 0.8 | 160.09573587297928 | 0.032527872 | ece0832 | OK |
+| A | [A-CFM4-XYZ-s0](results/phase2/A/A-CFM4-XYZ-s0.json) | cube-single-play-v0 | 4 | 0 | cube-xyz | geometric | 150000 | 0.24 | 0.32 | 161.3020675800508 | 0.032527872 | 49e85e6 | OK |
+| A | [A-CFM4-s0](results/phase2/A/A-CFM4-s0.json) | cube-single-play-v0 | 4 | 0 | full | geometric | 150000 | 0.2 | 0.22 | 148.36880748393014 | 0.032525312 | bd517d6 | OK |
+| A | [A-QF3-1-s0](results/phase2/A/A-QF3-1-s0.json) | cube-single-play-v0 | 1 | 0 | full | geometric | 150000 | 0.92 | 0.92 | 301.0847285069758 | 0.0352896 | e849ffa | OK |
+| A | [A-QF3-4-s0](results/phase2/A/A-QF3-4-s0.json) | cube-single-play-v0 | 4 | 0 | full | geometric | 150000 | 0.76 | 0.9 | 315.4597523770062 | 0.036198912 | 8050bc6 | OK |
 
 ### Phase 2 checkpoints and diagnostics
 
@@ -80,6 +80,9 @@ Each checkpoint uses the frozen 50-episode evaluation. Phase 1 Section 5 is hist
 - The complete fixed-checkpoint XYZ-only CFM inference sweep also peaked at 36%. No tested Euler/execution combination cleared the gate.
 - Known-case tests verified chronological H4 chunk flattening, Euler time direction, and first-action extraction.
 - Native hindsight success is sparse in the accepted H4 training chunks. The next control changes sampling frequency of genuine first hits at H4 while retaining pure CFM and the same ODE and frozen evaluation.
+- The successful repair uses the same XYZ-only encoder as the 24% control. It replaces one quarter of each training chunk batch with same-trajectory hindsight samples that start outside the goal tolerance and achieve their first success at H. Primitive transitions and validation are sampled from the original protocol.
+- The paper QF3 §3 controls finished at 92% (H=1) and 76% (H=4) on the original Cube relabeling. They used the shared Twin-Q backbone with alpha=1 and CFM weight=0.5. The Stage B model comparisons use the repaired Cube sampler.
+- HIT25 cleared the gate with the standard 10-step, first-action replanning evaluation. The separate inference sweeps do not determine pass status.
 
 ## Phase 1 Archive
 

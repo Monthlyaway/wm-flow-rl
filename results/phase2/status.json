@@ -1,7 +1,7 @@
 {
-  "stage": "A",
-  "cfm_gate_passed": false,
-  "summary": "Stage A remains below the 40% Cube CFM gate. Full-goal CFM ended at 20%; XYZ-only CFM ended at 24%. The paper-clipped QF3 controls ended at 92% for H=1 and 76% for H=4.",
+  "stage": "A-complete",
+  "cfm_gate_passed": true,
+  "summary": "Stage A passed the Cube gate after success-stratified relabeling. Pure CFM H=4 finished at 56% and peaked at 80% on the corrected dataset protocol.",
   "observations": [
     "The reported Phase 1 FQL H=4 result of 68% averages three seeds. Its seed-zero deployed actor scored 60%.",
     "The fixed-checkpoint Euler/execution sweep peaked at 36%. The frozen evaluation compared both first-action replanning and full-chunk open-loop execution.",
@@ -10,6 +10,14 @@
     "The next Stage A control keeps the current state and native reward and removes Cube goal features other than the target XYZ, consistently across offline training and checkpoint inference.",
     "The complete fixed-checkpoint XYZ-only CFM inference sweep also peaked at 36%. No tested Euler/execution combination cleared the gate.",
     "Known-case tests verified chronological H4 chunk flattening, Euler time direction, and first-action extraction.",
-    "Native hindsight success is sparse in the accepted H4 training chunks. The next control changes sampling frequency of genuine first hits at H4 while retaining pure CFM and the same ODE and frozen evaluation."
-  ]
+    "Native hindsight success is sparse in the accepted H4 training chunks. The next control changes sampling frequency of genuine first hits at H4 while retaining pure CFM and the same ODE and frozen evaluation.",
+    "The successful repair uses the same XYZ-only encoder as the 24% control. It replaces one quarter of each training chunk batch with same-trajectory hindsight samples that start outside the goal tolerance and achieve their first success at H. Primitive transitions and validation are sampled from the original protocol.",
+    "The paper QF3 \u00a73 controls finished at 92% (H=1) and 76% (H=4) on the original Cube relabeling. They used the shared Twin-Q backbone with alpha=1 and CFM weight=0.5. The Stage B model comparisons use the repaired Cube sampler.",
+    "HIT25 cleared the gate with the standard 10-step, first-action replanning evaluation. The separate inference sweeps do not determine pass status."
+  ],
+  "gate_source": "results/phase2/A/A-CFM4-HIT25-s0.json",
+  "cube_training_protocol": {
+    "goal_features": "cube-xyz",
+    "chunk_hit_fraction": 0.25
+  }
 }
