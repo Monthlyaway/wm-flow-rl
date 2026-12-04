@@ -8,6 +8,7 @@ import torch
 from envs import make_eval_env
 from eval import evaluate
 from fast_update import make_update
+from goal_features import encode_batch
 from offline_data import make_offline_batches
 from train import (
     Policy, argument_parser, build_agent, emit, git_hash, scalars, validate_args, write_json,
@@ -54,7 +55,7 @@ def train_from_dataset(config, device, training, validation, eval_env, source_ha
     training_started = time.monotonic()
     evaluations, diagnostics = [], []
     for update in range(1, config.total_steps + 1):
-        batch = training.sample(config.batch_size, config.horizon)
+        batch = encode_batch(training.sample(config.batch_size, config.horizon), agent.goal_features)
         losses = update_agent(batch)
         if update == 1 or update % config.progress_every == 0:
             reward_rate = float(batch["rewards"].mean().cpu())
@@ -64,7 +65,8 @@ def train_from_dataset(config, device, training, validation, eval_env, source_ha
                  **scalars(losses))
         if config.algo == "wm_qf3" and (update % config.diagnostic_every == 0 or
                                         config.diagnostics_at_end and update == config.total_steps):
-            record = scalars(agent.diagnostics(validation.sample(64, config.horizon)))
+            validation_batch = encode_batch(validation.sample(64, config.horizon), agent.goal_features)
+            record = scalars(agent.diagnostics(validation_batch))
             record.update(step=update, updates=update)
             diagnostics.append(record)
             emit("diagnostics", **record)

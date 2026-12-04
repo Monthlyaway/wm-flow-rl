@@ -13,6 +13,7 @@ import torch
 from envs import make_benchmark, make_eval_env
 from eval import evaluate
 from fast_update import make_update
+from goal_features import MODES, encode_batch, encode_observation, validate_goal_features
 from replay import Replay
 
 
@@ -35,8 +36,12 @@ def emit(kind, **data):
 
 
 def build_agent(config, obs_dim, action_dim, device):
+    goal_features = getattr(config, "goal_features", "full")
+    validate_goal_features(goal_features, getattr(config, "task", None), obs_dim)
     module = importlib.import_module("algos." + config.algo)
-    return module.Agent(obs_dim, action_dim, config, device)
+    agent = module.Agent(obs_dim, action_dim, config, device)
+    agent.goal_features = goal_features
+    return agent
 
 
 class Policy:
@@ -44,11 +49,13 @@ class Policy:
         self.agent = agent
         self.device = device
         self.generator = torch.Generator(device=device).manual_seed(seed)
+        self.goal_features = getattr(agent, "goal_features", "full")
 
     @torch.inference_mode()
     def batch_policy(self, obs):
         obs_tensor = torch.as_tensor(obs, dtype=torch.float32, device=self.device)
-        return self.agent.act(obs_tensor, generator=self.generator).cpu().numpy()
+        features = encode_observation(obs_tensor, self.goal_features)
+        return self.agent.act(features, generator=self.generator).cpu().numpy()
 
     def __call__(self, obs):
         return self.batch_policy(obs[None])[0]
@@ -123,7 +130,7 @@ def run_loop(config, device, train_env, eval_env, started):
         batch = heldout.sample(64, config.horizon, diag_rng, device)
         if batch is None:
             return False
-        record = scalars(agent.diagnostics(batch))
+        record = scalars(agent.diagnostics(encode_batch(batch, agent.goal_features)))
         record.update(step=step, updates=updates)
         diagnostics.append(record)
         emit("diagnostics", **record)
@@ -159,7 +166,7 @@ def run_loop(config, device, train_env, eval_env, started):
             batch = replay.sample(config.batch_size, config.horizon, replay_rng, device)
             if batch is not None:
                 updates += 1
-                losses = update_agent(batch)
+                losses = update_agent(encode_batch(batch, agent.goal_features))
                 if config.algo == "wm_qf3":
                     diag_due |= updates % config.diagnostic_every == 0
                     if diag_due and record_diagnostics(step):
@@ -206,6 +213,7 @@ def argument_parser(description):
     parser = argparse.ArgumentParser(description=description)
     parser.add_argument("--algo", choices=("fql", "qf3", "cfm_bc", "qf3_clipped", "wm_qf3"), required=True)
     parser.add_argument("--task", default="cube-single-play-v0")
+    parser.add_argument("--goal-features", choices=MODES, default="full")
     parser.add_argument("--device", default="cuda")
     parser.add_argument("--result", type=Path, required=True)
     parser.add_argument("--checkpoint", type=Path)
@@ -241,6 +249,10 @@ def argument_parser(description):
 
 
 def validate_args(parser, config, *, online):
+    try:
+        validate_goal_features(getattr(config, "goal_features", "full"), config.task)
+    except ValueError as error:
+        parser.error(str(error))
     positive = (config.total_steps, config.eval_every, config.diagnostic_every, config.progress_every,
                 config.batch_size, config.horizon, config.replay_capacity, config.cpu_threads)
     if min(positive) <= 0 or config.warmup < 0 or config.wm_warmup < 0:

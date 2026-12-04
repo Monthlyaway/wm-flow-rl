@@ -20,6 +20,10 @@ RUNS = {
     "A-CFM4": ("A", TASK_CUBE, "cfm_bc", 4, (0,), {"lambda_q": 0.0, "lambda_wm": 0.0}),
     "A-QF3-1": ("A", TASK_CUBE, "qf3_clipped", 1, (0,), {}),
     "A-QF3-4": ("A", TASK_CUBE, "qf3_clipped", 4, (0,), {}),
+    "A-CFM4-XYZ": ("A", TASK_CUBE, "cfm_bc", 4, (0,),
+                  {"lambda_q": 0.0, "lambda_wm": 0.0, "goal_features": "cube-xyz"}),
+    "A-QF3-1-XYZ": ("A", TASK_CUBE, "qf3_clipped", 1, (0,), {"goal_features": "cube-xyz"}),
+    "A-QF3-4-XYZ": ("A", TASK_CUBE, "qf3_clipped", 4, (0,), {"goal_features": "cube-xyz"}),
 }
 
 
