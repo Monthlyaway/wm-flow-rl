@@ -2,7 +2,7 @@
 
 ## Phase 2 Summary Table
 
-Stage B Cube final success was 82% for C1 (H=4 direct), 92% for C2 (H=4 direct + gate), and 46% for C3 (H=8 direct + gate), following the 56% repaired CFM gate.
+Stage B completed on Cube. Stage C is the three-seed PointMaze horizon-matched verification, followed by two additional seed runs for the original E08.
 
 Each checkpoint uses the frozen 50-episode evaluation. Phase 1 Section 5 is historical.
 
@@ -118,6 +118,9 @@ The critic-tail ratio adds a learned continuation value on the simulator and mod
 - H=8 C3 ended with effective WM/CFM actor-gradient ratio 3.0981459617614746 versus 0.8238174915313721 for H=4 C2. A higher ensemble cosine did not imply higher Cube success.
 - C3 paired simulation had median critic-tail ratio 0.6773767999406455 (historical Phase 1 H=8 0.008279042973831007). The comparison changes world-model architecture, actor objective and training data conditioning. The actual sparse reward differed in two of 32 C3 pairs.
 - C2 reached higher evaluation success than C1, while its median critic-tail ratio was lower. Interpret the probe and learned policy metrics separately.
+- PointMaze uses the original official offline splits, full goal observations, geometric relabeling and no Cube success stratification for every method.
+- The six matched variants use seeds 0, 1 and 2 at H=4 or H=8. The original autoregressive E08 contributes two new seeds and its historical Phase 1 seed-0 measurement.
+- All Stage C runs use 150,000 updates, batch size 256, ten Euler steps and checkpoints at 25,000-update intervals.
 
 ## Phase 1 Archive
 

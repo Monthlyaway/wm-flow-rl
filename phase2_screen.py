@@ -19,6 +19,7 @@ TASK_POINT = "pointmaze-medium-navigate-v0"
 DIRECT_WM = {"chunk_wm": True, "wm_warmup": 10_000, "lambda_wm": 1.0,
              "qf3_alpha": 1.0, "qf3_lambda_cfm": 0.5}
 CUBE_REPAIR = {"goal_features": "cube-xyz", "chunk_hit_fraction": 0.25}
+POINT_SEEDS = (0, 1, 2)
 RUNS = {
     "A-CFM4": ("A", TASK_CUBE, "cfm_bc", 4, (0,), {"lambda_q": 0.0, "lambda_wm": 0.0}),
     "A-QF3-1": ("A", TASK_CUBE, "qf3_clipped", 1, (0,), {}),
@@ -30,6 +31,14 @@ RUNS = {
     "P2-C1": ("B", TASK_CUBE, "wm_qf3", 4, (0,), {**DIRECT_WM, **CUBE_REPAIR}),
     "P2-C2": ("B", TASK_CUBE, "wm_qf3", 4, (0,), {**DIRECT_WM, **CUBE_REPAIR, "dir_gate_eta": 0.5}),
     "P2-C3": ("B", TASK_CUBE, "wm_qf3", 8, (0,), {**DIRECT_WM, **CUBE_REPAIR, "dir_gate_eta": 0.5}),
+    "P2-P-FQL4": ("C", TASK_POINT, "fql", 4, POINT_SEEDS, {}),
+    "P2-P-QF34": ("C", TASK_POINT, "qf3_clipped", 4, POINT_SEEDS, {}),
+    "P2-P-WM4": ("C", TASK_POINT, "wm_qf3", 4, POINT_SEEDS, {**DIRECT_WM, "dir_gate_eta": 0.5}),
+    "P2-P-FQL8": ("C", TASK_POINT, "fql", 8, POINT_SEEDS, {}),
+    "P2-P-QF38": ("C", TASK_POINT, "qf3_clipped", 8, POINT_SEEDS, {}),
+    "P2-P-WM8": ("C", TASK_POINT, "wm_qf3", 8, POINT_SEEDS, {**DIRECT_WM, "dir_gate_eta": 0.5}),
+    "P2-P-E08": ("C", TASK_POINT, "wm_qf3", 8, (1, 2),
+                 {"wm_warmup": 10_000, "prox_delta": 0.3, "cap": 10.0, "tau_min": 0.5}),
 }
 
 
@@ -92,7 +101,7 @@ def main():
     os.environ.setdefault("CUDA_VISIBLE_DEVICES", "0")
     os.environ.setdefault("MUJOCO_GL", "egl")
     os.environ.setdefault("OMP_NUM_THREADS", "1")
-    if args.stage == "B":
+    if args.stage in ("B", "C"):
         source = result_path("A", "A-CFM4-HIT25", 0)
         gate = json.loads(source.read_text()) if source.exists() else {}
         status_path = Path("results/phase2/status.json")
@@ -100,12 +109,20 @@ def main():
         if (gate.get("status") != "OK" or (gate.get("final") or {}).get("success_rate", -1) < 0.4
                 or not phase.get("cfm_gate_passed")):
             raise SystemExit("Stage B requires the committed Stage A Cube CFM gate at 40% or higher.")
+        if args.stage == "C":
+            probes = Path("results/phase2/probes")
+            if not phase.get("stage_b_complete") or any(not (probes / f"{name}-s0.json").is_file()
+                                                       for name in ("P2-C1", "P2-C2", "P2-C3")):
+                raise SystemExit("Stage C requires the committed Stage B Cube runs and simulator probes.")
+    selected = [(name, entry[4]) for name, entry in RUNS.items()
+                if entry[0] == args.stage and (args.run is None or name == args.run)]
+    seeds = sorted({seed for _, run_seeds in selected for seed in run_seeds})
     with Path(".run.lock").open("w") as lock:
         fcntl.flock(lock.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
-        for name, (stage, _, _, _, seeds, _) in RUNS.items():
-            if stage != args.stage or args.run and name != args.run:
-                continue
-            for seed in seeds:
+        for seed in seeds:
+            for name, run_seeds in selected:
+                if seed not in run_seeds:
+                    continue
                 result = run_one(name, seed)
                 if result["status"] != "OK":
                     raise SystemExit(f"{name} seed {seed} stopped with status {result['status']}")

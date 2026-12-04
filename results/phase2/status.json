@@ -1,7 +1,7 @@
 {
-  "stage": "B-complete",
+  "stage": "C",
   "cfm_gate_passed": true,
-  "summary": "Stage B Cube final success was 82% for C1 (H=4 direct), 92% for C2 (H=4 direct + gate), and 46% for C3 (H=8 direct + gate), following the 56% repaired CFM gate.",
+  "summary": "Stage B completed on Cube. Stage C is the three-seed PointMaze horizon-matched verification, followed by two additional seed runs for the original E08.",
   "observations": [
     "The reported Phase 1 FQL H=4 result of 68% averages three seeds. Its seed-zero deployed actor scored 60%.",
     "The fixed-checkpoint Euler/execution sweep peaked at 36%. The frozen evaluation compared both first-action replanning and full-chunk open-loop execution.",
@@ -20,7 +20,10 @@
     "C2 gained five successes of 50 over C1 on the shared H=4 setting. This comparison uses one training seed.",
     "H=8 C3 ended with effective WM/CFM actor-gradient ratio 3.0981459617614746 versus 0.8238174915313721 for H=4 C2. A higher ensemble cosine did not imply higher Cube success.",
     "C3 paired simulation had median critic-tail ratio 0.6773767999406455 (historical Phase 1 H=8 0.008279042973831007). The comparison changes world-model architecture, actor objective and training data conditioning. The actual sparse reward differed in two of 32 C3 pairs.",
-    "C2 reached higher evaluation success than C1, while its median critic-tail ratio was lower. Interpret the probe and learned policy metrics separately."
+    "C2 reached higher evaluation success than C1, while its median critic-tail ratio was lower. Interpret the probe and learned policy metrics separately.",
+    "PointMaze uses the original official offline splits, full goal observations, geometric relabeling and no Cube success stratification for every method.",
+    "The six matched variants use seeds 0, 1 and 2 at H=4 or H=8. The original autoregressive E08 contributes two new seeds and its historical Phase 1 seed-0 measurement.",
+    "All Stage C runs use 150,000 updates, batch size 256, ten Euler steps and checkpoints at 25,000-update intervals."
   ],
   "gate_source": "results/phase2/A/A-CFM4-HIT25-s0.json",
   "cube_training_protocol": {
