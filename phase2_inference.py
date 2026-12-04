@@ -132,6 +132,7 @@ def main():
 
     import torch
 
+    from goal_features import encode_observation, validate_goal_features
     from models.flow_policy import FlowPolicy
     from train import git_hash, write_json
 
@@ -143,6 +144,8 @@ def main():
     horizon = config["horizon"]
     if horizon != 4:
         parser.error(f"This probe requires an H=4 CFM checkpoint; got H={horizon}.")
+    goal_features = config.get("goal_features", "full")
+    validate_goal_features(goal_features, config["task"], checkpoint["obs_dim"])
     action_dim = checkpoint["action_dim"]
     flow = FlowPolicy(checkpoint["obs_dim"], horizon * action_dim, config["hidden_dim"])
     prefix = "flow."
@@ -155,7 +158,8 @@ def main():
     def integrate(observations, latents, ode_steps):
         obs_tensor = torch.as_tensor(observations, dtype=torch.float32, device=device)
         noise_tensor = torch.as_tensor(latents, dtype=torch.float32, device=device)
-        return flow.integrate(obs_tensor, noise_tensor, ode_steps).cpu().numpy()
+        encoded = encode_observation(obs_tensor, goal_features)
+        return flow.integrate(encoded, noise_tensor, ode_steps).cpu().numpy()
 
     def make_env():
         return make_eval_env(config["task"])
@@ -167,6 +171,7 @@ def main():
         "checkpoint_sha256": hashlib.sha256(checkpoint_bytes).hexdigest(),
         "probe_git_hash": git_hash(),
         "checkpoint_algorithm": config["algo"],
+        "goal_features": goal_features,
         "inference_head": "behavioral CFM teacher" if config["algo"] == "fql" else "CFM policy",
         "horizon": horizon,
         "device": str(device),

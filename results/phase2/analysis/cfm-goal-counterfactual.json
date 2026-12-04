@@ -1,0 +1,193 @@
+{
+  "checkpoint": ".raw/phase2/A/A-CFM4-s0.pt",
+  "checkpoint_sha256": "acf7e7ae3d98d18a8f8717e80da14c3514552fe588620c92bd0219ac62848033",
+  "protocol": {
+    "seed": 2149,
+    "rollout_steps": 24,
+    "rollout_stride": 12,
+    "rollout_count": 150,
+    "rollout_seed_count": 50,
+    "holdout_count": 1024,
+    "replay_goal_bank_size_per_split": 8192,
+    "eval_goal_bank_size": 50,
+    "pairing": "Same current observation, cube XYZ, and Gaussian noise, with other goal coordinates borrowed from the nearest available cube XYZ. Validation replay action labels are unchanged."
+  },
+  "rollout_eval_goals_swapped_to_replay_nuisance": {
+    "train_goal_bank": {
+      "first_action_l2_change": {
+        "mean": 0.11037585139274597,
+        "p50": 0.07181587815284729,
+        "p95": 0.31273704767227173
+      },
+      "gripper_sign_flip_rate": 0.03333333333333333,
+      "gripper_abs_change": {
+        "mean": 0.015787111595273018,
+        "p50": 0.012004639953374863,
+        "p95": 0.052977196872234344
+      },
+      "nearest_cube_xyz_distance_m": {
+        "mean": 0.003863102523609996,
+        "p50": 0.003354097483679652,
+        "p95": 0.0072372183203697205
+      },
+      "goal_effector_xyz_gap_m": {
+        "mean": 0.34197869896888733,
+        "p50": 0.3265613615512848,
+        "p95": 0.5612176060676575
+      },
+      "original_goal_effector_to_cube_m": {
+        "mean": 0.38044509291648865,
+        "p50": 0.36081916093826294,
+        "p95": 0.5599311590194702
+      },
+      "changed_goal_effector_to_cube_m": {
+        "mean": 0.06000489369034767,
+        "p50": 0.0830155536532402,
+        "p95": 0.1171809658408165
+      },
+      "original_goal_contact_rate": 0.0,
+      "changed_goal_contact_rate": 0.0
+    },
+    "validation_goal_bank": {
+      "first_action_l2_change": {
+        "mean": 0.112619549036026,
+        "p50": 0.07046237587928772,
+        "p95": 0.3499363362789154
+      },
+      "gripper_sign_flip_rate": 0.03333333333333333,
+      "gripper_abs_change": {
+        "mean": 0.018436463549733162,
+        "p50": 0.011913813650608063,
+        "p95": 0.0644654780626297
+      },
+      "nearest_cube_xyz_distance_m": {
+        "mean": 0.006510470528155565,
+        "p50": 0.005725165829062462,
+        "p95": 0.010168345645070076
+      },
+      "goal_effector_xyz_gap_m": {
+        "mean": 0.31661584973335266,
+        "p50": 0.3327747583389282,
+        "p95": 0.46789854764938354
+      },
+      "original_goal_effector_to_cube_m": {
+        "mean": 0.38044509291648865,
+        "p50": 0.36081916093826294,
+        "p95": 0.5599311590194702
+      },
+      "changed_goal_effector_to_cube_m": {
+        "mean": 0.1003323569893837,
+        "p50": 0.12213237583637238,
+        "p95": 0.18600282073020935
+      },
+      "original_goal_contact_rate": 0.0,
+      "changed_goal_contact_rate": 0.2
+    }
+  },
+  "heldout_validation_goals_swapped": {
+    "train_goal_bank": {
+      "first_action_l2_change": {
+        "mean": 0.06277507543563843,
+        "p50": 0.037679433822631836,
+        "p95": 0.17819616198539734
+      },
+      "gripper_sign_flip_rate": 0.029296875,
+      "gripper_abs_change": {
+        "mean": 0.012256610207259655,
+        "p50": 0.00729561410844326,
+        "p95": 0.03826586902141571
+      },
+      "nearest_cube_xyz_distance_m": {
+        "mean": 0.007610481232404709,
+        "p50": 0.00556529825553298,
+        "p95": 0.01914425566792488
+      },
+      "goal_effector_xyz_gap_m": {
+        "mean": 0.06611189246177673,
+        "p50": 0.02034763991832733,
+        "p95": 0.22797027230262756
+      },
+      "original_goal_effector_to_cube_m": {
+        "mean": 0.046749986708164215,
+        "p50": 0.0048904092982411385,
+        "p95": 0.22803497314453125
+      },
+      "changed_goal_effector_to_cube_m": {
+        "mean": 0.05713283270597458,
+        "p50": 0.015357863157987595,
+        "p95": 0.22308757901191711
+      },
+      "original_goal_contact_rate": 0.533203125,
+      "changed_goal_contact_rate": 0.501953125,
+      "original_first_action_l2_error": {
+        "mean": 0.30210214853286743,
+        "p50": 0.25288909673690796,
+        "p95": 0.5939962863922119
+      },
+      "changed_first_action_l2_error": {
+        "mean": 0.3109760582447052,
+        "p50": 0.2619512379169464,
+        "p95": 0.6115745902061462
+      },
+      "first_action_l2_error_delta": {
+        "mean": 0.008873903192579746,
+        "p50": 0.0020396485924720764,
+        "p95": 0.07640702277421951
+      },
+      "original_gripper_sign_error_rate": 0.1767578125,
+      "changed_gripper_sign_error_rate": 0.1865234375
+    },
+    "eval_goal_bank": {
+      "first_action_l2_change": {
+        "mean": 0.08320127427577972,
+        "p50": 0.05891885608434677,
+        "p95": 0.2065233737230301
+      },
+      "gripper_sign_flip_rate": 0.03125,
+      "gripper_abs_change": {
+        "mean": 0.01610342040657997,
+        "p50": 0.010236918926239014,
+        "p95": 0.04654393345117569
+      },
+      "nearest_cube_xyz_distance_m": {
+        "mean": 0.11954003572463989,
+        "p50": 0.101122185587883,
+        "p95": 0.2617039680480957
+      },
+      "goal_effector_xyz_gap_m": {
+        "mean": 0.4044726490974426,
+        "p50": 0.39124616980552673,
+        "p95": 0.6266739964485168
+      },
+      "original_goal_effector_to_cube_m": {
+        "mean": 0.046749986708164215,
+        "p50": 0.0048904092982411385,
+        "p95": 0.22803497314453125
+      },
+      "changed_goal_effector_to_cube_m": {
+        "mean": 0.4248007535934448,
+        "p50": 0.41506636142730713,
+        "p95": 0.637664794921875
+      },
+      "original_goal_contact_rate": 0.533203125,
+      "changed_goal_contact_rate": 0.0,
+      "original_first_action_l2_error": {
+        "mean": 0.30210214853286743,
+        "p50": 0.25288909673690796,
+        "p95": 0.5939962863922119
+      },
+      "changed_first_action_l2_error": {
+        "mean": 0.31844136118888855,
+        "p50": 0.266130268573761,
+        "p95": 0.6339750289916992
+      },
+      "first_action_l2_error_delta": {
+        "mean": 0.016339214518666267,
+        "p50": 0.0047211796045303345,
+        "p95": 0.10962329059839249
+      },
+      "original_gripper_sign_error_rate": 0.1767578125,
+      "changed_gripper_sign_error_rate": 0.1787109375
+    }
+  }
+}
