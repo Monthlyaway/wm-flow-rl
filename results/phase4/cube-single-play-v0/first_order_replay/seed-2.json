@@ -1,0 +1,51 @@
+{
+  "checkpoint": ".raw/phase4/first-order-checkpoints/P3-C-WM4-nogate-s2.pt",
+  "checkpoint_sha256": "0faa1de4c21216ac62e80effbe3878170bbf16b55d17a2c757358a95ee55bd4e",
+  "eval_order": [
+    "first_order",
+    "mac_rs"
+  ],
+  "eval_policy_seed": 600000,
+  "eval_sha256": "7687405728847e39eecc0513f0420ce7314c3af26aea734e90037464325ee829",
+  "final": {
+    "eval_env_steps": 3931,
+    "eval_episodes": 50,
+    "eval_wall_time_s": 5.479471126571298,
+    "mean_return": 0.94,
+    "peak_vram_gb": 0.019578368,
+    "std_return": 0.23748684174075838,
+    "success_rate": 0.94
+  },
+  "finished_unix_s": 1796372224.4315188,
+  "git_hash": "25373fa9a7ec6463154ea86ae057f33812ca505c",
+  "gpu_model": "NVIDIA GeForce RTX 4090 D",
+  "group": "B2",
+  "host": "4090-edge-04",
+  "mac_checkpoint": ".raw/phase4/B2/P4-C-MACRS16-s2.pt",
+  "mac_checkpoint_sha256": "dcc27080d7e4c175c2d21c4f764e3aece792093d463aa1452457697628bc5ab9",
+  "mac_num_candidates": 16,
+  "mac_run_id": "P4-C-MACRS16-s2",
+  "machine": {
+    "alias": "4090-edge-04",
+    "driver": "575.57.08",
+    "gpu": "NVIDIA GeForce RTX 4090 D",
+    "gpu_uuid": "GPU-7a963201-644b-a3c5-623f-6941d3da66d4",
+    "hostname": "4090gpu-edge-04"
+  },
+  "paired_mac": {
+    "eval_env_steps": 5101,
+    "eval_episodes": 50,
+    "eval_wall_time_s": 7.454823335632682,
+    "mean_return": 0.74,
+    "peak_vram_gb": 0.020986368,
+    "std_return": 0.4386342439892262,
+    "success_rate": 0.74
+  },
+  "phase": 4,
+  "seed": 2,
+  "source_git_hash": "ae41542",
+  "source_run_id": "P3-C-WM4-nogate-s2",
+  "started_unix_s": 1796372211.414153,
+  "status": "OK",
+  "task": "cube-single-play-v0"
+}

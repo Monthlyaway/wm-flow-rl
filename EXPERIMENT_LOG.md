@@ -2,7 +2,7 @@
 
 ## Phase 4 Summary Table
 
-17 core runs · 3 successful · 0 other recorded outcomes · 14 pending.
+17 core runs · 9 successful · 0 other recorded outcomes · 8 pending.
 
 All scores use the frozen 50-episode evaluator. Phase 4 uses H=4, batch size 256, ten Euler steps, full OGBench goal features and geometric relabeling.
 
@@ -37,41 +37,52 @@ The archived first-order scores use RTX 5090. The same-hardware checkpoint repla
 
 | Task | Arm | Final successes | Median eval seconds across recorded seeds |
 | --- | --- | --- | --- |
-| cube-single-play-v0 | MAC-RS-16, main B2 evaluation | — | — |
+| cube-single-play-v0 | MAC-RS-16, main B2 evaluation | 125/150 | 7.330 |
 | cube-single-play-v0 | First-order archived | 140/150 | 5.811 |
-| cube-single-play-v0 | First-order checkpoint replay | — | — |
-| cube-single-play-v0 | MAC-RS-16 checkpoint replay | — | — |
-| pointmaze-medium-navigate-v0 | MAC-RS-16, main B2 evaluation | — | — |
+| cube-single-play-v0 | First-order checkpoint replay | 140/150 | 5.979 |
+| cube-single-play-v0 | MAC-RS-16 checkpoint replay | 125/150 | 7.138 |
+| pointmaze-medium-navigate-v0 | MAC-RS-16, main B2 evaluation | 101/150 | 10.440 |
 | pointmaze-medium-navigate-v0 | First-order archived | 137/150 | 4.357 |
-| pointmaze-medium-navigate-v0 | First-order checkpoint replay | — | — |
-| pointmaze-medium-navigate-v0 | MAC-RS-16 checkpoint replay | — | — |
+| pointmaze-medium-navigate-v0 | First-order checkpoint replay | 137/150 | 4.200 |
+| pointmaze-medium-navigate-v0 | MAC-RS-16 checkpoint replay | 101/150 | 10.499 |
 
 | Task | Seed | Arm | Host | Final successes | Eval seconds | Env transitions | Eval ms per env transition |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| cube-single-play-v0 | 0 | MAC-RS-16, main B2 evaluation | 4090-edge-04 | Pending | — | — | — |
+| cube-single-play-v0 | 0 | MAC-RS-16, main B2 evaluation | 4090-edge-04 | [46/50](results/phase4/cube-single-play-v0/P4-C-MACRS16-s0.json) | 6.984 | 4282 | 1.631 |
 | cube-single-play-v0 | 0 | Direct-Chunk WM-QF3, gate off, archived | 5090-edge-11 | [46/50](results/phase3/cube-single-play-v0/P3-C-WM4-nogate-s0.json) | 5.811 | 4348 | 1.337 |
-| cube-single-play-v0 | 0 | First-order checkpoint replay | 4090-edge-04 | Pending | — | — | — |
-| cube-single-play-v0 | 0 | MAC-RS-16 checkpoint replay | 4090-edge-04 | Pending | — | — | — |
-| cube-single-play-v0 | 1 | MAC-RS-16, main B2 evaluation | 4090-edge-04 | Pending | — | — | — |
+| cube-single-play-v0 | 0 | First-order checkpoint replay | 4090-edge-04 | [46/50](results/phase4/cube-single-play-v0/first_order_replay/seed-0.json) | 5.979 | 4348 | 1.375 |
+| cube-single-play-v0 | 0 | MAC-RS-16 checkpoint replay | 4090-edge-04 | [46/50](results/phase4/cube-single-play-v0/first_order_replay/seed-0.json) | 6.947 | 4282 | 1.622 |
+| cube-single-play-v0 | 1 | MAC-RS-16, main B2 evaluation | 4090-edge-04 | [42/50](results/phase4/cube-single-play-v0/P4-C-MACRS16-s1.json) | 7.330 | 4619 | 1.587 |
 | cube-single-play-v0 | 1 | Direct-Chunk WM-QF3, gate off, archived | 5090-edge-11 | [47/50](results/phase3/cube-single-play-v0/P3-C-WM4-nogate-s1.json) | 6.231 | 4673 | 1.333 |
-| cube-single-play-v0 | 1 | First-order checkpoint replay | 4090-edge-04 | Pending | — | — | — |
-| cube-single-play-v0 | 1 | MAC-RS-16 checkpoint replay | 4090-edge-04 | Pending | — | — | — |
-| cube-single-play-v0 | 2 | MAC-RS-16, main B2 evaluation | 4090-edge-04 | Pending | — | — | — |
+| cube-single-play-v0 | 1 | First-order checkpoint replay | 4090-edge-04 | [47/50](results/phase4/cube-single-play-v0/first_order_replay/seed-1.json) | 6.022 | 4673 | 1.289 |
+| cube-single-play-v0 | 1 | MAC-RS-16 checkpoint replay | 4090-edge-04 | [42/50](results/phase4/cube-single-play-v0/first_order_replay/seed-1.json) | 7.138 | 4619 | 1.545 |
+| cube-single-play-v0 | 2 | MAC-RS-16, main B2 evaluation | 4090-edge-04 | [37/50](results/phase4/cube-single-play-v0/P4-C-MACRS16-s2.json) | 7.623 | 5101 | 1.494 |
 | cube-single-play-v0 | 2 | Direct-Chunk WM-QF3, gate off, archived | 5090-edge-11 | [47/50](results/phase3/cube-single-play-v0/P3-C-WM4-nogate-s2.json) | 5.575 | 3931 | 1.418 |
-| cube-single-play-v0 | 2 | First-order checkpoint replay | 4090-edge-04 | Pending | — | — | — |
-| cube-single-play-v0 | 2 | MAC-RS-16 checkpoint replay | 4090-edge-04 | Pending | — | — | — |
-| pointmaze-medium-navigate-v0 | 0 | MAC-RS-16, main B2 evaluation | 4090-edge-04 | Pending | — | — | — |
+| cube-single-play-v0 | 2 | First-order checkpoint replay | 4090-edge-04 | [47/50](results/phase4/cube-single-play-v0/first_order_replay/seed-2.json) | 5.479 | 3931 | 1.394 |
+| cube-single-play-v0 | 2 | MAC-RS-16 checkpoint replay | 4090-edge-04 | [37/50](results/phase4/cube-single-play-v0/first_order_replay/seed-2.json) | 7.455 | 5101 | 1.461 |
+| pointmaze-medium-navigate-v0 | 0 | MAC-RS-16, main B2 evaluation | 4090-edge-04 | [40/50](results/phase4/pointmaze-medium-navigate-v0/P4-PM-MACRS16-s0.json) | 10.355 | 17103 | 0.605 |
 | pointmaze-medium-navigate-v0 | 0 | Direct-Chunk WM-QF3, gate η = 0.5, archived | 5090-edge-11 | [42/50](results/phase2/C/P2-P-WM4-s0.json) | 5.086 | 26445 | 0.192 |
-| pointmaze-medium-navigate-v0 | 0 | First-order checkpoint replay | 4090-edge-04 | Pending | — | — | — |
-| pointmaze-medium-navigate-v0 | 0 | MAC-RS-16 checkpoint replay | 4090-edge-04 | Pending | — | — | — |
-| pointmaze-medium-navigate-v0 | 1 | MAC-RS-16, main B2 evaluation | 4090-edge-04 | Pending | — | — | — |
+| pointmaze-medium-navigate-v0 | 0 | First-order checkpoint replay | 4090-edge-04 | [42/50](results/phase4/pointmaze-medium-navigate-v0/first_order_replay/seed-0.json) | 4.943 | 26445 | 0.187 |
+| pointmaze-medium-navigate-v0 | 0 | MAC-RS-16 checkpoint replay | 4090-edge-04 | [40/50](results/phase4/pointmaze-medium-navigate-v0/first_order_replay/seed-0.json) | 10.138 | 17103 | 0.593 |
+| pointmaze-medium-navigate-v0 | 1 | MAC-RS-16, main B2 evaluation | 4090-edge-04 | [31/50](results/phase4/pointmaze-medium-navigate-v0/P4-PM-MACRS16-s1.json) | 10.537 | 24091 | 0.437 |
 | pointmaze-medium-navigate-v0 | 1 | Direct-Chunk WM-QF3, gate η = 0.5, archived | 5090-edge-11 | [49/50](results/phase2/C/P2-P-WM4-s1.json) | 3.653 | 17646 | 0.207 |
-| pointmaze-medium-navigate-v0 | 1 | First-order checkpoint replay | 4090-edge-04 | Pending | — | — | — |
-| pointmaze-medium-navigate-v0 | 1 | MAC-RS-16 checkpoint replay | 4090-edge-04 | Pending | — | — | — |
-| pointmaze-medium-navigate-v0 | 2 | MAC-RS-16, main B2 evaluation | 4090-edge-04 | Pending | — | — | — |
+| pointmaze-medium-navigate-v0 | 1 | First-order checkpoint replay | 4090-edge-04 | [49/50](results/phase4/pointmaze-medium-navigate-v0/first_order_replay/seed-1.json) | 3.514 | 17646 | 0.199 |
+| pointmaze-medium-navigate-v0 | 1 | MAC-RS-16 checkpoint replay | 4090-edge-04 | [31/50](results/phase4/pointmaze-medium-navigate-v0/first_order_replay/seed-1.json) | 10.499 | 24091 | 0.436 |
+| pointmaze-medium-navigate-v0 | 2 | MAC-RS-16, main B2 evaluation | 4090-edge-04 | [30/50](results/phase4/pointmaze-medium-navigate-v0/P4-PM-MACRS16-s2.json) | 10.440 | 24719 | 0.422 |
 | pointmaze-medium-navigate-v0 | 2 | Direct-Chunk WM-QF3, gate η = 0.5, archived | 5090-edge-11 | [46/50](results/phase2/C/P2-P-WM4-s2.json) | 4.357 | 18270 | 0.238 |
-| pointmaze-medium-navigate-v0 | 2 | First-order checkpoint replay | 4090-edge-04 | Pending | — | — | — |
-| pointmaze-medium-navigate-v0 | 2 | MAC-RS-16 checkpoint replay | 4090-edge-04 | Pending | — | — | — |
+| pointmaze-medium-navigate-v0 | 2 | First-order checkpoint replay | 4090-edge-04 | [46/50](results/phase4/pointmaze-medium-navigate-v0/first_order_replay/seed-2.json) | 4.200 | 18270 | 0.230 |
+| pointmaze-medium-navigate-v0 | 2 | MAC-RS-16 checkpoint replay | 4090-edge-04 | [30/50](results/phase4/pointmaze-medium-navigate-v0/first_order_replay/seed-2.json) | 10.501 | 24719 | 0.425 |
+
+Paired differences and ratios from the two checkpoint replays on RTX 4090 D
+
+| Task | Seed | MAC-RS success Δ | MAC-RS / first-order eval wall time | MAC-RS / first-order eval time per env transition |
+| --- | --- | --- | --- | --- |
+| cube-single-play-v0 | 0 | +0 | 1.162 | 1.180 |
+| cube-single-play-v0 | 1 | -5 | 1.185 | 1.199 |
+| cube-single-play-v0 | 2 | -10 | 1.361 | 1.048 |
+| pointmaze-medium-navigate-v0 | 0 | -2 | 2.051 | 3.171 |
+| pointmaze-medium-navigate-v0 | 1 | -18 | 2.987 | 2.188 |
+| pointmaze-medium-navigate-v0 | 2 | -16 | 2.500 | 1.848 |
 
 ### Same-host directional-gate ablation
 
@@ -102,17 +113,29 @@ The archived first-order scores use RTX 5090. The same-hardware checkpoint repla
 
 | Group | Task | Run | Status | Host | GPU | Git | Updates | Final | Best | Final eval seconds | Run wall seconds | Trace |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| B2 | cube-single-play-v0 | [P4-C-MACRS16-s0](results/phase4/cube-single-play-v0/P4-C-MACRS16-s0.json) | OK | 4090-edge-04 | NVIDIA GeForce RTX 4090 D | 25373fa | 150000 | 46/50 | 46/50 | 6.984 | 311.759 | [JSONL](results/phase4/cube-single-play-v0/P4-C-MACRS16-s0.jsonl) |
+| B2 | cube-single-play-v0 | [P4-C-MACRS16-s1](results/phase4/cube-single-play-v0/P4-C-MACRS16-s1.json) | OK | 4090-edge-04 | NVIDIA GeForce RTX 4090 D | 25373fa | 150000 | 42/50 | 42/50 | 7.330 | 312.121 | [JSONL](results/phase4/cube-single-play-v0/P4-C-MACRS16-s1.jsonl) |
+| B2 | cube-single-play-v0 | [P4-C-MACRS16-s2](results/phase4/cube-single-play-v0/P4-C-MACRS16-s2.json) | OK | 4090-edge-04 | NVIDIA GeForce RTX 4090 D | 25373fa | 150000 | 37/50 | 37/50 | 7.623 | 311.969 | [JSONL](results/phase4/cube-single-play-v0/P4-C-MACRS16-s2.jsonl) |
 | B1 | pointmaze-large-navigate-v0 | [P4-PL-WM4-nogate-s0](results/phase4/pointmaze-large-navigate-v0/P4-PL-WM4-nogate-s0.json) | OK | 4090-edge-04 | NVIDIA GeForce RTX 4090 D | 25373fa | 150000 | 37/50 | 38/50 | 5.590 | 456.121 | [JSONL](results/phase4/pointmaze-large-navigate-v0/P4-PL-WM4-nogate-s0.jsonl) |
 | B1 | pointmaze-large-navigate-v0 | [P4-PL-WM4-nogate-s1](results/phase4/pointmaze-large-navigate-v0/P4-PL-WM4-nogate-s1.json) | OK | 4090-edge-04 | NVIDIA GeForce RTX 4090 D | 25373fa | 150000 | 32/50 | 32/50 | 5.549 | 456.695 | [JSONL](results/phase4/pointmaze-large-navigate-v0/P4-PL-WM4-nogate-s1.jsonl) |
 | B1 | pointmaze-large-navigate-v0 | [P4-PL-WM4-nogate-s2](results/phase4/pointmaze-large-navigate-v0/P4-PL-WM4-nogate-s2.json) | OK | 4090-edge-04 | NVIDIA GeForce RTX 4090 D | 25373fa | 150000 | 37/50 | 37/50 | 5.446 | 456.641 | [JSONL](results/phase4/pointmaze-large-navigate-v0/P4-PL-WM4-nogate-s2.jsonl) |
+| B2 | pointmaze-medium-navigate-v0 | [P4-PM-MACRS16-s0](results/phase4/pointmaze-medium-navigate-v0/P4-PM-MACRS16-s0.json) | OK | 4090-edge-04 | NVIDIA GeForce RTX 4090 D | 25373fa | 150000 | 40/50 | 40/50 | 10.355 | 309.788 | [JSONL](results/phase4/pointmaze-medium-navigate-v0/P4-PM-MACRS16-s0.jsonl) |
+| B2 | pointmaze-medium-navigate-v0 | [P4-PM-MACRS16-s1](results/phase4/pointmaze-medium-navigate-v0/P4-PM-MACRS16-s1.json) | OK | 4090-edge-04 | NVIDIA GeForce RTX 4090 D | 25373fa | 150000 | 31/50 | 31/50 | 10.537 | 309.749 | [JSONL](results/phase4/pointmaze-medium-navigate-v0/P4-PM-MACRS16-s1.jsonl) |
+| B2 | pointmaze-medium-navigate-v0 | [P4-PM-MACRS16-s2](results/phase4/pointmaze-medium-navigate-v0/P4-PM-MACRS16-s2.json) | OK | 4090-edge-04 | NVIDIA GeForce RTX 4090 D | 25373fa | 150000 | 30/50 | 30/50 | 10.440 | 309.637 | [JSONL](results/phase4/pointmaze-medium-navigate-v0/P4-PM-MACRS16-s2.jsonl) |
 
 #### World-model diagnostics at the last recorded update
 
 | Run | Update | Raw H-step MSE | Standardized H-step MSE | Reward MSE | Ensemble cosine p50 | Directional keep | Effective WM/CFM |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| [P4-C-MACRS16-s0](results/phase4/cube-single-play-v0/P4-C-MACRS16-s0.json) | 150000 | 0.00019468 | — | 8.4645e-05 | 0.85332 | 1 | 0 |
+| [P4-C-MACRS16-s1](results/phase4/cube-single-play-v0/P4-C-MACRS16-s1.json) | 150000 | 0.00021706 | — | 4.905e-05 | 0.88965 | 1 | 0 |
+| [P4-C-MACRS16-s2](results/phase4/cube-single-play-v0/P4-C-MACRS16-s2.json) | 150000 | 0.00021225 | — | 0.0001425 | 0.95232 | 1 | 0 |
 | [P4-PL-WM4-nogate-s0](results/phase4/pointmaze-large-navigate-v0/P4-PL-WM4-nogate-s0.json) | 150000 | 7.7145e-05 | — | 0.00023215 | 0.99926 | 1 | 0.094949 |
 | [P4-PL-WM4-nogate-s1](results/phase4/pointmaze-large-navigate-v0/P4-PL-WM4-nogate-s1.json) | 150000 | 2.12e-05 | — | 0.010801 | 0.99877 | 1 | 0.0843 |
 | [P4-PL-WM4-nogate-s2](results/phase4/pointmaze-large-navigate-v0/P4-PL-WM4-nogate-s2.json) | 150000 | 2.9003e-05 | — | 0.00089849 | 0.99847 | 1 | 0.25019 |
+| [P4-PM-MACRS16-s0](results/phase4/pointmaze-medium-navigate-v0/P4-PM-MACRS16-s0.json) | 150000 | 2.7501e-05 | — | 0.00028807 | 0.99875 | 1 | 0 |
+| [P4-PM-MACRS16-s1](results/phase4/pointmaze-medium-navigate-v0/P4-PM-MACRS16-s1.json) | 150000 | 3.3644e-05 | — | 3.0247e-05 | 0.99928 | 1 | 0 |
+| [P4-PM-MACRS16-s2](results/phase4/pointmaze-medium-navigate-v0/P4-PM-MACRS16-s2.json) | 150000 | 9.5375e-05 | — | 0.0013706 | 0.99925 | 1 | 0 |
 
 ## Phase 3 Summary Table
 
