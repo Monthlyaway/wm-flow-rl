@@ -1,0 +1,10 @@
+{
+  "task": "cube-double-play-v0",
+  "machine": "5090-edge-11",
+  "files": [],
+  "deadline_s": 900,
+  "source": "official OGBench release",
+  "status": "skipped",
+  "reason": "15-minute deadline elapsed. Last error: Command '['curl', '--fail', '--silent', '--location', '--connect-timeout', '10', '--max-time', '2.524025292135775', '--output', '/Users/agiuser/Documents/Codex/2026-12-03/zai/work/p3-ops/datasets/cube-double-play-v0.ranges/209715200.tmp', '--dump-header', '/Users/agiuser/Documents/Codex/2026-12-03/zai/work/p3-ops/datasets/cube-double-play-v0.ranges/209715200.headers', '--range', '211386559-211812351', 'https://rail.eecs.berkeley.edu/datasets/ogbench/cube-double-play-v0.npz?codex-phase3=211386559-211812351-13']' timed out after 2.52400854206644 seconds",
+  "wall_time_s": 900.0097874170169
+}

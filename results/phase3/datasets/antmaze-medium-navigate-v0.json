@@ -1,0 +1,23 @@
+{
+  "task": "antmaze-medium-navigate-v0",
+  "machine": "5090-edge-11",
+  "files": [
+    {
+      "filename": "antmaze-medium-navigate-v0.npz",
+      "url": "https://rail.eecs.berkeley.edu/datasets/ogbench/antmaze-medium-navigate-v0.npz",
+      "bytes": 243203590,
+      "sha256": "d9e72e4380443cbbcdee4e02863a1d869b670d9b1686915345fc8bc78349662e"
+    },
+    {
+      "filename": "antmaze-medium-navigate-v0-val.npz",
+      "url": "https://rail.eecs.berkeley.edu/datasets/ogbench/antmaze-medium-navigate-v0-val.npz",
+      "bytes": 24347849,
+      "sha256": "9864ec00fe9e4afb05a012877f40b87931eb7fc21ae6e4ab4fe7dcdcc0a3490a"
+    }
+  ],
+  "deadline_s": 900,
+  "source": "official OGBench release",
+  "status": "skipped",
+  "reason": "15-minute deadline elapsed. Last error: Command '['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=10', '5090-edge-11', 'cd ~/wm-flow-rl && env CUDA_VISIBLE_DEVICES= MUJOCO_GL=egl OMP_NUM_THREADS=1 .venv/bin/python -c \\'import runpy; runpy.run_path(\".raw/phase3/check_dataset.py\", run_name=\"__main__\")\\' .raw/phase3/antmaze-medium-navigate-v0.json']' timed out after 1.5824888329952955 seconds",
+  "wall_time_s": 900.0076748749707
+}

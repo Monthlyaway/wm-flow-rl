@@ -2,7 +2,7 @@
 
 ## Phase 3 Summary Table
 
-Of 22 core runs, 14 have an OK result, 0 failed, 0 were skipped and 8 are pending.
+Of 22 core runs, 14 have an OK result, 0 failed, 6 were skipped and 2 are pending.
 Counts use the final 150,000-update checkpoint with 50 frozen evaluation episodes per seed.
 Phase 3 uses official OGBench splits, full goal features, geometric relabeling, batch size 256 and ten Euler steps.
 
@@ -43,16 +43,16 @@ The PointMaze Medium gate comparison pairs seeds across hosts. The ungated B1 ar
 | Task | Group | Host | FQL | Clipped QF3 | Direct-Chunk WM-QF3, gate η = 0.5 |
 | --- | --- | --- | --- | --- | --- |
 | pointmaze-large-navigate-v0 | B2 | 4090-edge-04 | [39/50](results/phase3/pointmaze-large-navigate-v0/P3-PL-FQL4-s0.json) | [32/50](results/phase3/pointmaze-large-navigate-v0/P3-PL-QF34-s0.json) | [35/50](results/phase3/pointmaze-large-navigate-v0/P3-PL-WM4-s0.json) |
-| antmaze-medium-navigate-v0 | A2 | 5090-edge-11 | Pending | Pending | Pending |
-| cube-double-play-v0 | A2 | 5090-edge-11 | Pending | Pending | Pending |
+| antmaze-medium-navigate-v0 | A2 | 5090-edge-11 | Skipped | Skipped | Skipped |
+| cube-double-play-v0 | A2 | 5090-edge-11 | Skipped | Skipped | Skipped |
 
 #### Official archive preparation
 
 | Task | Status | Seconds | Detail |
 | --- | --- | --- | --- |
 | pointmaze-large-navigate-v0 | [Ready](results/phase3/datasets/pointmaze-large-navigate-v0.json) | 301.9 | Official archives verified on the Mac and 4090-edge-04. CPU loader and frozen evaluator passed. |
-| antmaze-medium-navigate-v0 | Pending | — | — |
-| cube-double-play-v0 | Pending | — | — |
+| antmaze-medium-navigate-v0 | [Skipped](results/phase3/datasets/antmaze-medium-navigate-v0.json) | 900.0 | 15-minute deadline elapsed. Last error: Command '['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=10', '5090-edge-11', 'cd ~/wm-flow-rl && env CUDA_VISIBLE_DEVICES= MUJOCO_GL=egl OMP_NUM_THREADS=1 .venv/bin/python -c \'import runpy; runpy.run_path(".raw/phase3/check_dataset.py", run_name="__main__")\' .raw/phase3/antmaze-medium-navigate-v0.json']' timed out after 1.5824888329952955 seconds |
+| cube-double-play-v0 | [Skipped](results/phase3/datasets/cube-double-play-v0.json) | 900.0 | 15-minute deadline elapsed. Last error: Command '['curl', '--fail', '--silent', '--location', '--connect-timeout', '10', '--max-time', '2.524025292135775', '--output', '/Users/agiuser/Documents/Codex/2026-12-03/zai/work/p3-ops/datasets/cube-double-play-v0.ranges/209715200.tmp', '--dump-header', '/Users/agiuser/Documents/Codex/2026-12-03/zai/work/p3-ops/datasets/cube-double-play-v0.ranges/209715200.headers', '--range', '211386559-211812351', 'https://rail.eecs.berkeley.edu/datasets/ogbench/cube-double-play-v0.npz?codex-phase3=211386559-211812351-13']' timed out after 2.52400854206644 seconds |
 
 #### Optional queue expansions
 
