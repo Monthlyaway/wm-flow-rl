@@ -1,0 +1,3 @@
+{"method": "wm_qf3", "horizon": 4, "eta": null, "updates": 14, "max_loss_delta": 0.0}
+{"method": "wm_qf3", "horizon": 4, "eta": 0.5, "updates": 14, "max_loss_delta": 0.0}
+{"method": "wm_qf3", "horizon": 8, "eta": 0.5, "updates": 14, "max_loss_delta": 0.0}
