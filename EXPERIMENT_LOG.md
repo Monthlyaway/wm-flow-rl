@@ -2,7 +2,7 @@
 
 ## Phase 3 Summary Table
 
-Of 22 core runs, 6 have an OK result, 0 failed, 0 were skipped and 16 are pending.
+Of 22 core runs, 14 have an OK result, 0 failed, 0 were skipped and 8 are pending.
 Counts use the final 150,000-update checkpoint with 50 frozen evaluation episodes per seed.
 Phase 3 uses official OGBench splits, full goal features, geometric relabeling, batch size 256 and ten Euler steps.
 
@@ -11,9 +11,15 @@ Phase 3 uses official OGBench splits, full goal features, geometric relabeling, 
 | Method | Host | Seed 0 | Seed 1 | Seed 2 | Final successes |
 | --- | --- | --- | --- | --- | --- |
 | FQL | 5090-edge-11 | [30/50](results/offline/cube-single-play-v0/E01-chunk-s0.json) (Phase 1) | [37/50](results/offline/cube-single-play-v0/E01-chunk-s1.json) (Phase 1) | [35/50](results/offline/cube-single-play-v0/E01-chunk-s2.json) (Phase 1) | 102/150 |
-| Clipped QF3 | 5090-edge-11 | [38/50](results/phase2/A/A-QF3-4-s0.json) (Phase 2) | Pending | Pending | 38/50 |
-| Direct-Chunk WM-QF3, gate off | 5090-edge-11 | Pending | Pending | Pending | — |
-| Direct-Chunk WM-QF3, gate η = 0.5 | 5090-edge-11 | Pending | Pending | Pending | — |
+| Clipped QF3 | 5090-edge-11 | [38/50](results/phase2/A/A-QF3-4-s0.json) (Phase 2) | [41/50](results/phase3/cube-single-play-v0/P3-C-QF34-s1.json) | [44/50](results/phase3/cube-single-play-v0/P3-C-QF34-s2.json) | 123/150 |
+| Direct-Chunk WM-QF3, gate off | 5090-edge-11 | [46/50](results/phase3/cube-single-play-v0/P3-C-WM4-nogate-s0.json) | [47/50](results/phase3/cube-single-play-v0/P3-C-WM4-nogate-s1.json) | [47/50](results/phase3/cube-single-play-v0/P3-C-WM4-nogate-s2.json) | 140/150 |
+| Direct-Chunk WM-QF3, gate η = 0.5 | 5090-edge-11 | [46/50](results/phase3/cube-single-play-v0/P3-C-WM4-gate-s0.json) | [43/50](results/phase3/cube-single-play-v0/P3-C-WM4-gate-s1.json) | [45/50](results/phase3/cube-single-play-v0/P3-C-WM4-gate-s2.json) | 134/150 |
+
+| Method | Comparator | Seed 0 Δ | Seed 1 Δ | Seed 2 Δ | Paired total Δ |
+| --- | --- | --- | --- | --- | --- |
+| Direct-Chunk WM-QF3, gate η = 0.5 | Direct-Chunk WM-QF3, gate off | +0 | -4 | -2 | -6/150 |
+| Direct-Chunk WM-QF3, gate η = 0.5 | Clipped QF3 | +8 | +2 | +1 | +11/150 |
+| Direct-Chunk WM-QF3, gate η = 0.5 | FQL | +16 | +6 | +10 | +32/150 |
 
 ### `pointmaze-medium-navigate-v0` official-protocol comparison, H=4
 
@@ -77,6 +83,14 @@ Superseded attempts are archived as nonformal runs and excluded from summary tot
 | Phase 1 | cube-single-play-v0 | [E01-chunk-s1](results/offline/cube-single-play-v0/E01-chunk-s1.json) (Phase 1) | OK | 5090-edge-11 | NVIDIA GeForce RTX 5090 | 754e830 | 150000 | 37/50 | 37/50 | 345.615 | 0.039642 | [JSONL](results/offline/cube-single-play-v0/E01-chunk-s1.jsonl) |
 | Phase 1 | cube-single-play-v0 | [E01-chunk-s2](results/offline/cube-single-play-v0/E01-chunk-s2.json) (Phase 1) | OK | 5090-edge-11 | NVIDIA GeForce RTX 5090 | 152b5a6 | 150000 | 35/50 | 35/50 | 348.674 | 0.039642 | [JSONL](results/offline/cube-single-play-v0/E01-chunk-s2.jsonl) |
 | Phase 2 | cube-single-play-v0 | [A-QF3-4-s0](results/phase2/A/A-QF3-4-s0.json) (Phase 2) | OK | 5090-edge-11 | NVIDIA GeForce RTX 5090 | 8050bc6 | 150000 | 38/50 | 45/50 | 315.460 | 0.036199 | [JSONL](results/phase2/A/A-QF3-4-s0.jsonl) |
+| A1 | cube-single-play-v0 | [P3-C-QF34-s1](results/phase3/cube-single-play-v0/P3-C-QF34-s1.json) | OK | 5090-edge-11 | NVIDIA GeForce RTX 5090 | ae41542 | 150000 | 41/50 | 42/50 | 316.420 | 0.036199 | [JSONL](results/phase3/cube-single-play-v0/P3-C-QF34-s1.jsonl) |
+| A1 | cube-single-play-v0 | [P3-C-QF34-s2](results/phase3/cube-single-play-v0/P3-C-QF34-s2.json) | OK | 5090-edge-11 | NVIDIA GeForce RTX 5090 | ae41542 | 150000 | 44/50 | 47/50 | 315.291 | 0.036199 | [JSONL](results/phase3/cube-single-play-v0/P3-C-QF34-s2.jsonl) |
+| A1 | cube-single-play-v0 | [P3-C-WM4-nogate-s0](results/phase3/cube-single-play-v0/P3-C-WM4-nogate-s0.json) | OK | 5090-edge-11 | NVIDIA GeForce RTX 5090 | ae41542 | 150000 | 46/50 | 47/50 | 480.000 | 0.070129 | [JSONL](results/phase3/cube-single-play-v0/P3-C-WM4-nogate-s0.jsonl) |
+| A1 | cube-single-play-v0 | [P3-C-WM4-nogate-s1](results/phase3/cube-single-play-v0/P3-C-WM4-nogate-s1.json) | OK | 5090-edge-11 | NVIDIA GeForce RTX 5090 | ae41542 | 150000 | 47/50 | 47/50 | 480.483 | 0.070129 | [JSONL](results/phase3/cube-single-play-v0/P3-C-WM4-nogate-s1.jsonl) |
+| A1 | cube-single-play-v0 | [P3-C-WM4-nogate-s2](results/phase3/cube-single-play-v0/P3-C-WM4-nogate-s2.json) | OK | 5090-edge-11 | NVIDIA GeForce RTX 5090 | ae41542 | 150000 | 47/50 | 49/50 | 479.138 | 0.070129 | [JSONL](results/phase3/cube-single-play-v0/P3-C-WM4-nogate-s2.jsonl) |
+| A1 | cube-single-play-v0 | [P3-C-WM4-gate-s0](results/phase3/cube-single-play-v0/P3-C-WM4-gate-s0.json) | OK | 5090-edge-11 | NVIDIA GeForce RTX 5090 | ae41542 | 150000 | 46/50 | 46/50 | 480.918 | 0.070129 | [JSONL](results/phase3/cube-single-play-v0/P3-C-WM4-gate-s0.jsonl) |
+| A1 | cube-single-play-v0 | [P3-C-WM4-gate-s1](results/phase3/cube-single-play-v0/P3-C-WM4-gate-s1.json) | OK | 5090-edge-11 | NVIDIA GeForce RTX 5090 | ae41542 | 150000 | 43/50 | 45/50 | 481.294 | 0.070129 | [JSONL](results/phase3/cube-single-play-v0/P3-C-WM4-gate-s1.jsonl) |
+| A1 | cube-single-play-v0 | [P3-C-WM4-gate-s2](results/phase3/cube-single-play-v0/P3-C-WM4-gate-s2.json) | OK | 5090-edge-11 | NVIDIA GeForce RTX 5090 | ae41542 | 150000 | 45/50 | 47/50 | 478.473 | 0.070129 | [JSONL](results/phase3/cube-single-play-v0/P3-C-WM4-gate-s2.jsonl) |
 | Phase 2 | pointmaze-medium-navigate-v0 | [P2-P-FQL4-s0](results/phase2/C/P2-P-FQL4-s0.json) (Phase 2) | OK | 5090-edge-11 | NVIDIA GeForce RTX 5090 | 1591f38 | 150000 | 40/50 | 44/50 | 306.375 | 0.037202 | [JSONL](results/phase2/C/P2-P-FQL4-s0.jsonl) |
 | Phase 2 | pointmaze-medium-navigate-v0 | [P2-P-FQL4-s1](results/phase2/C/P2-P-FQL4-s1.json) (Phase 2) | OK | 5090-edge-11 | NVIDIA GeForce RTX 5090 | 72c9a70 | 150000 | 45/50 | 45/50 | 306.314 | 0.037202 | [JSONL](results/phase2/C/P2-P-FQL4-s1.jsonl) |
 | Phase 2 | pointmaze-medium-navigate-v0 | [P2-P-FQL4-s2](results/phase2/C/P2-P-FQL4-s2.json) (Phase 2) | OK | 5090-edge-11 | NVIDIA GeForce RTX 5090 | 7a316e3 | 150000 | 40/50 | 40/50 | 307.611 | 0.037202 | [JSONL](results/phase2/C/P2-P-FQL4-s2.jsonl) |
@@ -98,6 +112,12 @@ Superseded attempts are archived as nonformal runs and excluded from summary tot
 
 | Run | Last diagnostic update | State MSE H-step | Reward MSE H-step | Ensemble cosine p50 | Direction keep | Effective WM/CFM | WM–critic cosine |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| [P3-C-WM4-nogate-s0](results/phase3/cube-single-play-v0/P3-C-WM4-nogate-s0.json) | 150000 | 0.00019305 | 3.5584e-05 | 0.94067 | 1 | 1.684 | 0.26035 |
+| [P3-C-WM4-nogate-s1](results/phase3/cube-single-play-v0/P3-C-WM4-nogate-s1.json) | 150000 | 0.00021853 | 8.3244e-05 | 0.95345 | 1 | 0.61859 | 0.30698 |
+| [P3-C-WM4-nogate-s2](results/phase3/cube-single-play-v0/P3-C-WM4-nogate-s2.json) | 150000 | 0.0002244 | 0.00017654 | 0.94518 | 1 | 0.63656 | 0.36644 |
+| [P3-C-WM4-gate-s0](results/phase3/cube-single-play-v0/P3-C-WM4-gate-s0.json) | 150000 | 0.00019305 | 3.5584e-05 | 0.94586 | 0.875 | 0.70426 | 0.40088 |
+| [P3-C-WM4-gate-s1](results/phase3/cube-single-play-v0/P3-C-WM4-gate-s1.json) | 150000 | 0.00021853 | 8.3244e-05 | 0.95098 | 0.90625 | 0.6034 | 0.38658 |
+| [P3-C-WM4-gate-s2](results/phase3/cube-single-play-v0/P3-C-WM4-gate-s2.json) | 150000 | 0.0002244 | 0.00017654 | 0.95315 | 0.92188 | 0.57243 | 0.41059 |
 | [P3-PM-WM4-nogate-s0](results/phase3/pointmaze-medium-navigate-v0/P3-PM-WM4-nogate-s0.json) | 150000 | 4.6571e-05 | 0.00034921 | 0.99922 | 1 | 1.3867 | 0.95908 |
 | [P3-PM-WM4-nogate-s1](results/phase3/pointmaze-medium-navigate-v0/P3-PM-WM4-nogate-s1.json) | 150000 | 2.5898e-05 | 5.2753e-06 | 0.99927 | 1 | 0.10447 | 0.83292 |
 | [P3-PM-WM4-nogate-s2](results/phase3/pointmaze-medium-navigate-v0/P3-PM-WM4-nogate-s2.json) | 150000 | 6.7228e-05 | 0.0010768 | 0.99882 | 1 | 1.0851 | 0.96341 |
