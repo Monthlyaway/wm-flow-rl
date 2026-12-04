@@ -8,7 +8,7 @@ Each checkpoint uses the frozen 50-episode evaluation. Phase 1 Section 5 is hist
 
 ### PointMaze matched-horizon verification
 
-5 / 20 new Stage C runs verified.
+6 / 20 new Stage C runs verified.
 
 | Configuration | H | Seed 0 | Seed 1 | Seed 2 | Final total | 25k total |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -17,7 +17,7 @@ Each checkpoint uses the frozen 50-episode evaluation. Phase 1 Section 5 is hist
 | Direct WM-QF3 | 4 | 42/50 | — | — | 42/50 | 33/50 |
 | FQL | 8 | 29/50 | — | — | 29/50 | 34/50 |
 | Velocity-clipped QF3 | 8 | 37/50 | — | — | 37/50 | 43/50 |
-| Direct WM-QF3 | 8 | — | — | — | — | — |
+| Direct WM-QF3 | 8 | 32/50 | — | — | 32/50 | 32/50 |
 | Original autoregressive E08 | 8 | 42/50 (Phase 1) | — | — | 42/50 | 35/50 |
 
 Counts are successful episodes in the corresponding frozen evaluations.
@@ -28,9 +28,9 @@ Counts are successful episodes in the corresponding frozen evaluations.
 | --- | --- | --- | --- | --- | --- |
 | 4 | FQL | +2 | — | — | +2/50 |
 | 4 | Velocity-clipped QF3 | -4 | — | — | -4/50 |
-| 8 | FQL | — | — | — | — |
-| 8 | Velocity-clipped QF3 | — | — | — | — |
-| 8 | Original autoregressive E08 | — | — | — | — |
+| 8 | FQL | +3 | — | — | +3/50 |
+| 8 | Velocity-clipped QF3 | -5 | — | — | -5/50 |
+| 8 | Original autoregressive E08 | -10 | — | — | -10/50 |
 
 Stage C horizon-matched comparisons are descriptive. The legacy E08 comparison also changes the model and policy-gradient scheme.
 
@@ -51,6 +51,7 @@ Stage C horizon-matched comparisons are descriptive. The legacy E08 comparison a
 | C | [P2-P-QF34-s0](results/phase2/C/P2-P-QF34-s0.json) | pointmaze-medium-navigate-v0 | 4 | 0 | full | geometric | 150000 | 0.92 | 0.92 | 298.2918196909595 | 0.034450432 | 7d79e88 | OK |
 | C | [P2-P-QF38-s0](results/phase2/C/P2-P-QF38-s0.json) | pointmaze-medium-navigate-v0 | 8 | 0 | full | geometric | 150000 | 0.74 | 0.86 | 301.54927159799263 | 0.034664448 | 3333466 | OK |
 | C | [P2-P-WM4-s0](results/phase2/C/P2-P-WM4-s0.json) | pointmaze-medium-navigate-v0 | 4 | 0 | full | geometric | 150000 | 0.84 | 1.0 | 448.391855996917 | 0.066710528 | 72733e7 | OK |
+| C | [P2-P-WM8-s0](results/phase2/C/P2-P-WM8-s0.json) | pointmaze-medium-navigate-v0 | 8 | 0 | full | geometric | 150000 | 0.64 | 0.9 | 459.3233742809389 | 0.067113984 | bbab663 | OK |
 
 ### Phase 2 checkpoints and diagnostics
 
@@ -67,6 +68,7 @@ Stage C horizon-matched comparisons are descriptive. The legacy E08 comparison a
 - [P2-P-QF34-s0](results/phase2/C/P2-P-QF34-s0.json) 25000 → 0.6, 50000 → 0.8, 75000 → 0.7, 100000 → 0.66, 125000 → 0.86, 150000 → 0.92.
 - [P2-P-QF38-s0](results/phase2/C/P2-P-QF38-s0.json) 25000 → 0.86, 50000 → 0.76, 75000 → 0.68, 100000 → 0.66, 125000 → 0.7, 150000 → 0.74.
 - [P2-P-WM4-s0](results/phase2/C/P2-P-WM4-s0.json) 25000 → 0.66, 50000 → 0.9, 75000 → 1.0, 100000 → 1.0, 125000 → 0.94, 150000 → 0.84.
+- [P2-P-WM8-s0](results/phase2/C/P2-P-WM8-s0.json) 25000 → 0.64, 50000 → 0.62, 75000 → 0.76, 100000 → 0.74, 125000 → 0.9, 150000 → 0.64.
 - [cfm-action-sensitivity](results/phase2/analysis/cfm-action-sensitivity.json)
 - [cfm-goal-counterfactual](results/phase2/analysis/cfm-goal-counterfactual.json)
 - [cfm-ode-and-execution](results/phase2/analysis/cfm-ode-and-execution.json)
@@ -128,6 +130,7 @@ Stage C horizon-matched comparisons are descriptive. The legacy E08 comparison a
 | [P2-C2-s0](results/phase2/B/P2-C2-s0.json) | 150000 | — | 0.00043240623199380934 | 3.0961793527239934e-05 | 0.02315540425479412 / 1.4948203563690186 / 3.5695056915283203 | 0.932812511920929 | 0.8354988098144531 | 0.875 | 0.5790291428565979 | 0.41190874576568604 | 0.8238174915313721 | 0.4365123212337494 |
 | [P2-C3-s0](results/phase2/B/P2-C3-s0.json) | 150000 | — | 0.00038895796751603484 | 0.004014670383185148 | 0.04789874330163002 / 2.2683534622192383 / 7.070950508117676 | 0.905468761920929 | 0.8777495622634888 | 0.8125 | 0.6026832461357117 | 1.5490729808807373 | 3.0981459617614746 | 0.2394028902053833 |
 | [P2-P-WM4-s0](results/phase2/C/P2-P-WM4-s0.json) | 150000 | — | 4.657144017983228e-05 | 0.0003492137184366584 | 0.024008050560951233 / 0.05178004875779152 / 2.600665330886841 | 0.751953125 | 0.999183177947998 | 0.984375 | 0.9770705103874207 | 0.46045130491256714 | 0.9209026098251343 | 0.906851589679718 |
+| [P2-P-WM8-s0](results/phase2/C/P2-P-WM8-s0.json) | 150000 | — | 5.6391003454336897e-05 | 0.0004300803120713681 | 0.028306175023317337 / 0.09576679766178131 / 2.642561674118042 | 0.748046875 | 0.9989862442016602 | 0.984375 | 0.977934718132019 | 1.5039724111557007 | 3.0079448223114014 | 0.9053605794906616 |
 
 #### Paired simulator perturbations
 
