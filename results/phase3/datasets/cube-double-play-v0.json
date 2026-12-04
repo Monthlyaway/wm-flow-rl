@@ -1,10 +1,48 @@
 {
   "task": "cube-double-play-v0",
   "machine": "5090-edge-11",
-  "files": [],
+  "files": [
+    {
+      "filename": "cube-double-play-v0.npz",
+      "url": "https://rail.eecs.berkeley.edu/datasets/ogbench/cube-double-play-v0.npz",
+      "bytes": 297435656,
+      "sha256": "a73d1a33d029cedb8bc170ef94791ec585fa2d9450096f4f2a02b8cfbcf608c9"
+    },
+    {
+      "filename": "cube-double-play-v0-val.npz",
+      "url": "https://rail.eecs.berkeley.edu/datasets/ogbench/cube-double-play-v0-val.npz",
+      "bytes": 29726524,
+      "sha256": "b1fcdf4bd40750351a58d0d491d6be198366ce898f0c6a2e4cb5db331966013e"
+    }
+  ],
   "deadline_s": 900,
   "source": "official OGBench release",
-  "status": "skipped",
-  "reason": "15-minute deadline elapsed. Last error: Command '['curl', '--fail', '--silent', '--location', '--connect-timeout', '10', '--max-time', '2.524025292135775', '--output', '/Users/agiuser/Documents/Codex/2026-12-03/zai/work/p3-ops/datasets/cube-double-play-v0.ranges/209715200.tmp', '--dump-header', '/Users/agiuser/Documents/Codex/2026-12-03/zai/work/p3-ops/datasets/cube-double-play-v0.ranges/209715200.headers', '--range', '211386559-211812351', 'https://rail.eecs.berkeley.edu/datasets/ogbench/cube-double-play-v0.npz?codex-phase3=211386559-211812351-13']' timed out after 2.52400854206644 seconds",
-  "wall_time_s": 900.0097874170169
+  "status": "ready",
+  "reason": "User authorized completion after the initial 15-minute limit. Resumed only missing official ranges; archive, loader and frozen evaluator checks passed.",
+  "preflight": {
+    "observation_dim": 74,
+    "action_dim": 5,
+    "task_count": 5,
+    "goal_radius": 0.04,
+    "training_transitions": 1000000,
+    "validation_transitions": 100000,
+    "training_trajectories": 1000,
+    "validation_trajectories": 100,
+    "frozen_evaluator_cpu_smoke": {
+      "mean_return": 0.0,
+      "std_return": 0.0,
+      "success_rate": 0.0,
+      "eval_wall_time_s": 16.75767496903427,
+      "peak_vram_gb": null,
+      "eval_episodes": 50,
+      "eval_env_steps": 25000
+    }
+  },
+  "wall_time_s": 1024.5504782081116,
+  "authorized_resume": {
+    "initial_deadline_s": 900,
+    "initial_elapsed_s": 900.0097874170169,
+    "resume_elapsed_s": 124.54069079109468,
+    "initial_manifest_commit": "b1e53d8"
+  }
 }

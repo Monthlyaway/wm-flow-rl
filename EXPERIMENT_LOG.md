@@ -2,7 +2,7 @@
 
 ## Phase 3 Summary Table
 
-Of 22 core runs, 16 have an OK result, 0 failed, 6 were skipped and 0 are pending.
+Of 22 core runs, 22 have an OK result, 0 failed, 0 were skipped and 0 are pending.
 Counts use the final 150,000-update checkpoint with 50 frozen evaluation episodes per seed.
 Phase 3 uses official OGBench splits, full goal features, geometric relabeling, batch size 256 and ten Euler steps.
 
@@ -43,16 +43,16 @@ The PointMaze Medium gate comparison pairs seeds across hosts. The ungated B1 ar
 | Task | Group | Host | FQL | Clipped QF3 | Direct-Chunk WM-QF3, gate η = 0.5 |
 | --- | --- | --- | --- | --- | --- |
 | pointmaze-large-navigate-v0 | B2 | 4090-edge-04 | [39/50](results/phase3/pointmaze-large-navigate-v0/P3-PL-FQL4-s0.json) | [32/50](results/phase3/pointmaze-large-navigate-v0/P3-PL-QF34-s0.json) | [35/50](results/phase3/pointmaze-large-navigate-v0/P3-PL-WM4-s0.json) |
-| antmaze-medium-navigate-v0 | A2 | 5090-edge-11 | Skipped | Skipped | Skipped |
-| cube-double-play-v0 | A2 | 5090-edge-11 | Skipped | Skipped | Skipped |
+| antmaze-medium-navigate-v0 | A2 | 5090-edge-11 | [7/50](results/phase3/antmaze-medium-navigate-v0/P3-AM-FQL4-s0.json) | [7/50](results/phase3/antmaze-medium-navigate-v0/P3-AM-QF34-s0.json) | [7/50](results/phase3/antmaze-medium-navigate-v0/P3-AM-WM4-s0.json) |
+| cube-double-play-v0 | A2 | 5090-edge-11 | [2/50](results/phase3/cube-double-play-v0/P3-CD-FQL4-s0.json) | [2/50](results/phase3/cube-double-play-v0/P3-CD-QF34-s0.json) | [1/50](results/phase3/cube-double-play-v0/P3-CD-WM4-s0.json) |
 
 #### Official archive preparation
 
 | Task | Status | Seconds | Detail |
 | --- | --- | --- | --- |
 | pointmaze-large-navigate-v0 | [Ready](results/phase3/datasets/pointmaze-large-navigate-v0.json) | 301.9 | Official archives verified on the Mac and 4090-edge-04. CPU loader and frozen evaluator passed. |
-| antmaze-medium-navigate-v0 | [Skipped](results/phase3/datasets/antmaze-medium-navigate-v0.json) | 900.0 | 15-minute deadline elapsed. Last error: Command '['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=10', '5090-edge-11', 'cd ~/wm-flow-rl && env CUDA_VISIBLE_DEVICES= MUJOCO_GL=egl OMP_NUM_THREADS=1 .venv/bin/python -c \'import runpy; runpy.run_path(".raw/phase3/check_dataset.py", run_name="__main__")\' .raw/phase3/antmaze-medium-navigate-v0.json']' timed out after 1.5824888329952955 seconds |
-| cube-double-play-v0 | [Skipped](results/phase3/datasets/cube-double-play-v0.json) | 900.0 | 15-minute deadline elapsed. Last error: Command '['curl', '--fail', '--silent', '--location', '--connect-timeout', '10', '--max-time', '2.524025292135775', '--output', '/Users/agiuser/Documents/Codex/2026-12-03/zai/work/p3-ops/datasets/cube-double-play-v0.ranges/209715200.tmp', '--dump-header', '/Users/agiuser/Documents/Codex/2026-12-03/zai/work/p3-ops/datasets/cube-double-play-v0.ranges/209715200.headers', '--range', '211386559-211812351', 'https://rail.eecs.berkeley.edu/datasets/ogbench/cube-double-play-v0.npz?codex-phase3=211386559-211812351-13']' timed out after 2.52400854206644 seconds |
+| antmaze-medium-navigate-v0 | [Ready](results/phase3/datasets/antmaze-medium-navigate-v0.json) | 898.4 | Both official archives passed local CRC and 5090 SHA-256 verification within 900 seconds. A separate CPU loader and frozen evaluator check passed; this corrects the initial provisional skip. |
+| cube-double-play-v0 | [Ready](results/phase3/datasets/cube-double-play-v0.json) | 1024.6 | User authorized completion after the initial 15-minute limit. Resumed only missing official ranges; archive, loader and frozen evaluator checks passed. |
 
 #### Optional queue expansions
 
@@ -116,6 +116,12 @@ Superseded attempts are archived as nonformal runs and excluded from summary tot
 | B2 | pointmaze-large-navigate-v0 | [P3-PL-FQL4-s0](results/phase3/pointmaze-large-navigate-v0/P3-PL-FQL4-s0.json) | OK | 4090-edge-04 | NVIDIA GeForce RTX 4090 D | ae41542 | 150000 | 39/50 | 39/50 | 266.414 | 0.037202 | [JSONL](results/phase3/pointmaze-large-navigate-v0/P3-PL-FQL4-s0.jsonl) |
 | B2 | pointmaze-large-navigate-v0 | [P3-PL-QF34-s0](results/phase3/pointmaze-large-navigate-v0/P3-PL-QF34-s0.json) | OK | 4090-edge-04 | NVIDIA GeForce RTX 4090 D | ae41542 | 150000 | 32/50 | 32/50 | 268.836 | 0.03445 | [JSONL](results/phase3/pointmaze-large-navigate-v0/P3-PL-QF34-s0.jsonl) |
 | B2 | pointmaze-large-navigate-v0 | [P3-PL-WM4-s0](results/phase3/pointmaze-large-navigate-v0/P3-PL-WM4-s0.json) | OK | 4090-edge-04 | NVIDIA GeForce RTX 4090 D | ae41542 | 150000 | 35/50 | 39/50 | 457.629 | 0.066711 | [JSONL](results/phase3/pointmaze-large-navigate-v0/P3-PL-WM4-s0.jsonl) |
+| A2 | antmaze-medium-navigate-v0 | [P3-AM-FQL4-s0](results/phase3/antmaze-medium-navigate-v0/P3-AM-FQL4-s0.json) | OK | 5090-edge-11 | NVIDIA GeForce RTX 5090 | ae41542 | 150000 | 7/50 | 7/50 | 353.001 | 0.040238 | [JSONL](results/phase3/antmaze-medium-navigate-v0/P3-AM-FQL4-s0.jsonl) |
+| A2 | antmaze-medium-navigate-v0 | [P3-AM-QF34-s0](results/phase3/antmaze-medium-navigate-v0/P3-AM-QF34-s0.json) | OK | 5090-edge-11 | NVIDIA GeForce RTX 5090 | ae41542 | 150000 | 7/50 | 15/50 | 342.492 | 0.03651 | [JSONL](results/phase3/antmaze-medium-navigate-v0/P3-AM-QF34-s0.jsonl) |
+| A2 | antmaze-medium-navigate-v0 | [P3-AM-WM4-s0](results/phase3/antmaze-medium-navigate-v0/P3-AM-WM4-s0.json) | OK | 5090-edge-11 | NVIDIA GeForce RTX 5090 | ae41542 | 150000 | 7/50 | 12/50 | 510.348 | 0.070769 | [JSONL](results/phase3/antmaze-medium-navigate-v0/P3-AM-WM4-s0.jsonl) |
+| A2 | cube-double-play-v0 | [P3-CD-FQL4-s0](results/phase3/cube-double-play-v0/P3-CD-FQL4-s0.json) | OK | 5090-edge-11 | NVIDIA GeForce RTX 5090 | ae41542 | 150000 | 2/50 | 2/50 | 409.039 | 0.040305 | [JSONL](results/phase3/cube-double-play-v0/P3-CD-FQL4-s0.jsonl) |
+| A2 | cube-double-play-v0 | [P3-CD-QF34-s0](results/phase3/cube-double-play-v0/P3-CD-QF34-s0.json) | OK | 5090-edge-11 | NVIDIA GeForce RTX 5090 | ae41542 | 150000 | 2/50 | 3/50 | 394.900 | 0.036716 | [JSONL](results/phase3/cube-double-play-v0/P3-CD-QF34-s0.jsonl) |
+| A2 | cube-double-play-v0 | [P3-CD-WM4-s0](results/phase3/cube-double-play-v0/P3-CD-WM4-s0.json) | OK | 5090-edge-11 | NVIDIA GeForce RTX 5090 | ae41542 | 150000 | 1/50 | 1/50 | 558.370 | 0.071129 | [JSONL](results/phase3/cube-double-play-v0/P3-CD-WM4-s0.jsonl) |
 | Phase 2 | pointmaze-medium-navigate-v0 | [P2-P-WM8-s0](results/phase2/C/P2-P-WM8-s0.json) (Phase 2) | OK | 5090-edge-11 | NVIDIA GeForce RTX 5090 | bbab663 | 150000 | 32/50 | 45/50 | 459.323 | 0.067114 | [JSONL](results/phase2/C/P2-P-WM8-s0.jsonl) |
 | B3 | pointmaze-medium-navigate-v0 | [P3-PM-WM8-norm-s0](results/phase3/pointmaze-medium-navigate-v0/P3-PM-WM8-norm-s0.json) | OK | 4090-edge-04 | NVIDIA GeForce RTX 4090 D | ae41542 | 150000 | 38/50 | 49/50 | 454.122 | 0.067116 | [JSONL](results/phase3/pointmaze-medium-navigate-v0/P3-PM-WM8-norm-s0.jsonl) |
 | B3 | cube-single-play-v0 | [P3-C-WM8-norm-s0](results/phase3/cube-single-play-v0/P3-C-WM8-norm-s0.json) | OK | 4090-edge-04 | NVIDIA GeForce RTX 4090 D | ae41542 | 150000 | 18/50 | 32/50 | 471.266 | 0.071535 | [JSONL](results/phase3/cube-single-play-v0/P3-C-WM8-norm-s0.jsonl) |
@@ -143,6 +149,8 @@ Superseded attempts are archived as nonformal runs and excluded from summary tot
 | [P2-P-WM4-s1](results/phase2/C/P2-P-WM4-s1.json) (Phase 2) | 150000 | 2.5898e-05 | 5.2753e-06 | 0.99928 | 1 | 0.10337 | 0.88433 |
 | [P2-P-WM4-s2](results/phase2/C/P2-P-WM4-s2.json) (Phase 2) | 150000 | 6.7228e-05 | 0.0010768 | 0.99882 | 1 | 2.8606 | 0.95839 |
 | [P3-PL-WM4-s0](results/phase3/pointmaze-large-navigate-v0/P3-PL-WM4-s0.json) | 150000 | 7.7145e-05 | 0.00023215 | 0.99925 | 0.98438 | 0.087604 | 0.91164 |
+| [P3-AM-WM4-s0](results/phase3/antmaze-medium-navigate-v0/P3-AM-WM4-s0.json) | 150000 | 0.10683 | 0.042101 | 0.61845 | 0.75 | 0.24077 | 0.30186 |
+| [P3-CD-WM4-s0](results/phase3/cube-double-play-v0/P3-CD-WM4-s0.json) | 150000 | 0.00026719 | 0.00059817 | 0.91847 | 0.9375 | 1.1361 | 0.40477 |
 | [P2-P-WM8-s0](results/phase2/C/P2-P-WM8-s0.json) (Phase 2) | 150000 | 5.6391e-05 | 0.00043008 | 0.99899 | 0.98438 | 3.0079 | 0.90536 |
 | [P3-PM-WM8-norm-s0](results/phase3/pointmaze-medium-navigate-v0/P3-PM-WM8-norm-s0.json) | 150000 | 5.6391e-05 | 0.00043008 | 0.99905 | 1 | 0.18728 | 0.91588 |
 | [P3-C-WM8-norm-s0](results/phase3/cube-single-play-v0/P3-C-WM8-norm-s0.json) | 150000 | 0.00022528 | 0.004465 | 0.97631 | 0.90625 | 0.57703 | 0.37049 |

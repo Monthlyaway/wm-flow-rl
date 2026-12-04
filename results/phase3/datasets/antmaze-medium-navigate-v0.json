@@ -17,7 +17,34 @@
   ],
   "deadline_s": 900,
   "source": "official OGBench release",
-  "status": "skipped",
-  "reason": "15-minute deadline elapsed. Last error: Command '['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=10', '5090-edge-11', 'cd ~/wm-flow-rl && env CUDA_VISIBLE_DEVICES= MUJOCO_GL=egl OMP_NUM_THREADS=1 .venv/bin/python -c \\'import runpy; runpy.run_path(\".raw/phase3/check_dataset.py\", run_name=\"__main__\")\\' .raw/phase3/antmaze-medium-navigate-v0.json']' timed out after 1.5824888329952955 seconds",
-  "wall_time_s": 900.0076748749707
+  "status": "ready",
+  "archive_verification": {
+    "archives_verified": [
+      "antmaze-medium-navigate-v0.npz",
+      "antmaze-medium-navigate-v0-val.npz"
+    ]
+  },
+  "wall_time_s": 898.4172717919573,
+  "reason": "Both official archives passed local CRC and 5090 SHA-256 verification within 900 seconds. A separate CPU loader and frozen evaluator check passed; this corrects the initial provisional skip.",
+  "preflight": {
+    "observation_dim": 58,
+    "action_dim": 8,
+    "task_count": 5,
+    "goal_radius": 0.5,
+    "training_transitions": 1000000,
+    "validation_transitions": 100000,
+    "training_trajectories": 1000,
+    "validation_trajectories": 100,
+    "frozen_evaluator_cpu_smoke": {
+      "mean_return": 0.0,
+      "std_return": 0.0,
+      "success_rate": 0.0,
+      "eval_wall_time_s": 6.541389763006009,
+      "peak_vram_gb": null,
+      "eval_episodes": 50,
+      "eval_env_steps": 50000
+    }
+  },
+  "initial_manifest_commit": "b1e53d8",
+  "verification_scope": "Mac archive download and CRC, complete upload, and matching 5090 SHA-256"
 }
