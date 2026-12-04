@@ -12,6 +12,7 @@ All scores use the frozen 50-episode evaluator. Phase 4 uses H=4, batch size 256
 | --- | --- | --- | --- | --- | --- | --- |
 | antmaze-medium-navigate-v0 | 5090-edge-11 | 500,000 | [7/50](results/phase4/antmaze-medium-navigate-v0/P4-AM-FQL4-500k-s0.json) | [11/50](results/phase4/antmaze-medium-navigate-v0/P4-AM-QF34-500k-s0.json) | [13/50](results/phase4/antmaze-medium-navigate-v0/P4-AM-WM4-nogate-500k-s0.json) | [12/50](results/phase4/antmaze-medium-navigate-v0/P4-AM-WM4-gate-500k-s0.json) |
 | cube-double-play-v0 | 5090-edge-11 | 500,000 | Pending | Pending | Pending | Pending |
+| scene-play-v0 | 4090-edge-04 | 300,000 | [11/50](results/phase4/scene-play-v0/P4-SC-FQL4-300k-s0.json) | [19/50](results/phase4/scene-play-v0/P4-SC-QF34-300k-s0.json) | [11/50](results/phase4/scene-play-v0/P4-SC-WM4-nogate-300k-s0.json) | [15/50](results/phase4/scene-play-v0/P4-SC-WM4-gate-300k-s0.json) |
 
 #### Held-out H-step state prediction error
 
@@ -23,6 +24,8 @@ Raw MSE uses the original observation coordinates. Standardized MSE is dimension
 | antmaze-medium-navigate-v0 | Direct-Chunk WM-QF3, gate η = 0.5 | [0.14643](results/phase3/antmaze-medium-navigate-v0/P3-AM-WM4-s0.json) | 0.1277 | [0.10683](results/phase3/antmaze-medium-navigate-v0/P3-AM-WM4-s0.json) | 0.099069 | 0.070272 |
 | cube-double-play-v0 | Direct-Chunk WM-QF3, gate off | [0.00038295](results/phase3/cube-double-play-v0/P3-CD-WM4-s0.json) | — | [0.00026719](results/phase3/cube-double-play-v0/P3-CD-WM4-s0.json) | — | — |
 | cube-double-play-v0 | Direct-Chunk WM-QF3, gate η = 0.5 | [0.00038295](results/phase3/cube-double-play-v0/P3-CD-WM4-s0.json) | — | [0.00026719](results/phase3/cube-double-play-v0/P3-CD-WM4-s0.json) | — | — |
+| scene-play-v0 | Direct-Chunk WM-QF3, gate off | — | 0.0010793 | — | 0.0010507 | 0.011575 |
+| scene-play-v0 | Direct-Chunk WM-QF3, gate η = 0.5 | — | 0.0010793 | — | 0.0010507 | 0.011575 |
 
 [Matched 5k-update AntMaze pilot](results/phase4/wm-obs-norm-smoke.json) on 5090-edge-11. Both standardized errors use the same training-split standard deviations and fixed hold-out batches.
 
@@ -105,10 +108,16 @@ Paired differences and ratios from the two checkpoint replays on RTX 4090 D
 
 #### Optional queue expansions
 
+[Queue decisions](results/phase4/queue-status.json)
+
 | Group | Task | Host | Decision | Reason |
 | --- | --- | --- | --- | --- |
 | A3 | — | — | Pending | — |
-| B3 | — | — | Pending | — |
+| B3 | scene-play-v0 | 4090-edge-04 | complete | The required 4090 queue finished before 150 minutes and the Scene archives verified. |
+
+| Bonus-task archive | Status | Wall seconds | Detail |
+| --- | --- | --- | --- |
+| [scene-play-v0](results/phase4/datasets/scene-play-v0.json) | ready | 648.6 | Official archives passed Mac ZIP and 4090 SHA-256 checks. Scene loader and CPU environment checks passed. |
 
 ### Phase 4 run records
 
@@ -127,6 +136,10 @@ Paired differences and ratios from the two checkpoint replays on RTX 4090 D
 | B2 | pointmaze-medium-navigate-v0 | [P4-PM-MACRS16-s0](results/phase4/pointmaze-medium-navigate-v0/P4-PM-MACRS16-s0.json) | OK | 4090-edge-04 | NVIDIA GeForce RTX 4090 D | 25373fa | 150000 | 40/50 | 40/50 | 10.355 | 309.788 | [JSONL](results/phase4/pointmaze-medium-navigate-v0/P4-PM-MACRS16-s0.jsonl) |
 | B2 | pointmaze-medium-navigate-v0 | [P4-PM-MACRS16-s1](results/phase4/pointmaze-medium-navigate-v0/P4-PM-MACRS16-s1.json) | OK | 4090-edge-04 | NVIDIA GeForce RTX 4090 D | 25373fa | 150000 | 31/50 | 31/50 | 10.537 | 309.749 | [JSONL](results/phase4/pointmaze-medium-navigate-v0/P4-PM-MACRS16-s1.jsonl) |
 | B2 | pointmaze-medium-navigate-v0 | [P4-PM-MACRS16-s2](results/phase4/pointmaze-medium-navigate-v0/P4-PM-MACRS16-s2.json) | OK | 4090-edge-04 | NVIDIA GeForce RTX 4090 D | 25373fa | 150000 | 30/50 | 30/50 | 10.440 | 309.637 | [JSONL](results/phase4/pointmaze-medium-navigate-v0/P4-PM-MACRS16-s2.jsonl) |
+| B3 | scene-play-v0 | [P4-SC-FQL4-300k-s0](results/phase4/scene-play-v0/P4-SC-FQL4-300k-s0.json) | OK | 4090-edge-04 | NVIDIA GeForce RTX 4090 D | 25373fa | 300000 | 11/50 | 16/50 | 29.882 | 628.005 | [JSONL](results/phase4/scene-play-v0/P4-SC-FQL4-300k-s0.jsonl) |
+| B3 | scene-play-v0 | [P4-SC-QF34-300k-s0](results/phase4/scene-play-v0/P4-SC-QF34-300k-s0.json) | OK | 4090-edge-04 | NVIDIA GeForce RTX 4090 D | 25373fa | 300000 | 19/50 | 19/50 | 28.960 | 597.620 | [JSONL](results/phase4/scene-play-v0/P4-SC-QF34-300k-s0.jsonl) |
+| B3 | scene-play-v0 | [P4-SC-WM4-gate-300k-s0](results/phase4/scene-play-v0/P4-SC-WM4-gate-300k-s0.json) | OK | 4090-edge-04 | NVIDIA GeForce RTX 4090 D | 25373fa | 300000 | 15/50 | 15/50 | 30.740 | 942.223 | [JSONL](results/phase4/scene-play-v0/P4-SC-WM4-gate-300k-s0.jsonl) |
+| B3 | scene-play-v0 | [P4-SC-WM4-nogate-300k-s0](results/phase4/scene-play-v0/P4-SC-WM4-nogate-300k-s0.json) | OK | 4090-edge-04 | NVIDIA GeForce RTX 4090 D | 25373fa | 300000 | 11/50 | 11/50 | 32.149 | 951.595 | [JSONL](results/phase4/scene-play-v0/P4-SC-WM4-nogate-300k-s0.jsonl) |
 
 #### World-model diagnostics at the last recorded update
 
@@ -143,6 +156,8 @@ Paired differences and ratios from the two checkpoint replays on RTX 4090 D
 | [P4-PM-MACRS16-s0](results/phase4/pointmaze-medium-navigate-v0/P4-PM-MACRS16-s0.json) | 150000 | 2.7501e-05 | — | 0.00028807 | 0.99875 | 1 | 0 |
 | [P4-PM-MACRS16-s1](results/phase4/pointmaze-medium-navigate-v0/P4-PM-MACRS16-s1.json) | 150000 | 3.3644e-05 | — | 3.0247e-05 | 0.99928 | 1 | 0 |
 | [P4-PM-MACRS16-s2](results/phase4/pointmaze-medium-navigate-v0/P4-PM-MACRS16-s2.json) | 150000 | 9.5375e-05 | — | 0.0013706 | 0.99925 | 1 | 0 |
+| [P4-SC-WM4-gate-300k-s0](results/phase4/scene-play-v0/P4-SC-WM4-gate-300k-s0.json) | 300000 | 0.0010507 | 0.011575 | 0.00015624 | 0.72132 | 0.75 | 1.2643 |
+| [P4-SC-WM4-nogate-300k-s0](results/phase4/scene-play-v0/P4-SC-WM4-nogate-300k-s0.json) | 300000 | 0.0010507 | 0.011575 | 0.00015624 | 0.66516 | 1 | 0.72098 |
 
 ## Phase 3 Summary Table
 

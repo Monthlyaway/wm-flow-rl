@@ -1,0 +1,10 @@
+{
+  "deadline_unix_s": 1796377860.529692,
+  "group": "B3",
+  "host": "4090-edge-04",
+  "queue_start_unix_s": 1796368860.529692,
+  "reason": "The required 4090 queue finished before 150 minutes and the Scene archives verified.",
+  "required_finish_unix_s": 1796372154.8644688,
+  "status": "complete",
+  "task": "scene-play-v0"
+}
