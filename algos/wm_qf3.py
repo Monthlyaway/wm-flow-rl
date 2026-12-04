@@ -24,6 +24,13 @@ def directional_weights(agreement, eta):
     return ((agreement - eta) / (1 - eta)).clamp(0, 1)
 
 
+def rms_scale(gradient, velocity_keep, target):
+    """Measure actor-eligible action coordinates and cap their batch RMS."""
+    eligible = gradient.masked_fill(~velocity_keep.reshape_as(gradient), 0)
+    rms = eligible.square().mean().sqrt()
+    return rms, target / rms.clamp_min(target)
+
+
 def filter_gradient(gradient, endpoint, reference, tau, prox_delta, cap, tau_min):
     keep = proximity_mask(endpoint, reference, prox_delta)
     gradient = gradient * keep
@@ -60,6 +67,12 @@ class Agent(ActorCritic):
         goal_dim = getattr(config, "goal_dim", 0)
         self.chunk_wm = getattr(config, "chunk_wm", False)
         self.dir_gate_eta = getattr(config, "dir_gate_eta", None)
+        self.wm_grad_rms_target = None
+        if getattr(config, "wm_grad_norm", "none") == "rms":
+            target = getattr(config, "wm_grad_rms_target", None)
+            if not self.chunk_wm or target is None or not math.isfinite(target) or target <= 0:
+                raise ValueError("WM gradient RMS requires Direct-Chunk WM and a finite positive target.")
+            self.wm_grad_rms_target = target
         if self.chunk_wm:
             eta = self.dir_gate_eta
             if eta is not None and (not math.isfinite(eta) or not -1 <= eta < 1):
@@ -145,7 +158,7 @@ class Agent(ActorCritic):
         query, keep = clipped_endpoint(replay_actions, gap, tau, self.direct_alpha)
         return gap.square().mean(), query.reshape_as(chunk_actions), tau, keep
 
-    def _direct_guidance(self, obs, query, tau, generator=None):
+    def _direct_guidance(self, obs, query, tau, velocity_keep, generator=None):
         member_gradients = self.member_return_gradients(obs, query, generator)
         agreement = directional_agreement(member_gradients)
         weights = directional_weights(agreement, self.dir_gate_eta)
@@ -156,9 +169,18 @@ class Agent(ActorCritic):
                 averaged, query.detach(), query.detach(), tau, None, self.cap, self.tau_min
             )
         weighted = averaged * weights[:, None, None]
+        normalization = {}
+        if self.wm_grad_rms_target is not None:
+            rms, scale = rms_scale(weighted, velocity_keep, self.wm_grad_rms_target)
+            weighted = weighted * scale
+            normalization = {
+                "wm_action_grad_rms": rms,
+                "wm_action_grad_rms_scale": scale,
+                "wm_action_grad_rms_applied": rms * scale,
+            }
         # Match QF3's batch mean of per-sample inner products over the action chunk.
         guidance = (weighted.detach() * query).sum(dim=(1, 2)).mean()
-        return guidance, member_gradients, agreement, weights, cap_triggered
+        return guidance, member_gradients, agreement, weights, cap_triggered, normalization
 
     def update(self, batch):
         if self.chunk_wm:
@@ -215,8 +237,9 @@ class Agent(ActorCritic):
 
         cfm_loss, query, tau, velocity_keep = self._direct_flow_terms(chunk_obs, chunk_actions)
         guidance = cfm_loss.new_zeros(())
+        normalization = {}
         if self.updates >= self.wm_warmup:
-            guidance, _, _, _, _ = self._direct_guidance(chunk_obs, query, tau)
+            guidance, _, _, _, _, normalization = self._direct_guidance(chunk_obs, query, tau, velocity_keep)
         actor_loss = self.direct_cfm_weight * cfm_loss - self.lambda_wm * guidance
         self.actor_optimizer.zero_grad(set_to_none=True)
         actor_loss.backward()
@@ -231,6 +254,7 @@ class Agent(ActorCritic):
             "wm_state_loss": state_mse.detach(),
             "wm_reward_loss": reward_mse.detach(),
             "velocity_keep_ratio": velocity_keep.float().mean(),
+            **normalization,
         }
 
     @torch.enable_grad()
@@ -290,8 +314,8 @@ class Agent(ActorCritic):
 
         rng = self.diagnostic_generator
         cfm_loss, query, tau, velocity_keep = self._direct_flow_terms(chunk_obs, chunk_actions, rng)
-        guidance, member_gradients, dir_cos, weights, cap_triggered = self._direct_guidance(
-            chunk_obs, query, tau, rng
+        guidance, member_gradients, dir_cos, weights, cap_triggered, normalization = self._direct_guidance(
+            chunk_obs, query, tau, velocity_keep, rng
         )
         actor_parameters = tuple(self.flow.parameters())
         cfm_norm = parameter_gradient_norm(cfm_loss, actor_parameters, retain_graph=True)
@@ -324,4 +348,5 @@ class Agent(ActorCritic):
             "actor_grad_norm_cfm": cfm_norm,
             "actor_grad_ratio": ratio,
             "actor_grad_ratio_effective": None if ratio is None else ratio * effective_weight,
+            **normalization,
         }

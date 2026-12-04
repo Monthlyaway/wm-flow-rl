@@ -9,8 +9,12 @@ from envs import make_eval_env
 TASK = "cube-single-play-v0"
 POINTMAZE_TASK = "pointmaze-medium-navigate-v0"
 GOAL_GEOMETRY = {
-    TASK: (slice(14, 17), 3, 0.04),  # Cube object XYZ from OGBench's reward relabeler.
-    POINTMAZE_TASK: (slice(0, 2), 2, 1.0),  # PointMaze agent XY and simulator success radius.
+    # qpos coordinates, position count, dimension per position, and success radius.
+    TASK: (slice(14, 17), 1, 3, 0.04),
+    POINTMAZE_TASK: (slice(0, 2), 1, 2, 1.0),
+    "pointmaze-large-navigate-v0": (slice(0, 2), 1, 2, 1.0),
+    "antmaze-medium-navigate-v0": (slice(0, 2), 1, 2, 0.5),
+    "cube-double-play-v0": ((14, 15, 16, 21, 22, 23), 2, 3, 0.04),
 }
 SUCCESS_BANK_TARGET = 8_192
 SUCCESS_BANK_MAX_PROPOSALS = 1_048_576
@@ -25,14 +29,15 @@ class OfflineSampler:
             raise ValueError("Geometric future-goal discount must be in [0, 1).")
         if not 0 <= chunk_hit_fraction <= 1:
             raise ValueError("Chunk hit fraction must be in [0, 1].")
-        position_slice, position_dim, self.goal_tolerance = GOAL_GEOMETRY[task]
+        position_index, self.goal_position_count, position_dim, self.goal_tolerance = GOAL_GEOMETRY[task]
         self.observations = np.asarray(data["observations"], dtype=np.float32)
         self.actions = np.asarray(data["actions"], dtype=np.float32)
-        self.achieved_positions = np.ascontiguousarray(data["qpos"][:, position_slice])
+        self.achieved_positions = np.ascontiguousarray(data["qpos"][:, position_index])
         valid = np.asarray(data["valids"], dtype=bool)
         size = len(self.observations)
         if (self.observations.ndim != 2 or self.actions.ndim != 2
-                or len(self.actions) != size or self.achieved_positions.shape != (size, position_dim)
+                or len(self.actions) != size
+                or self.achieved_positions.shape != (size, self.goal_position_count * position_dim)
                 or valid.shape != (size,) or size == 0 or valid[-1]):
             raise ValueError("Malformed OGBench compact state dataset or missing final-state marker.")
         self.indices = np.arange(size)
@@ -61,12 +66,20 @@ class OfflineSampler:
             raise ValueError(f"Dataset has no complete {horizon}-step action chunks.")
         return eligible
 
+    def _goal_distances(self, displacement):
+        if self.goal_position_count == 1:
+            return np.linalg.norm(displacement, axis=-1)
+        # All named cubes must be within the radius of their own target.
+        coordinates = displacement.shape[-1] // self.goal_position_count
+        object_displacements = displacement.reshape(*displacement.shape[:-1], self.goal_position_count, coordinates)
+        return np.linalg.norm(object_displacements, axis=-1).max(axis=-1)
+
     def _propose_goals(self, eligible, count, offsets, rng):
         starts = rng.choice(eligible, size=count, replace=True)
         ahead = rng.geometric(p=1 - self.discount, size=count)
         goals = starts + np.minimum(ahead, self.max_horizons[starts])
         successors = self.achieved_positions[starts[:, None] + offsets]
-        distances = np.linalg.norm(successors - self.achieved_positions[goals, None], axis=-1)
+        distances = self._goal_distances(successors - self.achieved_positions[goals, None])
         return starts, goals, distances <= self.goal_tolerance
 
     def _relabeled_indices(self, batch_size, horizon, rng):
@@ -99,7 +112,7 @@ class OfflineSampler:
             starts, goals, hits = self._propose_goals(eligible, count, offsets, rng)
             first_hits = np.flatnonzero(hits[:, -1] & ~hits[:, :-1].any(axis=1))
             initial_delta = self.achieved_positions[starts[first_hits]] - self.achieved_positions[goals[first_hits]]
-            initially_outside = np.linalg.norm(initial_delta, axis=-1) > self.goal_tolerance
+            initially_outside = self._goal_distances(initial_delta) > self.goal_tolerance
             accepted = first_hits[initially_outside][:remaining]
             blocks.append(np.column_stack((starts[accepted], goals[accepted])))
             remaining -= len(accepted)

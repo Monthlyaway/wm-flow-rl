@@ -1,0 +1,59 @@
+{
+  "checkpoint": "P2-P-WM8-s0.pt",
+  "checkpoint_sha256": "1fb60e87746957bd5ca666f206355130850761c23e397ea4e87a55bd792842d6",
+  "checkpoint_update": 150000,
+  "archived_training_git_hash": "bbab663",
+  "historical_final_gpu_diagnostic_actor_ratio": 3.0079448223114014,
+  "validation_npz": "pointmaze-medium-navigate-v0-val.npz",
+  "validation_sha256": "6bcfe4728293b3566ade704175bd144f6937ac8b54bfb6bd8038e3ead951a78e",
+  "device": "cpu",
+  "horizon": 8,
+  "batch_size": 64,
+  "batch_seed": [
+    0,
+    1
+  ],
+  "actor_noise_seed": 2107,
+  "fit_metric": "p90 calibrated actor-grad WM/CFM effective norm ratio",
+  "actor_ratio_target": 0.8,
+  "action_gradient_rms_target": 0.027972212,
+  "method": "RMS of direction-weighted gradients with QF3 actor-ineligible coordinates zeroed, then a shared max-RMS cap preserving signs and zero support",
+  "fits": {
+    "fit": {
+      "batches": 32,
+      "wm_action_gradient_rms": {
+        "p50": 0.05199961178004742,
+        "p90": 0.11012407988309862,
+        "max": 0.12540525197982788
+      },
+      "original_actor_ratio": {
+        "p50": 0.8802351355552673,
+        "p90": 1.6868567228317262,
+        "max": 2.172447919845581
+      },
+      "calibrated_actor_ratio": {
+        "p50": 0.3792352130802713,
+        "p90": 0.7999999958239687,
+        "max": 0.8855912409389907
+      }
+    },
+    "check": {
+      "batches": 32,
+      "wm_action_gradient_rms": {
+        "p50": 0.058264151215553284,
+        "p90": 0.12937658503651622,
+        "max": 0.16092336177825928
+      },
+      "original_actor_ratio": {
+        "p50": 1.2190762162208557,
+        "p90": 2.6054508924484256,
+        "max": 4.024259567260742
+      },
+      "calibrated_actor_ratio": {
+        "p50": 0.5932129417788912,
+        "p90": 0.9910977738805509,
+        "max": 1.494722448825598
+      }
+    }
+  }
+}

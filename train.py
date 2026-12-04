@@ -243,6 +243,8 @@ def argument_parser(description):
     parser.add_argument("--wm-warmup", type=int, default=0)
     parser.add_argument("--chunk-wm", action="store_true")
     parser.add_argument("--dir-gate-eta", type=float)
+    parser.add_argument("--wm-grad-norm", choices=("none", "rms"), default="none")
+    parser.add_argument("--wm-grad-rms-target", type=float)
     parser.add_argument("--cap", type=float)
     parser.add_argument("--tau-min", type=float, default=0.0)
     parser.add_argument("--cpu-threads", type=int, default=1)
@@ -269,6 +271,12 @@ def validate_args(parser, config, *, online):
         parser.error("The direct chunk model is available only in WM-QF3")
     if config.dir_gate_eta is not None and (not config.chunk_wm or not -1 <= config.dir_gate_eta < 1):
         parser.error("The directional gate requires a direct chunk model and −1 <= eta < 1")
+    if config.wm_grad_norm == "rms":
+        target = config.wm_grad_rms_target
+        if not config.chunk_wm or target is None or not math.isfinite(target) or target <= 0:
+            parser.error("WM gradient RMS requires --chunk-wm and a finite positive --wm-grad-rms-target")
+    elif config.wm_grad_rms_target is not None:
+        parser.error("--wm-grad-rms-target requires --wm-grad-norm rms")
     if config.replay_capacity // 5 < config.horizon:
         parser.error("Replay and holdout capacity must accommodate a full action chunk")
     return config
