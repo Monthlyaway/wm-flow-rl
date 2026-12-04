@@ -71,5 +71,39 @@
     "worker_exit": 0,
     "worker_pid": 3656263,
     "worker_started_unix_s": 1796392086.7517922
+  },
+  "B2-expand": {
+    "deadline_unix_s": 1796399535.728819,
+    "finished_unix_s": 1796400438.3644693,
+    "gate_evidence": {
+      "hybrid_seed0_successes": 5,
+      "qf3_seed0_successes": 22,
+      "screen_finished_unix_s": 1796394415.6778328,
+      "threshold_queue_seconds": 10800,
+      "threshold_score_passed": true,
+      "threshold_successes": 10,
+      "threshold_time_passed": true
+    },
+    "group": "B2-expand",
+    "host": "4090-edge-04",
+    "preflight": "f6ec6aa1784e27ebe0056293d4aca72676ad1bf2",
+    "queue_elapsed_s": 11702.635650396347,
+    "queue_start_unix_s": 1796388735.728819,
+    "reason": "A seed-0 Puzzle QF3 or Hybrid arm reached at least 10/50 within 180 minutes.",
+    "run_ids": [
+      "P5-PZ-FQL4-s1",
+      "P5-PZ-FQL4-s2",
+      "P5-PZ-QF34-s1",
+      "P5-PZ-QF34-s2",
+      "P5-PZ-HYB4-s1",
+      "P5-PZ-HYB4-s2"
+    ],
+    "started_unix_s": 1796395800.9821303,
+    "status": "complete",
+    "training_finished_unix_s": 1796400438.2166183,
+    "wall_time_s": 4637.382339000702,
+    "worker_exit": 0,
+    "worker_pid": 3712061,
+    "worker_started_unix_s": 1796395799.8254118
   }
 }

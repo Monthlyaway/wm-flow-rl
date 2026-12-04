@@ -13,6 +13,7 @@ Each cell reports final successes across seeds 0, 1 and 2 (150 episodes). A dash
 | scene-play-v0 | 300,000 | 34/150 (22.7%) | 64/150 (42.7%) | — | — | 50/150 (33.3%) |
 | pointmaze-medium-navigate-v0 | 150,000 | 125/150 (83.3%) | 127/150 (84.7%) | 101/150 (67.3%) | 129/150 (86.0%) | 133/150 (88.7%) |
 | pointmaze-large-navigate-v0 | 150,000 | 88/150 (58.7%) | 97/150 (64.7%) | — | 106/150 (70.7%) | 114/150 (76.0%) |
+| puzzle-3x3-play-v0 | 300,000 | 12/150 (8.0%) | 54/150 (36.0%) | — | — | 20/150 (13.3%) |
 
 ### Seed-matched results and paired deltas
 
@@ -23,6 +24,7 @@ Deltas subtract the reference from Hybrid WM-QF3 at the same seed and budget. Sc
 | scene-play-v0 | +16/150 (+10.7 pp) | -14/150 (-9.3 pp) | — |
 | pointmaze-medium-navigate-v0 | +8/150 (+5.3 pp) | +6/150 (+4.0 pp) | +4/150 (+2.7 pp) |
 | pointmaze-large-navigate-v0 | +26/150 (+17.3 pp) | +17/150 (+11.3 pp) | +8/150 (+5.3 pp) |
+| puzzle-3x3-play-v0 | +8/150 (+5.3 pp) | -34/150 (-22.7 pp) | — |
 
 | Task | Seed | FQL | Clipped QF3 | MAC-RS-16 | WM4-nogate | Hybrid WM-QF3 (resln, η=0.65) | Δ vs FQL | Δ vs Clipped QF3 | Δ vs WM4-nogate |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -42,6 +44,8 @@ Deltas subtract the reference from Hybrid WM-QF3 at the same seed and budget. Sc
 | pointmaze-large-navigate-v0 | 1 | [24/50](results/phase3/pointmaze-large-navigate-v0/P3-PL-FQL4-s1.json) · 4090-edge-04 | [31/50](results/phase3/pointmaze-large-navigate-v0/P3-PL-QF34-s1.json) · 4090-edge-04 | — | [32/50](results/phase4/pointmaze-large-navigate-v0/P4-PL-WM4-nogate-s1.json) · 4090-edge-04 | [36/50](results/phase5/pointmaze-large-navigate-v0/P5-PL-HYB4-s1.json) · 4090-edge-04 | +12/50 (+24.0 pp) | +5/50 (+10.0 pp) | +4/50 (+8.0 pp) |
 | pointmaze-large-navigate-v0 | 2 | [25/50](results/phase3/pointmaze-large-navigate-v0/P3-PL-FQL4-s2.json) · 4090-edge-04 | [34/50](results/phase3/pointmaze-large-navigate-v0/P3-PL-QF34-s2.json) · 4090-edge-04 | — | [37/50](results/phase4/pointmaze-large-navigate-v0/P4-PL-WM4-nogate-s2.json) · 4090-edge-04 | [39/50](results/phase5/pointmaze-large-navigate-v0/P5-PL-HYB4-s2.json) · 4090-edge-04 | +14/50 (+28.0 pp) | +5/50 (+10.0 pp) | +2/50 (+4.0 pp) |
 | puzzle-3x3-play-v0 | 0 | [3/50](results/phase5/puzzle-3x3-play-v0/P5-PZ-FQL4-s0.json) · 4090-edge-04 | [22/50](results/phase5/puzzle-3x3-play-v0/P5-PZ-QF34-s0.json) · 4090-edge-04 | — | — | [5/50](results/phase5/puzzle-3x3-play-v0/P5-PZ-HYB4-s0.json) · 4090-edge-04 | +2/50 (+4.0 pp) | -17/50 (-34.0 pp) | — |
+| puzzle-3x3-play-v0 | 1 | [4/50](results/phase5/puzzle-3x3-play-v0/P5-PZ-FQL4-s1.json) · 4090-edge-04 | [19/50](results/phase5/puzzle-3x3-play-v0/P5-PZ-QF34-s1.json) · 4090-edge-04 | — | — | [10/50](results/phase5/puzzle-3x3-play-v0/P5-PZ-HYB4-s1.json) · 4090-edge-04 | +6/50 (+12.0 pp) | -9/50 (-18.0 pp) | — |
+| puzzle-3x3-play-v0 | 2 | [5/50](results/phase5/puzzle-3x3-play-v0/P5-PZ-FQL4-s2.json) · 4090-edge-04 | [13/50](results/phase5/puzzle-3x3-play-v0/P5-PZ-QF34-s2.json) · 4090-edge-04 | — | — | [5/50](results/phase5/puzzle-3x3-play-v0/P5-PZ-HYB4-s2.json) · 4090-edge-04 | +0/50 (+0.0 pp) | -8/50 (-16.0 pp) | — |
 
 ### Diagnostic regime table
 
@@ -52,7 +56,7 @@ For each listed task, metrics are medians across the shown seeds at the final up
 | scene-play-v0 | 0, 1, 2 | 0.0091857 | 0.63136 | 0.24959 | 0.27896 | -14/150 (-9.3 pp) |
 | pointmaze-medium-navigate-v0 | 0, 1, 2 | 7.8181e-06 | 0.98829 | 0.94387 | 0.011812 | +6/150 (+4.0 pp) |
 | pointmaze-large-navigate-v0 | 0, 1, 2 | 5.4866e-06 | 0.97293 | 0.88966 | 0.021796 | +17/150 (+11.3 pp) |
-| puzzle-3x3-play-v0 | 0 | 0.015498 | 0.93498 | 0.60304 | 0.4566 | -17/50 (-34.0 pp) |
+| puzzle-3x3-play-v0 | 0, 1, 2 | 0.015138 | 0.92546 | 0.60304 | 1.0974 | -34/150 (-22.7 pp) |
 
 #### Final hybrid diagnostics by seed
 
@@ -68,6 +72,8 @@ For each listed task, metrics are medians across the shown seeds at the final up
 | pointmaze-large-navigate-v0 | 1 | [P5-PL-HYB4-s1](results/phase5/pointmaze-large-navigate-v0/P5-PL-HYB4-s1.json) | 7.6044e-06 | 0.97293 | 0.881 | 0.098025 | 0.0087344 | 0.0098494 | 0.10108 | +5/50 (+10.0 pp) |
 | pointmaze-large-navigate-v0 | 2 | [P5-PL-HYB4-s2](results/phase5/pointmaze-large-navigate-v0/P5-PL-HYB4-s2.json) | 3.8605e-06 | 0.97056 | 0.88966 | 0.016737 | 0.047626 | 0.0094039 | 0.021128 | +5/50 (+10.0 pp) |
 | puzzle-3x3-play-v0 | 0 | [P5-PZ-HYB4-s0](results/phase5/puzzle-3x3-play-v0/P5-PZ-HYB4-s0.json) | 0.015498 | 0.93498 | 0.60304 | 0.4566 | 0.25596 | 0.11006 | 1.0289 | -17/50 (-34.0 pp) |
+| puzzle-3x3-play-v0 | 1 | [P5-PZ-HYB4-s1](results/phase5/puzzle-3x3-play-v0/P5-PZ-HYB4-s1.json) | 0.015138 | 0.92546 | 0.65866 | 1.1124 | 0.29308 | 0.063406 | 1.2997 | -9/50 (-18.0 pp) |
+| puzzle-3x3-play-v0 | 2 | [P5-PZ-HYB4-s2](results/phase5/puzzle-3x3-play-v0/P5-PZ-HYB4-s2.json) | 0.011267 | 0.88182 | 0.55706 | 1.0974 | 0.10649 | 0.061483 | 1.1504 | -8/50 (-16.0 pp) |
 
 #### AntMaze Medium seed 2 late-training check
 
@@ -115,8 +121,14 @@ Puzzle seeds 1 and 2 are conditional on a seed-0 score of at least 10/50 from Cl
 | B1 | pointmaze-medium-navigate-v0 | 1 | [P5-PM-HYB4-s1](results/phase5/pointmaze-medium-navigate-v0/P5-PM-HYB4-s1.json) | OK | 4090-edge-04 | NVIDIA GeForce RTX 4090 D | f6ec6aa | 150000 | 45/50 | 45/50 | 4.486 | 542.909 | [JSONL](results/phase5/pointmaze-medium-navigate-v0/P5-PM-HYB4-s1.jsonl) |
 | B1 | pointmaze-medium-navigate-v0 | 2 | [P5-PM-HYB4-s2](results/phase5/pointmaze-medium-navigate-v0/P5-PM-HYB4-s2.json) | OK | 4090-edge-04 | NVIDIA GeForce RTX 4090 D | f6ec6aa | 150000 | 41/50 | 45/50 | 4.533 | 543.514 | [JSONL](results/phase5/pointmaze-medium-navigate-v0/P5-PM-HYB4-s2.jsonl) |
 | B2 | puzzle-3x3-play-v0 | 0 | [P5-PZ-FQL4-s0](results/phase5/puzzle-3x3-play-v0/P5-PZ-FQL4-s0.json) | OK | 4090-edge-04 | NVIDIA GeForce RTX 4090 D | f6ec6aa | 300000 | 3/50 | 3/50 | 24.400 | 628.149 | [JSONL](results/phase5/puzzle-3x3-play-v0/P5-PZ-FQL4-s0.jsonl) |
+| B2 | puzzle-3x3-play-v0 | 1 | [P5-PZ-FQL4-s1](results/phase5/puzzle-3x3-play-v0/P5-PZ-FQL4-s1.json) | OK | 4090-edge-04 | NVIDIA GeForce RTX 4090 D | f6ec6aa | 300000 | 4/50 | 4/50 | 24.234 | 621.800 | [JSONL](results/phase5/puzzle-3x3-play-v0/P5-PZ-FQL4-s1.jsonl) |
+| B2 | puzzle-3x3-play-v0 | 2 | [P5-PZ-FQL4-s2](results/phase5/puzzle-3x3-play-v0/P5-PZ-FQL4-s2.json) | OK | 4090-edge-04 | NVIDIA GeForce RTX 4090 D | f6ec6aa | 300000 | 5/50 | 5/50 | 24.077 | 623.962 | [JSONL](results/phase5/puzzle-3x3-play-v0/P5-PZ-FQL4-s2.jsonl) |
 | B2 | puzzle-3x3-play-v0 | 0 | [P5-PZ-HYB4-s0](results/phase5/puzzle-3x3-play-v0/P5-PZ-HYB4-s0.json) | OK | 4090-edge-04 | NVIDIA GeForce RTX 4090 D | f6ec6aa | 300000 | 5/50 | 5/50 | 25.049 | 1114.173 | [JSONL](results/phase5/puzzle-3x3-play-v0/P5-PZ-HYB4-s0.jsonl) |
+| B2 | puzzle-3x3-play-v0 | 1 | [P5-PZ-HYB4-s1](results/phase5/puzzle-3x3-play-v0/P5-PZ-HYB4-s1.json) | OK | 4090-edge-04 | NVIDIA GeForce RTX 4090 D | f6ec6aa | 300000 | 10/50 | 10/50 | 22.719 | 1110.331 | [JSONL](results/phase5/puzzle-3x3-play-v0/P5-PZ-HYB4-s1.jsonl) |
+| B2 | puzzle-3x3-play-v0 | 2 | [P5-PZ-HYB4-s2](results/phase5/puzzle-3x3-play-v0/P5-PZ-HYB4-s2.json) | OK | 4090-edge-04 | NVIDIA GeForce RTX 4090 D | f6ec6aa | 300000 | 5/50 | 5/50 | 24.859 | 1113.815 | [JSONL](results/phase5/puzzle-3x3-play-v0/P5-PZ-HYB4-s2.jsonl) |
 | B2 | puzzle-3x3-play-v0 | 0 | [P5-PZ-QF34-s0](results/phase5/puzzle-3x3-play-v0/P5-PZ-QF34-s0.json) | OK | 4090-edge-04 | NVIDIA GeForce RTX 4090 D | f6ec6aa | 300000 | 22/50 | 22/50 | 21.710 | 581.902 | [JSONL](results/phase5/puzzle-3x3-play-v0/P5-PZ-QF34-s0.jsonl) |
+| B2 | puzzle-3x3-play-v0 | 1 | [P5-PZ-QF34-s1](results/phase5/puzzle-3x3-play-v0/P5-PZ-QF34-s1.json) | OK | 4090-edge-04 | NVIDIA GeForce RTX 4090 D | f6ec6aa | 300000 | 19/50 | 19/50 | 22.177 | 579.194 | [JSONL](results/phase5/puzzle-3x3-play-v0/P5-PZ-QF34-s1.jsonl) |
+| B2 | puzzle-3x3-play-v0 | 2 | [P5-PZ-QF34-s2](results/phase5/puzzle-3x3-play-v0/P5-PZ-QF34-s2.json) | OK | 4090-edge-04 | NVIDIA GeForce RTX 4090 D | f6ec6aa | 300000 | 13/50 | 16/50 | 22.514 | 581.373 | [JSONL](results/phase5/puzzle-3x3-play-v0/P5-PZ-QF34-s2.jsonl) |
 | A1 | scene-play-v0 | 1 | [P5-SC-FQL4-s1](results/phase5/scene-play-v0/P5-SC-FQL4-s1.json) | OK | 5090-edge-11 | NVIDIA GeForce RTX 5090 | f6ec6aa | 300000 | 12/50 | 12/50 | 27.991 | 692.634 | [JSONL](results/phase5/scene-play-v0/P5-SC-FQL4-s1.jsonl) |
 | A1 | scene-play-v0 | 2 | [P5-SC-FQL4-s2](results/phase5/scene-play-v0/P5-SC-FQL4-s2.json) | OK | 5090-edge-11 | NVIDIA GeForce RTX 5090 | f6ec6aa | 300000 | 11/50 | 11/50 | 28.872 | 696.964 | [JSONL](results/phase5/scene-play-v0/P5-SC-FQL4-s2.jsonl) |
 | A1 | scene-play-v0 | 0 | [P5-SC-HYB4-s0](results/phase5/scene-play-v0/P5-SC-HYB4-s0.json) | OK | 5090-edge-11 | NVIDIA GeForce RTX 5090 | f6ec6aa | 300000 | 18/50 | 18/50 | 30.915 | 1128.955 | [JSONL](results/phase5/scene-play-v0/P5-SC-HYB4-s0.jsonl) |
