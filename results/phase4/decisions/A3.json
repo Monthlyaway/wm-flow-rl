@@ -1,0 +1,15 @@
+{
+  "clipped_qf3_success": 0.22,
+  "deadline_unix_s": 1796379660.2453282,
+  "fql_success": 0.14,
+  "gate_selection": "off",
+  "group": "A3",
+  "host": "5090-edge-11",
+  "lead_over_better_baseline": 0.04000000000000001,
+  "queue_start_unix_s": 1796368860.2453282,
+  "reason": "The 5090 queue finished before 180 minutes. Selected the largest matched WM lead, using gate-off if gate settings tie on both lead and success.",
+  "required_finish_unix_s": 1796379350.4228091,
+  "status": "complete",
+  "task": "antmaze-medium-navigate-v0",
+  "wm_success": 0.26
+}
