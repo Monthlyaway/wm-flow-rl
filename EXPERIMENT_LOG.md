@@ -8,7 +8,7 @@ Each checkpoint uses the frozen 50-episode evaluation. Phase 1 Section 5 is hist
 
 ### PointMaze matched-horizon verification
 
-17 / 20 new Stage C runs verified.
+18 / 20 new Stage C runs verified.
 
 | Configuration | H | Seed 0 | Seed 1 | Seed 2 | Final total | 25k total |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -16,7 +16,7 @@ Each checkpoint uses the frozen 50-episode evaluation. Phase 1 Section 5 is hist
 | Velocity-clipped QF3 | 4 | 46/50 | 38/50 | 43/50 | 127/150 | 95/150 |
 | Direct WM-QF3 | 4 | 42/50 | 49/50 | 46/50 | 137/150 | 95/150 |
 | FQL | 8 | 29/50 | 44/50 | 32/50 | 105/150 | 97/150 |
-| Velocity-clipped QF3 | 8 | 37/50 | 36/50 | — | 73/100 | 76/100 |
+| Velocity-clipped QF3 | 8 | 37/50 | 36/50 | 46/50 | 119/150 | 106/150 |
 | Direct WM-QF3 | 8 | 32/50 | 34/50 | — | 66/100 | 64/100 |
 | Original autoregressive E08 | 8 | 42/50 (Phase 1) | 34/50 | — | 76/100 | 77/100 |
 
@@ -58,6 +58,7 @@ Stage C horizon-matched comparisons are descriptive. The legacy E08 comparison a
 | C | [P2-P-QF34-s2](results/phase2/C/P2-P-QF34-s2.json) | pointmaze-medium-navigate-v0 | 4 | 2 | full | geometric | 150000 | 0.86 | 0.86 | 298.8709384179674 | 0.034450432 | e590374 | OK |
 | C | [P2-P-QF38-s0](results/phase2/C/P2-P-QF38-s0.json) | pointmaze-medium-navigate-v0 | 8 | 0 | full | geometric | 150000 | 0.74 | 0.86 | 301.54927159799263 | 0.034664448 | 3333466 | OK |
 | C | [P2-P-QF38-s1](results/phase2/C/P2-P-QF38-s1.json) | pointmaze-medium-navigate-v0 | 8 | 1 | full | geometric | 150000 | 0.72 | 0.86 | 300.7381129320711 | 0.034664448 | 3fa3398 | OK |
+| C | [P2-P-QF38-s2](results/phase2/C/P2-P-QF38-s2.json) | pointmaze-medium-navigate-v0 | 8 | 2 | full | geometric | 150000 | 0.92 | 0.92 | 299.03894168906845 | 0.034664448 | f5f1856 | OK |
 | C | [P2-P-WM4-s0](results/phase2/C/P2-P-WM4-s0.json) | pointmaze-medium-navigate-v0 | 4 | 0 | full | geometric | 150000 | 0.84 | 1.0 | 448.391855996917 | 0.066710528 | 72733e7 | OK |
 | C | [P2-P-WM4-s1](results/phase2/C/P2-P-WM4-s1.json) | pointmaze-medium-navigate-v0 | 4 | 1 | full | geometric | 150000 | 0.98 | 1.0 | 448.5249608029844 | 0.066710528 | cf98ac4 | OK |
 | C | [P2-P-WM4-s2](results/phase2/C/P2-P-WM4-s2.json) | pointmaze-medium-navigate-v0 | 4 | 2 | full | geometric | 150000 | 0.92 | 0.92 | 453.3828722020844 | 0.066710528 | 9ae4056 | OK |
@@ -86,6 +87,7 @@ Stage C horizon-matched comparisons are descriptive. The legacy E08 comparison a
 - [P2-P-QF34-s2](results/phase2/C/P2-P-QF34-s2.json) 25000 → 0.68, 50000 → 0.6, 75000 → 0.74, 100000 → 0.84, 125000 → 0.78, 150000 → 0.86.
 - [P2-P-QF38-s0](results/phase2/C/P2-P-QF38-s0.json) 25000 → 0.86, 50000 → 0.76, 75000 → 0.68, 100000 → 0.66, 125000 → 0.7, 150000 → 0.74.
 - [P2-P-QF38-s1](results/phase2/C/P2-P-QF38-s1.json) 25000 → 0.66, 50000 → 0.48, 75000 → 0.76, 100000 → 0.86, 125000 → 0.8, 150000 → 0.72.
+- [P2-P-QF38-s2](results/phase2/C/P2-P-QF38-s2.json) 25000 → 0.6, 50000 → 0.6, 75000 → 0.9, 100000 → 0.92, 125000 → 0.82, 150000 → 0.92.
 - [P2-P-WM4-s0](results/phase2/C/P2-P-WM4-s0.json) 25000 → 0.66, 50000 → 0.9, 75000 → 1.0, 100000 → 1.0, 125000 → 0.94, 150000 → 0.84.
 - [P2-P-WM4-s1](results/phase2/C/P2-P-WM4-s1.json) 25000 → 0.56, 50000 → 0.82, 75000 → 0.98, 100000 → 0.9, 125000 → 1.0, 150000 → 0.98.
 - [P2-P-WM4-s2](results/phase2/C/P2-P-WM4-s2.json) 25000 → 0.68, 50000 → 0.82, 75000 → 0.76, 100000 → 0.78, 125000 → 0.7, 150000 → 0.92.
