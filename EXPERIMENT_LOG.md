@@ -2,7 +2,7 @@
 
 ## Phase 3 Summary Table
 
-Of 22 core runs, 14 have an OK result, 0 failed, 6 were skipped and 2 are pending.
+Of 22 core runs, 16 have an OK result, 0 failed, 6 were skipped and 0 are pending.
 Counts use the final 150,000-update checkpoint with 50 frozen evaluation episodes per seed.
 Phase 3 uses official OGBench splits, full goal features, geometric relabeling, batch size 256 and ten Euler steps.
 
@@ -68,8 +68,8 @@ The PointMaze Medium gate comparison pairs seeds across hosts. The ungated B1 ar
 | Task | WM action-gradient scale | Host | Run | Status | Final success | Best success | Effective WM/CFM at last diagnostic | WM–critic cosine at last diagnostic | Post-warmup median ratio | Post-warmup peak ratio |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | pointmaze-medium-navigate-v0 | Phase 2 unnormalized | 5090-edge-11 | [P2-P-WM8-s0](results/phase2/C/P2-P-WM8-s0.json) | OK | 32/50 | 45/50 | 3.0079 | 0.90536 | 0.67751 | 3.0079 |
-| pointmaze-medium-navigate-v0 | Batch-RMS normalization | 4090-edge-04 | P3-PM-WM8-norm-s0 | Pending | — | — | — | — | — | — |
-| cube-single-play-v0 | Batch-RMS normalization | 4090-edge-04 | P3-C-WM8-norm-s0 | Pending | — | — | — | — | — | — |
+| pointmaze-medium-navigate-v0 | Batch-RMS normalization | 4090-edge-04 | [P3-PM-WM8-norm-s0](results/phase3/pointmaze-medium-navigate-v0/P3-PM-WM8-norm-s0.json) | OK | 38/50 | 49/50 | 0.18728 | 0.91588 | 0.43225 | 2.3843 |
+| cube-single-play-v0 | Batch-RMS normalization | 4090-edge-04 | [P3-C-WM8-norm-s0](results/phase3/cube-single-play-v0/P3-C-WM8-norm-s0.json) | OK | 18/50 | 32/50 | 0.57703 | 0.37049 | 1.1253 | 3.1069 |
 
 The PointMaze before/after comparison also spans the RTX 5090 and RTX 4090. Cube has no official-protocol unnormalized H=8 baseline.
 
@@ -109,6 +109,8 @@ Superseded attempts are archived as nonformal runs and excluded from summary tot
 | B2 | pointmaze-large-navigate-v0 | [P3-PL-QF34-s0](results/phase3/pointmaze-large-navigate-v0/P3-PL-QF34-s0.json) | OK | 4090-edge-04 | NVIDIA GeForce RTX 4090 D | ae41542 | 150000 | 32/50 | 32/50 | 268.836 | 0.03445 | [JSONL](results/phase3/pointmaze-large-navigate-v0/P3-PL-QF34-s0.jsonl) |
 | B2 | pointmaze-large-navigate-v0 | [P3-PL-WM4-s0](results/phase3/pointmaze-large-navigate-v0/P3-PL-WM4-s0.json) | OK | 4090-edge-04 | NVIDIA GeForce RTX 4090 D | ae41542 | 150000 | 35/50 | 39/50 | 457.629 | 0.066711 | [JSONL](results/phase3/pointmaze-large-navigate-v0/P3-PL-WM4-s0.jsonl) |
 | Phase 2 | pointmaze-medium-navigate-v0 | [P2-P-WM8-s0](results/phase2/C/P2-P-WM8-s0.json) (Phase 2) | OK | 5090-edge-11 | NVIDIA GeForce RTX 5090 | bbab663 | 150000 | 32/50 | 45/50 | 459.323 | 0.067114 | [JSONL](results/phase2/C/P2-P-WM8-s0.jsonl) |
+| B3 | pointmaze-medium-navigate-v0 | [P3-PM-WM8-norm-s0](results/phase3/pointmaze-medium-navigate-v0/P3-PM-WM8-norm-s0.json) | OK | 4090-edge-04 | NVIDIA GeForce RTX 4090 D | ae41542 | 150000 | 38/50 | 49/50 | 454.122 | 0.067116 | [JSONL](results/phase3/pointmaze-medium-navigate-v0/P3-PM-WM8-norm-s0.jsonl) |
+| B3 | cube-single-play-v0 | [P3-C-WM8-norm-s0](results/phase3/cube-single-play-v0/P3-C-WM8-norm-s0.json) | OK | 4090-edge-04 | NVIDIA GeForce RTX 4090 D | ae41542 | 150000 | 18/50 | 32/50 | 471.266 | 0.071535 | [JSONL](results/phase3/cube-single-play-v0/P3-C-WM8-norm-s0.jsonl) |
 
 #### World-model diagnostics
 
@@ -128,6 +130,8 @@ Superseded attempts are archived as nonformal runs and excluded from summary tot
 | [P2-P-WM4-s2](results/phase2/C/P2-P-WM4-s2.json) (Phase 2) | 150000 | 6.7228e-05 | 0.0010768 | 0.99882 | 1 | 2.8606 | 0.95839 |
 | [P3-PL-WM4-s0](results/phase3/pointmaze-large-navigate-v0/P3-PL-WM4-s0.json) | 150000 | 7.7145e-05 | 0.00023215 | 0.99925 | 0.98438 | 0.087604 | 0.91164 |
 | [P2-P-WM8-s0](results/phase2/C/P2-P-WM8-s0.json) (Phase 2) | 150000 | 5.6391e-05 | 0.00043008 | 0.99899 | 0.98438 | 3.0079 | 0.90536 |
+| [P3-PM-WM8-norm-s0](results/phase3/pointmaze-medium-navigate-v0/P3-PM-WM8-norm-s0.json) | 150000 | 5.6391e-05 | 0.00043008 | 0.99905 | 1 | 0.18728 | 0.91588 |
+| [P3-C-WM8-norm-s0](results/phase3/cube-single-play-v0/P3-C-WM8-norm-s0.json) | 150000 | 0.00022528 | 0.004465 | 0.97631 | 0.90625 | 0.57703 | 0.37049 |
 
 ## Phase 2 Summary Table
 
