@@ -2,7 +2,7 @@
 
 ## Phase 4 Summary Table
 
-17 core runs · 0 successful · 0 other recorded outcomes · 17 pending.
+17 core runs · 3 successful · 0 other recorded outcomes · 14 pending.
 
 All scores use the frozen 50-episode evaluator. Phase 4 uses H=4, batch size 256, ten Euler steps, full OGBench goal features and geometric relabeling.
 
@@ -82,13 +82,14 @@ The archived first-order scores use RTX 5090. The same-hardware checkpoint repla
 | pointmaze-large-navigate-v0 | Phase 3 B2/B4 | 4090-edge-04 | 150000 | FQL | [39/50](results/phase3/pointmaze-large-navigate-v0/P3-PL-FQL4-s0.json) | [24/50](results/phase3/pointmaze-large-navigate-v0/P3-PL-FQL4-s1.json) | [25/50](results/phase3/pointmaze-large-navigate-v0/P3-PL-FQL4-s2.json) | 88/150 |
 | pointmaze-large-navigate-v0 | Phase 3 B2/B4 | 4090-edge-04 | 150000 | Clipped QF3 | [32/50](results/phase3/pointmaze-large-navigate-v0/P3-PL-QF34-s0.json) | [31/50](results/phase3/pointmaze-large-navigate-v0/P3-PL-QF34-s1.json) | [34/50](results/phase3/pointmaze-large-navigate-v0/P3-PL-QF34-s2.json) | 97/150 |
 | pointmaze-large-navigate-v0 | Phase 3 B2/B4 | 4090-edge-04 | 150000 | Direct-Chunk WM-QF3, gate η = 0.5 | [35/50](results/phase3/pointmaze-large-navigate-v0/P3-PL-WM4-s0.json) | [29/50](results/phase3/pointmaze-large-navigate-v0/P3-PL-WM4-s1.json) | [35/50](results/phase3/pointmaze-large-navigate-v0/P3-PL-WM4-s2.json) | 99/150 |
-| pointmaze-large-navigate-v0 | B1 | 4090-edge-04 | 150000 | Direct-Chunk WM-QF3, gate off | Pending | Pending | Pending | — |
+| pointmaze-large-navigate-v0 | B1 | 4090-edge-04 | 150000 | Direct-Chunk WM-QF3, gate off | [37/50](results/phase4/pointmaze-large-navigate-v0/P4-PL-WM4-nogate-s0.json) | [32/50](results/phase4/pointmaze-large-navigate-v0/P4-PL-WM4-nogate-s1.json) | [37/50](results/phase4/pointmaze-large-navigate-v0/P4-PL-WM4-nogate-s2.json) | 106/150 |
 | antmaze-medium-navigate-v0 | A1 | 5090-edge-11 | 500000 | Direct-Chunk WM-QF3, gate off | Pending | — | — | — |
 | antmaze-medium-navigate-v0 | A1 | 5090-edge-11 | 500000 | Direct-Chunk WM-QF3, gate η = 0.5 | Pending | — | — | — |
 
 | Task | Host | Seed 0 gate-on Δ | Seed 1 gate-on Δ | Seed 2 gate-on Δ | Paired gate-on Δ |
 | --- | --- | --- | --- | --- | --- |
 | cube-single-play-v0 | 5090-edge-11 | +0 | -4 | -2 | -6/150 |
+| pointmaze-large-navigate-v0 | 4090-edge-04 | -2 | -3 | -2 | -7/150 |
 
 #### Optional queue expansions
 
@@ -101,6 +102,17 @@ The archived first-order scores use RTX 5090. The same-hardware checkpoint repla
 
 | Group | Task | Run | Status | Host | GPU | Git | Updates | Final | Best | Final eval seconds | Run wall seconds | Trace |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| B1 | pointmaze-large-navigate-v0 | [P4-PL-WM4-nogate-s0](results/phase4/pointmaze-large-navigate-v0/P4-PL-WM4-nogate-s0.json) | OK | 4090-edge-04 | NVIDIA GeForce RTX 4090 D | 25373fa | 150000 | 37/50 | 38/50 | 5.590 | 456.121 | [JSONL](results/phase4/pointmaze-large-navigate-v0/P4-PL-WM4-nogate-s0.jsonl) |
+| B1 | pointmaze-large-navigate-v0 | [P4-PL-WM4-nogate-s1](results/phase4/pointmaze-large-navigate-v0/P4-PL-WM4-nogate-s1.json) | OK | 4090-edge-04 | NVIDIA GeForce RTX 4090 D | 25373fa | 150000 | 32/50 | 32/50 | 5.549 | 456.695 | [JSONL](results/phase4/pointmaze-large-navigate-v0/P4-PL-WM4-nogate-s1.jsonl) |
+| B1 | pointmaze-large-navigate-v0 | [P4-PL-WM4-nogate-s2](results/phase4/pointmaze-large-navigate-v0/P4-PL-WM4-nogate-s2.json) | OK | 4090-edge-04 | NVIDIA GeForce RTX 4090 D | 25373fa | 150000 | 37/50 | 37/50 | 5.446 | 456.641 | [JSONL](results/phase4/pointmaze-large-navigate-v0/P4-PL-WM4-nogate-s2.jsonl) |
+
+#### World-model diagnostics at the last recorded update
+
+| Run | Update | Raw H-step MSE | Standardized H-step MSE | Reward MSE | Ensemble cosine p50 | Directional keep | Effective WM/CFM |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| [P4-PL-WM4-nogate-s0](results/phase4/pointmaze-large-navigate-v0/P4-PL-WM4-nogate-s0.json) | 150000 | 7.7145e-05 | — | 0.00023215 | 0.99926 | 1 | 0.094949 |
+| [P4-PL-WM4-nogate-s1](results/phase4/pointmaze-large-navigate-v0/P4-PL-WM4-nogate-s1.json) | 150000 | 2.12e-05 | — | 0.010801 | 0.99877 | 1 | 0.0843 |
+| [P4-PL-WM4-nogate-s2](results/phase4/pointmaze-large-navigate-v0/P4-PL-WM4-nogate-s2.json) | 150000 | 2.9003e-05 | — | 0.00089849 | 0.99847 | 1 | 0.25019 |
 
 ## Phase 3 Summary Table
 
