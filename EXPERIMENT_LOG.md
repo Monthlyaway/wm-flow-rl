@@ -8,7 +8,7 @@ Each checkpoint uses the frozen 50-episode evaluation. Phase 1 Section 5 is hist
 
 ### PointMaze matched-horizon verification
 
-19 / 20 new Stage C runs verified.
+20 / 20 new Stage C runs verified.
 
 | Configuration | H | Seed 0 | Seed 1 | Seed 2 | Final total | 25k total |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -18,7 +18,7 @@ Each checkpoint uses the frozen 50-episode evaluation. Phase 1 Section 5 is hist
 | FQL | 8 | 29/50 | 44/50 | 32/50 | 105/150 | 97/150 |
 | Velocity-clipped QF3 | 8 | 37/50 | 36/50 | 46/50 | 119/150 | 106/150 |
 | Direct WM-QF3 | 8 | 32/50 | 34/50 | 47/50 | 113/150 | 94/150 |
-| Original autoregressive E08 | 8 | 42/50 (Phase 1) | 34/50 | — | 76/100 | 77/100 |
+| Original autoregressive E08 | 8 | 42/50 (Phase 1) | 34/50 | 43/50 | 119/150 | 108/150 |
 
 Counts are successful episodes in the corresponding frozen evaluations.
 
@@ -30,7 +30,7 @@ Counts are successful episodes in the corresponding frozen evaluations.
 | 4 | Velocity-clipped QF3 | -4 | +11 | +3 | +10/150 |
 | 8 | FQL | +3 | -10 | +15 | +8/150 |
 | 8 | Velocity-clipped QF3 | -5 | -2 | +1 | -6/150 |
-| 8 | Original autoregressive E08 | -10 | +0 | — | -10/100 |
+| 8 | Original autoregressive E08 | -10 | +0 | +4 | -6/150 |
 
 Stage C horizon-matched comparisons are descriptive. The legacy E08 comparison also changes the model and policy-gradient scheme.
 
@@ -47,6 +47,7 @@ Stage C horizon-matched comparisons are descriptive. The legacy E08 comparison a
 | B | [P2-C2-s0](results/phase2/B/P2-C2-s0.json) | cube-single-play-v0 | 4 | 0 | cube-xyz | geometric + 0.25 success stratum | 150000 | 0.92 | 0.94 | 485.4132143430179 | 0.07012864 | 350aea7 | OK |
 | B | [P2-C3-s0](results/phase2/B/P2-C3-s0.json) | cube-single-play-v0 | 8 | 0 | cube-xyz | geometric + 0.25 success stratum | 150000 | 0.46 | 0.54 | 505.0620250060456 | 0.071533568 | bfd52d8 | OK |
 | C | [P2-P-E08-s1](results/phase2/C/P2-P-E08-s1.json) | pointmaze-medium-navigate-v0 | 8 | 1 | full | geometric | 150000 | 0.68 | 0.84 | 567.6627822929295 | 0.100102144 | fbfa382 | OK |
+| C | [P2-P-E08-s2](results/phase2/C/P2-P-E08-s2.json) | pointmaze-medium-navigate-v0 | 8 | 2 | full | geometric | 150000 | 0.86 | 0.88 | 566.8636417259695 | 0.100102144 | d69ed60 | OK |
 | C | [P2-P-FQL4-s0](results/phase2/C/P2-P-FQL4-s0.json) | pointmaze-medium-navigate-v0 | 4 | 0 | full | geometric | 150000 | 0.8 | 0.88 | 306.37458104500547 | 0.037202432 | 1591f38 | OK |
 | C | [P2-P-FQL4-s1](results/phase2/C/P2-P-FQL4-s1.json) | pointmaze-medium-navigate-v0 | 4 | 1 | full | geometric | 150000 | 0.9 | 0.9 | 306.31358170800377 | 0.037202432 | 72c9a70 | OK |
 | C | [P2-P-FQL4-s2](results/phase2/C/P2-P-FQL4-s2.json) | pointmaze-medium-navigate-v0 | 4 | 2 | full | geometric | 150000 | 0.8 | 0.8 | 307.61059310496785 | 0.037202432 | 7a316e3 | OK |
@@ -77,6 +78,7 @@ Stage C horizon-matched comparisons are descriptive. The legacy E08 comparison a
 - [P2-C2-s0](results/phase2/B/P2-C2-s0.json) 25000 → 0.76, 50000 → 0.58, 75000 → 0.94, 100000 → 0.94, 125000 → 0.9, 150000 → 0.92.
 - [P2-C3-s0](results/phase2/B/P2-C3-s0.json) 25000 → 0.2, 50000 → 0.18, 75000 → 0.52, 100000 → 0.22, 125000 → 0.54, 150000 → 0.46.
 - [P2-P-E08-s1](results/phase2/C/P2-P-E08-s1.json) 25000 → 0.84, 50000 → 0.7, 75000 → 0.56, 100000 → 0.72, 125000 → 0.6, 150000 → 0.68.
+- [P2-P-E08-s2](results/phase2/C/P2-P-E08-s2.json) 25000 → 0.62, 50000 → 0.54, 75000 → 0.88, 100000 → 0.8, 125000 → 0.64, 150000 → 0.86.
 - [P2-P-FQL4-s0](results/phase2/C/P2-P-FQL4-s0.json) 25000 → 0.64, 50000 → 0.88, 75000 → 0.7, 100000 → 0.68, 125000 → 0.76, 150000 → 0.8.
 - [P2-P-FQL4-s1](results/phase2/C/P2-P-FQL4-s1.json) 25000 → 0.6, 50000 → 0.58, 75000 → 0.78, 100000 → 0.8, 125000 → 0.64, 150000 → 0.9.
 - [P2-P-FQL4-s2](results/phase2/C/P2-P-FQL4-s2.json) 25000 → 0.4, 50000 → 0.5, 75000 → 0.58, 100000 → 0.62, 125000 → 0.8, 150000 → 0.8.
@@ -156,6 +158,7 @@ Stage C horizon-matched comparisons are descriptive. The legacy E08 comparison a
 | [P2-C2-s0](results/phase2/B/P2-C2-s0.json) | 150000 | — | 0.00043240623199380934 | 3.0961793527239934e-05 | 0.02315540425479412 / 1.4948203563690186 / 3.5695056915283203 | 0.932812511920929 | 0.8354988098144531 | 0.875 | 0.5790291428565979 | 0.41190874576568604 | 0.8238174915313721 | 0.4365123212337494 |
 | [P2-C3-s0](results/phase2/B/P2-C3-s0.json) | 150000 | — | 0.00038895796751603484 | 0.004014670383185148 | 0.04789874330163002 / 2.2683534622192383 / 7.070950508117676 | 0.905468761920929 | 0.8777495622634888 | 0.8125 | 0.6026832461357117 | 1.5490729808807373 | 3.0981459617614746 | 0.2394028902053833 |
 | [P2-P-E08-s1](results/phase2/C/P2-P-E08-s1.json) | 150000 | 1.7526901501696557e-05 | 0.0007639413233846426 | — | 0.031599901616573334 / 0.1380147933959961 / 0.22874103486537933 | 0.572265625 | — | — | — | 0.002778417896479368 | 0.002778417896479368 | 0.8796034455299377 |
+| [P2-P-E08-s2](results/phase2/C/P2-P-E08-s2.json) | 150000 | 1.5246617294906173e-05 | 0.0005981541471555829 | — | 0.03380840644240379 / 0.14815138280391693 / 0.6510460376739502 | 0.646484375 | — | — | — | 0.0020902748219668865 | 0.0020902748219668865 | 0.8869140148162842 |
 | [P2-P-WM4-s0](results/phase2/C/P2-P-WM4-s0.json) | 150000 | — | 4.657144017983228e-05 | 0.0003492137184366584 | 0.024008050560951233 / 0.05178004875779152 / 2.600665330886841 | 0.751953125 | 0.999183177947998 | 0.984375 | 0.9770705103874207 | 0.46045130491256714 | 0.9209026098251343 | 0.906851589679718 |
 | [P2-P-WM4-s1](results/phase2/C/P2-P-WM4-s1.json) | 150000 | — | 2.589778887340799e-05 | 5.2752743613382336e-06 | 0.02412860468029976 / 0.052327144891023636 / 0.16500543057918549 | 0.740234375 | 0.9992784261703491 | 1.0 | 0.9810521602630615 | 0.05168580263853073 | 0.10337160527706146 | 0.8843318819999695 |
 | [P2-P-WM4-s2](results/phase2/C/P2-P-WM4-s2.json) | 150000 | — | 6.722836405970156e-05 | 0.0010768236825242639 | 0.024213774129748344 / 0.07254309952259064 / 3.876964569091797 | 0.771484375 | 0.9988158941268921 | 1.0 | 0.9954780340194702 | 1.4303078651428223 | 2.8606157302856445 | 0.9583854675292969 |
