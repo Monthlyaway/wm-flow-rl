@@ -1,5 +1,99 @@
 # WM-QF3 experiment log
 
+## Phase 4 Summary Table
+
+17 core runs · 0 successful · 0 other recorded outcomes · 17 pending.
+
+All scores use the frozen 50-episode evaluator. Phase 4 uses H=4, batch size 256, ten Euler steps, full OGBench goal features and geometric relabeling.
+
+### Hard OGBench training screen, seed 0 and H=4
+
+| Task | Host | Updates | FQL | Clipped QF3 | Direct-Chunk WM-QF3, gate off | Direct-Chunk WM-QF3, gate η = 0.5 |
+| --- | --- | --- | --- | --- | --- | --- |
+| antmaze-medium-navigate-v0 | 5090-edge-11 | 500,000 | Pending | Pending | Pending | Pending |
+| cube-double-play-v0 | 5090-edge-11 | 500,000 | Pending | Pending | Pending | Pending |
+
+#### Held-out H-step state prediction error
+
+Raw MSE uses the original observation coordinates. Standardized MSE is dimensionless and uses the offline training split standard deviation. The 100k columns align update counts. The Phase 3 references use the gate-on arm.
+
+| Task | Phase 4 method | Phase 3 gate-on raw, 100k | Phase 4 raw, 100k | Phase 3 gate-on raw, 150k | Phase 4 final raw | Phase 4 final standardized |
+| --- | --- | --- | --- | --- | --- | --- |
+| antmaze-medium-navigate-v0 | Direct-Chunk WM-QF3, gate off | [0.14643](results/phase3/antmaze-medium-navigate-v0/P3-AM-WM4-s0.json) | — | [0.10683](results/phase3/antmaze-medium-navigate-v0/P3-AM-WM4-s0.json) | — | — |
+| antmaze-medium-navigate-v0 | Direct-Chunk WM-QF3, gate η = 0.5 | [0.14643](results/phase3/antmaze-medium-navigate-v0/P3-AM-WM4-s0.json) | — | [0.10683](results/phase3/antmaze-medium-navigate-v0/P3-AM-WM4-s0.json) | — | — |
+| cube-double-play-v0 | Direct-Chunk WM-QF3, gate off | [0.00038295](results/phase3/cube-double-play-v0/P3-CD-WM4-s0.json) | — | [0.00026719](results/phase3/cube-double-play-v0/P3-CD-WM4-s0.json) | — | — |
+| cube-double-play-v0 | Direct-Chunk WM-QF3, gate η = 0.5 | [0.00038295](results/phase3/cube-double-play-v0/P3-CD-WM4-s0.json) | — | [0.00026719](results/phase3/cube-double-play-v0/P3-CD-WM4-s0.json) | — | — |
+
+[Matched 5k-update AntMaze pilot](results/phase4/wm-obs-norm-smoke.json) on 5090-edge-11. Both standardized errors use the same training-split standard deviations and fixed hold-out batches.
+
+| Training objective | Seed | Raw H-step MSE | Standardized H-step MSE |
+| --- | --- | --- | --- |
+| Unnormalized training | 0 | 0.3645 | 0.24382 |
+| Observation-normalized training | 0 | 0.31251 | 0.15694 |
+
+### First-order WM-QF3 and zeroth-order MAC-RS-16
+
+The archived first-order scores use RTX 5090. The same-hardware checkpoint replay and MAC-RS runs use RTX 4090 D. Eval wall time includes simulation and policy execution over the frozen 50 episodes. Episode termination changes the number of environment transitions.
+
+| Task | Arm | Final successes | Median eval seconds across recorded seeds |
+| --- | --- | --- | --- |
+| cube-single-play-v0 | MAC-RS-16 | — | — |
+| cube-single-play-v0 | First-order archived | 140/150 | 5.811 |
+| cube-single-play-v0 | First-order checkpoint replay | — | — |
+| pointmaze-medium-navigate-v0 | MAC-RS-16 | — | — |
+| pointmaze-medium-navigate-v0 | First-order archived | 137/150 | 4.357 |
+| pointmaze-medium-navigate-v0 | First-order checkpoint replay | — | — |
+
+| Task | Seed | Arm | Host | Final successes | Eval seconds | Env transitions | Eval ms per env transition |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| cube-single-play-v0 | 0 | MAC-RS-16 | 4090-edge-04 | Pending | — | — | — |
+| cube-single-play-v0 | 0 | Direct-Chunk WM-QF3, gate off, archived | 5090-edge-11 | [46/50](results/phase3/cube-single-play-v0/P3-C-WM4-nogate-s0.json) | 5.811 | 4348 | 1.337 |
+| cube-single-play-v0 | 0 | First-order checkpoint replay | 4090-edge-04 | Pending | — | — | — |
+| cube-single-play-v0 | 1 | MAC-RS-16 | 4090-edge-04 | Pending | — | — | — |
+| cube-single-play-v0 | 1 | Direct-Chunk WM-QF3, gate off, archived | 5090-edge-11 | [47/50](results/phase3/cube-single-play-v0/P3-C-WM4-nogate-s1.json) | 6.231 | 4673 | 1.333 |
+| cube-single-play-v0 | 1 | First-order checkpoint replay | 4090-edge-04 | Pending | — | — | — |
+| cube-single-play-v0 | 2 | MAC-RS-16 | 4090-edge-04 | Pending | — | — | — |
+| cube-single-play-v0 | 2 | Direct-Chunk WM-QF3, gate off, archived | 5090-edge-11 | [47/50](results/phase3/cube-single-play-v0/P3-C-WM4-nogate-s2.json) | 5.575 | 3931 | 1.418 |
+| cube-single-play-v0 | 2 | First-order checkpoint replay | 4090-edge-04 | Pending | — | — | — |
+| pointmaze-medium-navigate-v0 | 0 | MAC-RS-16 | 4090-edge-04 | Pending | — | — | — |
+| pointmaze-medium-navigate-v0 | 0 | Direct-Chunk WM-QF3, gate η = 0.5, archived | 5090-edge-11 | [42/50](results/phase2/C/P2-P-WM4-s0.json) | 5.086 | 26445 | 0.192 |
+| pointmaze-medium-navigate-v0 | 0 | First-order checkpoint replay | 4090-edge-04 | Pending | — | — | — |
+| pointmaze-medium-navigate-v0 | 1 | MAC-RS-16 | 4090-edge-04 | Pending | — | — | — |
+| pointmaze-medium-navigate-v0 | 1 | Direct-Chunk WM-QF3, gate η = 0.5, archived | 5090-edge-11 | [49/50](results/phase2/C/P2-P-WM4-s1.json) | 3.653 | 17646 | 0.207 |
+| pointmaze-medium-navigate-v0 | 1 | First-order checkpoint replay | 4090-edge-04 | Pending | — | — | — |
+| pointmaze-medium-navigate-v0 | 2 | MAC-RS-16 | 4090-edge-04 | Pending | — | — | — |
+| pointmaze-medium-navigate-v0 | 2 | Direct-Chunk WM-QF3, gate η = 0.5, archived | 5090-edge-11 | [46/50](results/phase2/C/P2-P-WM4-s2.json) | 4.357 | 18270 | 0.238 |
+| pointmaze-medium-navigate-v0 | 2 | First-order checkpoint replay | 4090-edge-04 | Pending | — | — | — |
+
+### Same-host directional-gate ablation
+
+| Task | Group | Host | Updates | Arm | Seed 0 | Seed 1 | Seed 2 | Final successes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| cube-single-play-v0 | Phase 3 A1 | 5090-edge-11 | 150000 | Direct-Chunk WM-QF3, gate off | [46/50](results/phase3/cube-single-play-v0/P3-C-WM4-nogate-s0.json) | [47/50](results/phase3/cube-single-play-v0/P3-C-WM4-nogate-s1.json) | [47/50](results/phase3/cube-single-play-v0/P3-C-WM4-nogate-s2.json) | 140/150 |
+| cube-single-play-v0 | Phase 3 A1 | 5090-edge-11 | 150000 | Direct-Chunk WM-QF3, gate η = 0.5 | [46/50](results/phase3/cube-single-play-v0/P3-C-WM4-gate-s0.json) | [43/50](results/phase3/cube-single-play-v0/P3-C-WM4-gate-s1.json) | [45/50](results/phase3/cube-single-play-v0/P3-C-WM4-gate-s2.json) | 134/150 |
+| pointmaze-large-navigate-v0 | Phase 3 B2/B4 | 4090-edge-04 | 150000 | FQL | [39/50](results/phase3/pointmaze-large-navigate-v0/P3-PL-FQL4-s0.json) | [24/50](results/phase3/pointmaze-large-navigate-v0/P3-PL-FQL4-s1.json) | [25/50](results/phase3/pointmaze-large-navigate-v0/P3-PL-FQL4-s2.json) | 88/150 |
+| pointmaze-large-navigate-v0 | Phase 3 B2/B4 | 4090-edge-04 | 150000 | Clipped QF3 | [32/50](results/phase3/pointmaze-large-navigate-v0/P3-PL-QF34-s0.json) | [31/50](results/phase3/pointmaze-large-navigate-v0/P3-PL-QF34-s1.json) | [34/50](results/phase3/pointmaze-large-navigate-v0/P3-PL-QF34-s2.json) | 97/150 |
+| pointmaze-large-navigate-v0 | Phase 3 B2/B4 | 4090-edge-04 | 150000 | Direct-Chunk WM-QF3, gate η = 0.5 | [35/50](results/phase3/pointmaze-large-navigate-v0/P3-PL-WM4-s0.json) | [29/50](results/phase3/pointmaze-large-navigate-v0/P3-PL-WM4-s1.json) | [35/50](results/phase3/pointmaze-large-navigate-v0/P3-PL-WM4-s2.json) | 99/150 |
+| pointmaze-large-navigate-v0 | B1 | 4090-edge-04 | 150000 | Direct-Chunk WM-QF3, gate off | Pending | Pending | Pending | — |
+| antmaze-medium-navigate-v0 | A1 | 5090-edge-11 | 500000 | Direct-Chunk WM-QF3, gate off | Pending | — | — | — |
+| antmaze-medium-navigate-v0 | A1 | 5090-edge-11 | 500000 | Direct-Chunk WM-QF3, gate η = 0.5 | Pending | — | — | — |
+
+| Task | Host | Seed 0 gate-on Δ | Seed 1 gate-on Δ | Seed 2 gate-on Δ | Paired gate-on Δ |
+| --- | --- | --- | --- | --- | --- |
+| cube-single-play-v0 | 5090-edge-11 | +0 | -4 | -2 | -6/150 |
+
+#### Optional queue expansions
+
+| Group | Task | Host | Decision | Reason |
+| --- | --- | --- | --- | --- |
+| A3 | — | — | Pending | — |
+| B3 | — | — | Pending | — |
+
+### Phase 4 run records
+
+| Group | Task | Run | Status | Host | GPU | Git | Updates | Final | Best | Final eval seconds | Run wall seconds | Trace |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+
 ## Phase 3 Summary Table
 
 Of 22 core runs, 22 have an OK result, 0 failed, 0 were skipped and 0 are pending.

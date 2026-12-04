@@ -64,18 +64,19 @@ def stop_child(child):
         child.wait()
 
 
-def launch(command, stdout):
+def launch(command, stdout, *, timeout_s=None):
     ensure_idle()
+    timeout_s = TIME_LIMIT_S if timeout_s is None else timeout_s
     start = time.monotonic()
     with stdout.open("w") as logfile, subprocess.Popen(
         command, stdout=logfile, stderr=subprocess.STDOUT,
     ) as child:
         try:
             while True:
-                remaining = TIME_LIMIT_S - (time.monotonic() - start)
+                remaining = timeout_s - (time.monotonic() - start)
                 if remaining <= 0:
                     stop_child(child)
-                    return "Timeout", f"Run exceeded {TIME_LIMIT_S} wall seconds"
+                    return "Timeout", f"Run exceeded {timeout_s} wall seconds"
                 try:
                     return_code = child.wait(timeout=min(5, remaining))
                 except subprocess.TimeoutExpired:

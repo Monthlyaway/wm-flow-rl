@@ -7,12 +7,14 @@ import gymnasium as gym
 import numpy as np
 
 
+SCENE_TASK = "scene-play-v0"
 OGBENCH_TASKS = (
     "cube-single-play-v0",
     "pointmaze-medium-navigate-v0",
     "pointmaze-large-navigate-v0",
     "antmaze-medium-navigate-v0",
     "cube-double-play-v0",
+    SCENE_TASK,
 )
 MUJOCO_TASKS = ("HalfCheetah-v5", "Ant-v5")
 TASKS = OGBENCH_TASKS + MUJOCO_TASKS
@@ -75,17 +77,20 @@ def _environment(task, dataset_dir):
     if task in OGBENCH_TASKS:
         import ogbench
 
-        if task in ("cube-single-play-v0", "cube-double-play-v0"):
-            from ogbench.manipspace.envs.cube_env import CubeEnv
+        if task in ("cube-single-play-v0", "cube-double-play-v0", SCENE_TASK):
+            if task == SCENE_TASK:
+                from ogbench.manipspace.envs.scene_env import SceneEnv as ManipulationEnv
+            else:
+                from ogbench.manipspace.envs.cube_env import CubeEnv as ManipulationEnv
 
-            class SeededCube(CubeEnv):
+            class SeededManipulation(ManipulationEnv):
                 # The original property returns a fresh Box for each reset-time sample.
                 @cached_property
                 def action_space(self):
                     return super().action_space
 
             env_id = task.replace("-play-", "-")
-            env = gym.make(replace(gym.spec(env_id), entry_point=SeededCube))
+            env = gym.make(replace(gym.spec(env_id), entry_point=SeededManipulation))
         else:
             options = {} if dataset_dir is None else {"dataset_dir": dataset_dir}
             env = ogbench.make_env_and_datasets(task, env_only=True, **options)

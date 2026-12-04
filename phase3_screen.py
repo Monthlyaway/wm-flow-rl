@@ -100,11 +100,11 @@ def execution_machine():
     return {"alias": alias, "hostname": hostname, "gpu": gpu, "gpu_uuid": uuid, "driver": driver}
 
 
-def run_one(group, run, seed, machine):
+def run_one(group, run, seed, machine, *, phase=3, base=BASE, raw_root=RAW, timeout_s=None):
     name = f"{run.name}-s{seed}"
-    result = BASE / run.task / f"{name}.json"
+    result = base / run.task / f"{name}.json"
     trace = result.with_suffix(".jsonl")
-    raw = RAW / group / name
+    raw = raw_root / group / name
     stdout, raw_result = raw.with_suffix(".log"), raw.with_suffix(".train.json")
     raw.parent.mkdir(parents=True, exist_ok=True)
     result.parent.mkdir(parents=True, exist_ok=True)
@@ -125,7 +125,7 @@ def run_one(group, run, seed, machine):
         started = time.monotonic()
         timing = {"started_unix_s": time.time()}
         write_json(timing_file, timing)
-        status, error = launch(command, stdout)
+        status, error = launch(command, stdout, timeout_s=timeout_s)
         timing["finished_unix_s"] = time.time()
         write_json(timing_file, timing)
         events, errors = read_events(stdout)
@@ -134,7 +134,7 @@ def run_one(group, run, seed, machine):
         else:
             summary = failure_summary(status, error, revision, settings, events, errors, time.monotonic() - started)
 
-    summary.update(phase=3, group=group, run_id=name, stdout=str(stdout), **timing,
+    summary.update(phase=phase, group=group, run_id=name, stdout=str(stdout), **timing,
                    host=machine["alias"], gpu_model=machine["gpu"], machine=machine)
     tmp = trace.with_suffix(".jsonl.tmp")
     tmp.write_text("".join(json.dumps(event, allow_nan=False) + "\n" for event in events))

@@ -43,21 +43,31 @@ class _ResidualWorldModel(nn.Module):
     def initial_states(self, obs):
         return obs.unsqueeze(0).expand(self.ensemble_size, -1, -1)
 
-    def _predict(self, states, member_actions, freeze_parameters):
+    def _output(self, states, member_actions, freeze_parameters):
         hidden = torch.cat((states, member_actions), dim=-1)
         for layer in self.hidden_layers:
             hidden = F.silu(F.layer_norm(layer(hidden, freeze_parameters), (self.hidden_dim,)))
-        output = self.output(hidden, freeze_parameters)
-        next_states = states[..., :self.state_dim] + output[..., :-1]
+        return self.output(hidden, freeze_parameters)
+
+    def _next_states(self, states, delta):
+        next_states = states[..., :self.state_dim] + delta
         if self.goal_dim:
             next_states = torch.cat((next_states, states[..., self.state_dim:]), dim=-1)
-        return next_states, output[..., -1:]
+        return next_states
+
+    def _predict(self, states, member_actions, freeze_parameters):
+        output = self._output(states, member_actions, freeze_parameters)
+        return self._next_states(states, output[..., :-1]), output[..., -1:]
 
     def state_error(self, predicted, actual):
         return (predicted[..., :self.state_dim] - actual[..., :self.state_dim]).square()
 
     def _bootstrap_loss(self, predicted_states, predicted_rewards, next_obs, rewards):
-        state_error = self.state_error(predicted_states, next_obs).mean(dim=-1)
+        state_error = self.state_error(predicted_states, next_obs)
+        return self._bootstrap_errors(state_error, predicted_rewards, rewards)
+
+    def _bootstrap_errors(self, state_error, predicted_rewards, rewards):
+        state_error = state_error.mean(dim=-1)
         reward_error = (predicted_rewards - rewards).square().squeeze(-1)
         # Independent bootstrap masks keep the members trained on different replay subsets.
         member_mask = (torch.rand_like(state_error) < 0.8).to(state_error.dtype)
@@ -95,15 +105,32 @@ class WorldModel(_ResidualWorldModel):
 class DirectChunkWorldModel(_ResidualWorldModel):
     """Three independent models of the state delta and discounted return of a full chunk."""
 
-    def __init__(self, obs_dim, action_dim, hidden_dim, goal_dim, horizon):
+    def __init__(self, obs_dim, action_dim, hidden_dim, goal_dim, horizon, *, obs_norm=False):
         if horizon <= 0:
             raise ValueError("Chunk horizon must be positive.")
         super().__init__(obs_dim, action_dim * horizon, hidden_dim, goal_dim, ensemble_size=3)
         self.horizon = horizon
         self.action_dim = action_dim
+        if obs_norm and goal_dim not in (0, self.state_dim):
+            raise ValueError("World-model normalization requires full observation goals or no goals.")
+        self.register_buffer("obs_mean", torch.zeros(self.state_dim) if obs_norm else None)
+        self.register_buffer("obs_std", torch.ones(self.state_dim) if obs_norm else None)
 
-    def step(self, obs, actions, *, freeze_parameters=False):
-        """Predict [E,B,S] endpoint states and [E,B,1] chunk returns in one pass."""
+    @torch.no_grad()
+    def set_obs_stats(self, obs_mean, obs_std):
+        """Install the offline training split's state-coordinate statistics."""
+        if self.obs_std is None:
+            raise ValueError("World-model observation normalization is disabled.")
+        mean = torch.as_tensor(obs_mean, device=self.obs_mean.device, dtype=self.obs_mean.dtype)
+        std = torch.as_tensor(obs_std, device=self.obs_std.device, dtype=self.obs_std.dtype)
+        if mean.shape != self.obs_mean.shape or std.shape != self.obs_std.shape:
+            raise ValueError(f"Expected one mean and standard deviation per state coordinate ({self.state_dim}).")
+        if not torch.isfinite(mean).all() or not torch.isfinite(std).all() or (std < 0).any():
+            raise ValueError("World-model observation statistics must be finite, with nonnegative standard deviations.")
+        self.obs_mean.copy_(mean)
+        self.obs_std.copy_(std.clamp_min(1e-3))
+
+    def _chunk_output(self, obs, actions, freeze_parameters):
         if obs.ndim != 2 or obs.shape[-1] != self.state_dim + self.goal_dim:
             raise ValueError(f"Expected [B,S] observations, got shape {tuple(obs.shape)}.")
         expected = (obs.shape[0], self.horizon, self.action_dim)
@@ -114,12 +141,30 @@ class DirectChunkWorldModel(_ResidualWorldModel):
         member_actions = actions.flatten(start_dim=-2)
         if actions.ndim == 3:
             member_actions = member_actions.unsqueeze(0).expand(self.ensemble_size, -1, -1)
-        return self._predict(self.initial_states(obs), member_actions, freeze_parameters)
+        if self.obs_std is not None:
+            # Future goals are copies of observations from the same training split.
+            components = obs.reshape(obs.shape[0], 1 + bool(self.goal_dim), self.state_dim)
+            obs = ((components - self.obs_mean) / self.obs_std).flatten(1)
+        return self._output(self.initial_states(obs), member_actions, freeze_parameters)
+
+    def step(self, obs, actions, *, freeze_parameters=False):
+        """Predict raw [E,B,S] endpoint states and [E,B,1] chunk returns."""
+        output = self._chunk_output(obs, actions, freeze_parameters)
+        delta = output[..., :-1]
+        if self.obs_std is not None:
+            delta = delta * self.obs_std
+        states = self._next_states(self.initial_states(obs), delta)
+        return states, output[..., -1:]
 
     def loss(self, obs, actions, next_obs, discounted_returns):
         if discounted_returns.ndim == 1:
             discounted_returns = discounted_returns.unsqueeze(-1)
         if next_obs.shape != obs.shape or discounted_returns.shape != (obs.shape[0], 1):
             raise ValueError("Chunk targets require [B,S] endpoint states and one discounted return per row.")
+        if self.obs_std is not None:
+            output = self._chunk_output(obs, actions, freeze_parameters=False)
+            target_delta = (next_obs[..., :self.state_dim] - obs[..., :self.state_dim]) / self.obs_std
+            state_error = (output[..., :-1] - target_delta).square()
+            return self._bootstrap_errors(state_error, output[..., -1:], discounted_returns)
         predicted_states, predicted_returns = self.step(obs, actions)
         return self._bootstrap_loss(predicted_states, predicted_returns, next_obs, discounted_returns)

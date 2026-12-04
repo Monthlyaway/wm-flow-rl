@@ -3,7 +3,7 @@
 import numpy as np
 import torch
 
-from envs import make_eval_env
+from envs import SCENE_TASK, make_eval_env
 
 
 TASK = "cube-single-play-v0"
@@ -15,6 +15,8 @@ GOAL_GEOMETRY = {
     "pointmaze-large-navigate-v0": (slice(0, 2), 1, 2, 1.0),
     "antmaze-medium-navigate-v0": (slice(0, 2), 1, 2, 0.5),
     "cube-double-play-v0": ((14, 15, 16, 21, 22, 23), 2, 3, 0.04),
+    # Scene concatenates cube XYZ, drawer/window slide positions, and two button states.
+    SCENE_TASK: ((14, 15, 16, 23, 24), 1, 7, 0.04),
 }
 SUCCESS_BANK_TARGET = 8_192
 SUCCESS_BANK_MAX_PROPOSALS = 1_048_576
@@ -30,9 +32,16 @@ class OfflineSampler:
         if not 0 <= chunk_hit_fraction <= 1:
             raise ValueError("Chunk hit fraction must be in [0, 1].")
         position_index, self.goal_position_count, position_dim, self.goal_tolerance = GOAL_GEOMETRY[task]
+        self.task = task
         self.observations = np.asarray(data["observations"], dtype=np.float32)
         self.actions = np.asarray(data["actions"], dtype=np.float32)
-        self.achieved_positions = np.ascontiguousarray(data["qpos"][:, position_index])
+        positions = data["qpos"][:, position_index]
+        if task == SCENE_TASK:
+            buttons = np.asarray(data.get("button_states"))
+            if buttons.shape != (len(self.observations), 2) or not ((buttons == 0) | (buttons == 1)).all():
+                raise ValueError("OGBench Scene requires two binary button states per observation.")
+            positions = np.column_stack((positions, buttons))
+        self.achieved_positions = np.ascontiguousarray(positions)
         valid = np.asarray(data["valids"], dtype=bool)
         size = len(self.observations)
         if (self.observations.ndim != 2 or self.actions.ndim != 2
@@ -67,6 +76,11 @@ class OfflineSampler:
         return eligible
 
     def _goal_distances(self, displacement):
+        if self.task == SCENE_TASK:
+            cube_distance = np.linalg.norm(displacement[..., :3], axis=-1)
+            slide_distance = np.abs(displacement[..., 3:5]).max(axis=-1)
+            button_mismatch = (displacement[..., 5:] != 0).any(axis=-1)
+            return np.where(button_mismatch, np.inf, np.maximum(cube_distance, slide_distance))
         if self.goal_position_count == 1:
             return np.linalg.norm(displacement, axis=-1)
         # All named cubes must be within the radius of their own target.

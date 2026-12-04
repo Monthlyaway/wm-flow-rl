@@ -84,7 +84,8 @@ class Agent(ActorCritic):
             if not math.isfinite(self.direct_cfm_weight) or self.direct_cfm_weight <= 0:
                 raise ValueError("Direct WM CFM weight must be finite and positive.")
             self.world_model = DirectChunkWorldModel(
-                obs_dim, action_dim, config.hidden_dim, goal_dim, self.horizon
+                obs_dim, action_dim, config.hidden_dim, goal_dim, self.horizon,
+                obs_norm=getattr(config, "wm_obs_norm", False),
             ).to(device)
         else:
             self.world_model = WorldModel(obs_dim, action_dim, config.hidden_dim, goal_dim).to(device)
@@ -111,14 +112,18 @@ class Agent(ActorCritic):
         chunks = self.flow.integrate(member_states.flatten(end_dim=1), shared_noise, self.flow_steps)
         return chunks.reshape(members, batch_size, self.flow.action_dim)
 
+    def direct_member_returns(self, obs, actions, generator=None):
+        """Score each direct model member's chunk return with a target-critic bootstrap."""
+        states, rewards = self.world_model.step(obs, actions, freeze_parameters=True)
+        tail_chunks = self.sample_member_chunks(states.detach(), generator)
+        tail_values = self.target_critic.minimum(states, tail_chunks)
+        return rewards + self.critic_discount * tail_values
+
     def member_return_gradients(self, obs, base, generator=None):
         """Differentiate each direct model member's return through its own action chunk."""
         members = self.world_model.ensemble_size
         actions = base.detach().unsqueeze(0).expand(members, -1, -1, -1).clone().requires_grad_(True)
-        states, rewards = self.world_model.step(obs, actions, freeze_parameters=True)
-        tail_chunks = self.sample_member_chunks(states.detach(), generator)
-        tail_values = self.target_critic.minimum(states, tail_chunks)
-        returns = rewards + self.critic_discount * tail_values
+        returns = self.direct_member_returns(obs, actions, generator)
         return torch.autograd.grad(returns.sum(), actions)[0]
 
     def _return_gradient(self, obs, endpoint, generator=None):
@@ -238,7 +243,7 @@ class Agent(ActorCritic):
         cfm_loss, query, tau, velocity_keep = self._direct_flow_terms(chunk_obs, chunk_actions)
         guidance = cfm_loss.new_zeros(())
         normalization = {}
-        if self.updates >= self.wm_warmup:
+        if self.lambda_wm != 0 and self.updates >= self.wm_warmup:
             guidance, _, _, _, _, normalization = self._direct_guidance(chunk_obs, query, tau, velocity_keep)
         actor_loss = self.direct_cfm_weight * cfm_loss - self.lambda_wm * guidance
         self.actor_optimizer.zero_grad(set_to_none=True)
@@ -306,9 +311,13 @@ class Agent(ActorCritic):
     def _diagnostics_direct(self, batch):
         chunk_obs = batch["chunk_obs"]
         chunk_actions = batch["chunk_actions"]
+        state_metrics = {}
         with torch.no_grad():
             states, rewards = self.world_model.step(chunk_obs, chunk_actions)
-            step_mse = self.world_model.state_error(states.mean(dim=0), batch["chunk_next_obs"][:, -1]).mean()
+            error = self.world_model.state_error(states.mean(dim=0), batch["chunk_next_obs"][:, -1])
+            step_mse = error.mean()
+            if self.world_model.obs_std is not None:
+                state_metrics["wm_normalized_mse_Hstep"] = (error / self.world_model.obs_std.square()).mean()
             target_returns = self.critic_batch(batch)["rewards"]
             reward_mse = (rewards.mean(dim=0) - target_returns).square().mean()
 
@@ -332,6 +341,7 @@ class Agent(ActorCritic):
         return {
             "wm_mse_1step": None,
             "wm_mse_Hstep": step_mse,
+            **state_metrics,
             "wm_reward_mse_Hstep": reward_mse,
             "grad_norm_p50": norms.median(),
             "grad_norm_p95": norms.quantile(0.95),
