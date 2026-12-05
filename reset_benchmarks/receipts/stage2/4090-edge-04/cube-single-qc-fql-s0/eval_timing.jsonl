@@ -1,0 +1,11 @@
+{"seconds": 5.828855700790882, "transitions": 4360, "episodes": 50, "successes": 40, "success": 0.8, "ms_per_transition": 1.3368935093557068, "updates": 100000}
+{"seconds": 4.44647348113358, "transitions": 3028, "episodes": 50, "successes": 50, "success": 1.0, "ms_per_transition": 1.4684522725011824, "updates": 200000}
+{"seconds": 4.421380953863263, "transitions": 3036, "episodes": 50, "successes": 50, "success": 1.0, "ms_per_transition": 1.456317837240864, "updates": 300000}
+{"seconds": 4.810777690261602, "transitions": 3502, "episodes": 50, "successes": 46, "success": 0.92, "ms_per_transition": 1.3737229269736158, "updates": 400000}
+{"seconds": 4.787265432998538, "transitions": 3391, "episodes": 50, "successes": 47, "success": 0.94, "ms_per_transition": 1.4117562468294125, "updates": 500000}
+{"seconds": 4.584560723975301, "transitions": 3264, "episodes": 50, "successes": 49, "success": 0.98, "ms_per_transition": 1.4045835551394916, "updates": 600000}
+{"seconds": 4.836385924369097, "transitions": 3350, "episodes": 50, "successes": 48, "success": 0.96, "ms_per_transition": 1.4436972908564467, "updates": 700000}
+{"seconds": 4.9404503386467695, "transitions": 3647, "episodes": 50, "successes": 45, "success": 0.9, "ms_per_transition": 1.3546614583621523, "updates": 800000}
+{"seconds": 4.683995684608817, "transitions": 3284, "episodes": 50, "successes": 48, "success": 0.96, "ms_per_transition": 1.426308064740809, "updates": 900000}
+{"seconds": 4.583054957911372, "transitions": 3257, "episodes": 50, "successes": 48, "success": 0.96, "ms_per_transition": 1.4071399932181063, "updates": 999999}
+{"seconds": 4.337961075827479, "transitions": 3038, "episodes": 50, "successes": 49, "success": 0.98, "ms_per_transition": 1.4279002882908096, "updates": 1000000}

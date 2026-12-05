@@ -1,0 +1,71 @@
+{
+  "status": "complete",
+  "method": "qc-fql",
+  "task": "cube-single-play-singletask-task2-v0",
+  "seed": 0,
+  "smoke": true,
+  "upstream": "https://github.com/ColinQiyangLi/qc",
+  "revision": "48283b4f662bd1c127ec9fa80647b49759f10653",
+  "hostname": "CY72657RV6",
+  "planned_worker": "4090-edge-04",
+  "flags": [
+    "--env_name=cube-single-play-singletask-task2-v0",
+    "--seed=0",
+    "--offline_steps=2",
+    "--save_dir=/Users/agiuser/Documents/Codex/2026-12-03/zai/work/wm-flow-rl/reset_benchmarks/runs/qc-paired-cpu-preflight/smoke/cube-single-qc-fql-s0/official",
+    "--run_group=wm-qf3-reset",
+    "--video_episodes=0",
+    "--eval_interval=2",
+    "--save_interval=2",
+    "--eval_episodes=1",
+    "--log_interval=2",
+    "--online_steps=0",
+    "--agent=agents/acfql.py",
+    "--agent.actor_type=distill-ddpg",
+    "--agent.action_chunking=True",
+    "--horizon_length=5",
+    "--agent.alpha=300",
+    "--sparse=False"
+  ],
+  "dataset_sha256": [
+    "80f3b6fd27f4f9d9e9eb6f0d07d6951559012f45b1e15ea4046ef8ecd8d3684e",
+    "96d07401bdebdc3f0ea6d56ed1333863e0962f441483adc2c43b83105046eb00"
+  ],
+  "evaluations": [
+    {
+      "seconds": 0.2679586249869317,
+      "transitions": 200,
+      "episodes": 1,
+      "successes": 0,
+      "success": 0.0,
+      "ms_per_transition": 1.3397931249346584,
+      "updates": 1
+    },
+    {
+      "seconds": 0.14396041701547801,
+      "transitions": 200,
+      "episodes": 1,
+      "successes": 0,
+      "success": 0.0,
+      "ms_per_transition": 0.7198020850773901,
+      "updates": 2
+    }
+  ],
+  "device": "cpu",
+  "packages": {
+    "jax": "0.6.0",
+    "jaxlib": "0.6.0",
+    "flax": "0.10.5",
+    "ogbench": "1.1.2",
+    "gymnasium": "1.1.1",
+    "mujoco": "3.3.1",
+    "numpy": "2.2.5",
+    "wandb": "0.19.9"
+  },
+  "official_directory": "official/dummy/wm-qf3-reset/cube-single-play-singletask-task2-v0/sd00020261205_112229",
+  "checkpoint_sha256": "72645a197cbcd4e0bd42ec9ba29204c0e82e228659e7323f113236d94b6560a1",
+  "official_flags_sha256": "3a6ba039b0a07ae0cd6a71f9a99027015962fa8f21801b7b5a17b773bb906784",
+  "process_seconds": 54.71668320801109,
+  "evaluation_seconds": 0.4119190420024097,
+  "non_evaluation_process_seconds": 54.30476416600868
+}

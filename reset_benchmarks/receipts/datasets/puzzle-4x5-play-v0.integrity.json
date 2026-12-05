@@ -1,0 +1,117 @@
+{
+  "environment": "puzzle-4x5-play-oraclerep-v0",
+  "files": [
+    {
+      "filename": "puzzle-4x5-play-v0-val.npz",
+      "url": "https://rail.eecs.berkeley.edu/datasets/ogbench/puzzle-4x5-play-v0-val.npz",
+      "bytes": 81683658,
+      "sha256": "26bfb8d59290be2838a4c8185fc8221355ff45027d4c4bff4e26f6f4a7c2624c",
+      "zip_crc": "ok",
+      "arrays": {
+        "actions": {
+          "shape": [
+            300300,
+            5
+          ],
+          "dtype": "<f4",
+          "fortran_order": false
+        },
+        "button_states": {
+          "shape": [
+            300300,
+            20
+          ],
+          "dtype": "<i8",
+          "fortran_order": false
+        },
+        "observations": {
+          "shape": [
+            300300,
+            99
+          ],
+          "dtype": "<f4",
+          "fortran_order": false
+        },
+        "qpos": {
+          "shape": [
+            300300,
+            34
+          ],
+          "dtype": "<f4",
+          "fortran_order": false
+        },
+        "qvel": {
+          "shape": [
+            300300,
+            34
+          ],
+          "dtype": "<f4",
+          "fortran_order": false
+        },
+        "terminals": {
+          "shape": [
+            300300
+          ],
+          "dtype": "|b1",
+          "fortran_order": false
+        }
+      }
+    },
+    {
+      "filename": "puzzle-4x5-play-v0.npz",
+      "url": "https://rail.eecs.berkeley.edu/datasets/ogbench/puzzle-4x5-play-v0.npz",
+      "bytes": 816520065,
+      "sha256": "7f25e3161280aa4ff1234a279ba7a0a4466df6a8e4f5af64fd2b1bfe8df892cc",
+      "zip_crc": "ok",
+      "arrays": {
+        "actions": {
+          "shape": [
+            3003000,
+            5
+          ],
+          "dtype": "<f4",
+          "fortran_order": false
+        },
+        "button_states": {
+          "shape": [
+            3003000,
+            20
+          ],
+          "dtype": "<i8",
+          "fortran_order": false
+        },
+        "observations": {
+          "shape": [
+            3003000,
+            99
+          ],
+          "dtype": "<f4",
+          "fortran_order": false
+        },
+        "qpos": {
+          "shape": [
+            3003000,
+            34
+          ],
+          "dtype": "<f4",
+          "fortran_order": false
+        },
+        "qvel": {
+          "shape": [
+            3003000,
+            34
+          ],
+          "dtype": "<f4",
+          "fortran_order": false
+        },
+        "terminals": {
+          "shape": [
+            3003000
+          ],
+          "dtype": "|b1",
+          "fortran_order": false
+        }
+      }
+    }
+  ]
+}

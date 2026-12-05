@@ -1,0 +1,168 @@
+{
+  "status": "complete",
+  "purpose": "DQC upstream oracle timing comparison",
+  "method": "dqc",
+  "task": "puzzle-4x5-play-oraclerep-v0",
+  "seed": 100001,
+  "smoke": true,
+  "upstream": "https://github.com/ColinQiyangLi/dqc",
+  "revision": "df898256a77f3594b54a7268bd5f89915981da35",
+  "recipe": "https://github.com/ColinQiyangLi/dqc/blob/df898256a77f3594b54a7268bd5f89915981da35/experiments/reproduce.py",
+  "hostname": "CY72657RV6",
+  "planned_worker": "5090-edge-11",
+  "flags": [
+    "--env_name=puzzle-4x5-play-oraclerep-v0",
+    "--seed=100001",
+    "--run_group=dqc-reproduce",
+    "--offline_steps=2",
+    "--eval_interval=2",
+    "--eval_episodes=1",
+    "--video_episodes=0",
+    "--save_interval=2",
+    "--save_dir=/Users/agiuser/Documents/Codex/2026-12-03/zai/work/wm-flow-rl/reset_benchmarks/runs/dqc-cpu-preflight/dqc-timing/puzzle-4x5-dqc-s100001-smoke/official",
+    "--dataset_dir=/Users/agiuser/Documents/Codex/2026-12-03/zai/work/wm-flow-rl/reset_benchmarks/datasets/puzzle-4x5-play-v0.npz",
+    "--agent=agents/dqc.py",
+    "--agent.num_qs=2",
+    "--agent.policy_chunk_size=5",
+    "--agent.backup_horizon=25",
+    "--agent.use_chunk_critic=True",
+    "--agent.distill_method=expectile",
+    "--agent.implicit_backup_type=quantile",
+    "--agent.q_agg=mean",
+    "--agent.kappa_b=0.9",
+    "--agent.kappa_d=0.5",
+    "--tags=DQC,h=25,ha=5",
+    "--agent.batch_size=8",
+    "--log_interval=2"
+  ],
+  "dataset_sha256": [
+    "7f25e3161280aa4ff1234a279ba7a0a4466df6a8e4f5af64fd2b1bfe8df892cc",
+    "26bfb8d59290be2838a4c8185fc8221355ff45027d4c4bff4e26f6f4a7c2624c"
+  ],
+  "requested_offline_steps": 2,
+  "video_episodes": 0,
+  "evaluations": [
+    {
+      "logged_update": 0,
+      "optimizer_updates": 1,
+      "seconds": 21.355373999103904,
+      "episodes": 5,
+      "transitions": 5000,
+      "successes": 0,
+      "success": 0.0,
+      "ms_per_transition": 4.271074799820781,
+      "tasks": [
+        {
+          "task_id": 1,
+          "task_name": "task1",
+          "seconds": 4.776862042024732,
+          "episodes": 1,
+          "transitions": 1000,
+          "successes": 0
+        },
+        {
+          "task_id": 2,
+          "task_name": "task2",
+          "seconds": 3.8816977499518543,
+          "episodes": 1,
+          "transitions": 1000,
+          "successes": 0
+        },
+        {
+          "task_id": 3,
+          "task_name": "task3",
+          "seconds": 4.037256708135828,
+          "episodes": 1,
+          "transitions": 1000,
+          "successes": 0
+        },
+        {
+          "task_id": 4,
+          "task_name": "task4",
+          "seconds": 4.381531958002597,
+          "episodes": 1,
+          "transitions": 1000,
+          "successes": 0
+        },
+        {
+          "task_id": 5,
+          "task_name": "task5",
+          "seconds": 4.278025540988892,
+          "episodes": 1,
+          "transitions": 1000,
+          "successes": 0
+        }
+      ]
+    },
+    {
+      "logged_update": 2,
+      "optimizer_updates": 3,
+      "seconds": 21.435648665064946,
+      "episodes": 5,
+      "transitions": 5000,
+      "successes": 0,
+      "success": 0.0,
+      "ms_per_transition": 4.287129733012989,
+      "tasks": [
+        {
+          "task_id": 1,
+          "task_name": "task1",
+          "seconds": 4.446583415847272,
+          "episodes": 1,
+          "transitions": 1000,
+          "successes": 0
+        },
+        {
+          "task_id": 2,
+          "task_name": "task2",
+          "seconds": 4.270031042164192,
+          "episodes": 1,
+          "transitions": 1000,
+          "successes": 0
+        },
+        {
+          "task_id": 3,
+          "task_name": "task3",
+          "seconds": 4.45299454103224,
+          "episodes": 1,
+          "transitions": 1000,
+          "successes": 0
+        },
+        {
+          "task_id": 4,
+          "task_name": "task4",
+          "seconds": 4.046291958075017,
+          "episodes": 1,
+          "transitions": 1000,
+          "successes": 0
+        },
+        {
+          "task_id": 5,
+          "task_name": "task5",
+          "seconds": 4.219747707946226,
+          "episodes": 1,
+          "transitions": 1000,
+          "successes": 0
+        }
+      ]
+    }
+  ],
+  "device": "cpu",
+  "packages": {
+    "jax": "0.6.0",
+    "jaxlib": "0.6.0",
+    "flax": "0.10.5",
+    "ogbench": "1.1.3",
+    "gymnasium": "1.4.0",
+    "mujoco": "3.3.1",
+    "numpy": "2.2.6",
+    "wandb": "0.19.9"
+  },
+  "official_directory": "official/dummy/dqc-reproduce/sd10000120261205_102617",
+  "checkpoint_sha256": "72a7566338917bebe3d22a09d57e2fbad760eb5580c228e2649edbda83b48e49",
+  "official_flags_sha256": "3cbf440ed7946419553e49e2471801b5609029f39b021063b6e47bce14cb121c",
+  "actual_optimizer_updates": 3,
+  "process_seconds": 66.30406449991278,
+  "evaluation_seconds": 42.79102266416885,
+  "non_evaluation_process_seconds": 23.513041835743934
+}

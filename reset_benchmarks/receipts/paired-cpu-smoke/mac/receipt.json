@@ -1,0 +1,65 @@
+{
+  "status": "complete",
+  "method": "mac",
+  "task": "cube-single-play-singletask-task2-v0",
+  "seed": 0,
+  "smoke": true,
+  "upstream": "https://github.com/kwanyoungpark/MAC",
+  "revision": "150099d235f3667b17baad0b7a321145bd7797bd",
+  "hostname": "CY72657RV6",
+  "planned_worker": "4090-edge-04",
+  "flags": [
+    "--env_name=cube-single-play-singletask-task2-v0",
+    "--seed=0",
+    "--offline_steps=2",
+    "--save_dir=/Users/agiuser/Documents/Codex/2026-12-03/zai/work/wm-flow-rl/reset_benchmarks/runs/paired-cpu-preflight/smoke/cube-single-mac-s0/official",
+    "--run_group=wm-qf3-reset",
+    "--video_episodes=0",
+    "--eval_interval=2",
+    "--save_interval=2",
+    "--eval_episodes=1",
+    "--log_interval=2",
+    "--agent=agents/mac.py",
+    "--agent.dataset_class=ACDataset",
+    "--agent.batch_size=256",
+    "--agent.rollout_batch_size=256",
+    "--agent.actor_hidden_dims=(512,512,512,512)",
+    "--agent.value_hidden_dims=(512,512,512,512)",
+    "--agent.dynamics_hidden_dims=(512,512,512,512)"
+  ],
+  "dataset_sha256": [
+    "80f3b6fd27f4f9d9e9eb6f0d07d6951559012f45b1e15ea4046ef8ecd8d3684e",
+    "96d07401bdebdc3f0ea6d56ed1333863e0962f441483adc2c43b83105046eb00"
+  ],
+  "evaluations": [
+    {
+      "seconds": 0.6424163340125233,
+      "transitions": 200,
+      "episodes": 1,
+      "successes": 0,
+      "success": 0.0,
+      "ms_per_transition": 3.2120816700626165,
+      "updates": 2
+    }
+  ],
+  "device": "cpu",
+  "packages": {
+    "jax": "0.6.0",
+    "jaxlib": "0.6.0",
+    "flax": "0.10.5",
+    "ogbench": "1.1.3",
+    "gymnasium": "1.4.0",
+    "mujoco": "3.3.1",
+    "numpy": "2.2.6",
+    "wandb": "0.19.9"
+  },
+  "compatibility": [
+    "Supplied MAC's unused reward_utils import with a fail-closed stub"
+  ],
+  "official_directory": "official/dummy/wm-qf3-reset/sd000_20261205_112040",
+  "checkpoint_sha256": "1b8add4371b0519f4257229e755f0a7ca3e055ea965826c1b06d67c297bc6e62",
+  "official_flags_sha256": "01c27e3fdce0872be5c2c18b6c3216c7e71437aaf7bdcf1bdda630f5bb3a1558",
+  "process_seconds": 14.688456499949098,
+  "evaluation_seconds": 0.6424163340125233,
+  "non_evaluation_process_seconds": 14.046040165936574
+}

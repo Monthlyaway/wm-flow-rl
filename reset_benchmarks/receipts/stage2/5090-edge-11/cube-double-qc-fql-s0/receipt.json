@@ -1,0 +1,155 @@
+{
+  "status": "complete",
+  "method": "qc-fql",
+  "task": "cube-double-play-singletask-task2-v0",
+  "seed": 0,
+  "smoke": false,
+  "upstream": "https://github.com/ColinQiyangLi/qc",
+  "revision": "48283b4f662bd1c127ec9fa80647b49759f10653",
+  "hostname": "5090gpu-edge-11",
+  "planned_worker": "5090-edge-11",
+  "flags": [
+    "--env_name=cube-double-play-singletask-task2-v0",
+    "--seed=0",
+    "--offline_steps=1000000",
+    "--save_dir=/home/agiuser/wm-flow-reset/runs/stage2/cube-double-qc-fql-s0/official",
+    "--run_group=wm-qf3-reset",
+    "--video_episodes=0",
+    "--eval_interval=100000",
+    "--save_interval=1000000",
+    "--eval_episodes=50",
+    "--online_steps=0",
+    "--agent=agents/acfql.py",
+    "--agent.actor_type=distill-ddpg",
+    "--agent.action_chunking=True",
+    "--horizon_length=5",
+    "--agent.alpha=300",
+    "--sparse=False"
+  ],
+  "dataset_sha256": [
+    "a73d1a33d029cedb8bc170ef94791ec585fa2d9450096f4f2a02b8cfbcf608c9",
+    "b1fcdf4bd40750351a58d0d491d6be198366ce898f0c6a2e4cb5db331966013e"
+  ],
+  "evaluations": [
+    {
+      "seconds": 31.730789412977174,
+      "transitions": 25000,
+      "episodes": 50,
+      "successes": 0,
+      "success": 0.0,
+      "ms_per_transition": 1.269231576519087,
+      "updates": 100000
+    },
+    {
+      "seconds": 31.330202737939544,
+      "transitions": 24641,
+      "episodes": 50,
+      "successes": 1,
+      "success": 0.02,
+      "ms_per_transition": 1.2714663665411121,
+      "updates": 200000
+    },
+    {
+      "seconds": 29.71145868394524,
+      "transitions": 23289,
+      "episodes": 50,
+      "successes": 6,
+      "success": 0.12,
+      "ms_per_transition": 1.2757721964852609,
+      "updates": 300000
+    },
+    {
+      "seconds": 29.905721206916496,
+      "transitions": 23176,
+      "episodes": 50,
+      "successes": 7,
+      "success": 0.14,
+      "ms_per_transition": 1.2903745774472082,
+      "updates": 400000
+    },
+    {
+      "seconds": 27.440979490987957,
+      "transitions": 20988,
+      "episodes": 50,
+      "successes": 18,
+      "success": 0.36,
+      "ms_per_transition": 1.3074604293400018,
+      "updates": 500000
+    },
+    {
+      "seconds": 27.371656042989343,
+      "transitions": 21313,
+      "episodes": 50,
+      "successes": 15,
+      "success": 0.3,
+      "ms_per_transition": 1.2842704472851942,
+      "updates": 600000
+    },
+    {
+      "seconds": 24.315223783021793,
+      "transitions": 18435,
+      "episodes": 50,
+      "successes": 22,
+      "success": 0.44,
+      "ms_per_transition": 1.3189706418780467,
+      "updates": 700000
+    },
+    {
+      "seconds": 28.015774760046043,
+      "transitions": 21435,
+      "episodes": 50,
+      "successes": 15,
+      "success": 0.3,
+      "ms_per_transition": 1.3070107189198061,
+      "updates": 800000
+    },
+    {
+      "seconds": 28.637658337014727,
+      "transitions": 22018,
+      "episodes": 50,
+      "successes": 14,
+      "success": 0.28,
+      "ms_per_transition": 1.3006475763927117,
+      "updates": 900000
+    },
+    {
+      "seconds": 25.583672800916247,
+      "transitions": 19009,
+      "episodes": 50,
+      "successes": 25,
+      "success": 0.5,
+      "ms_per_transition": 1.345871576669801,
+      "updates": 999999
+    },
+    {
+      "seconds": 25.777825913974084,
+      "transitions": 19181,
+      "episodes": 50,
+      "successes": 22,
+      "success": 0.44,
+      "ms_per_transition": 1.3439250254926274,
+      "updates": 1000000
+    }
+  ],
+  "device": "NVIDIA GeForce RTX 5090",
+  "packages": {
+    "jax": "0.6.0",
+    "jaxlib": "0.6.0",
+    "jax-cuda12-plugin": "0.6.0",
+    "flax": "0.10.5",
+    "ogbench": "1.1.2",
+    "gymnasium": "1.1.1",
+    "mujoco": "3.3.1",
+    "numpy": "2.2.5",
+    "wandb": "0.19.9"
+  },
+  "gpu_uuid": "GPU-de8403ac-fd4e-b821-94b6-3b52d6b35d7d",
+  "gpu_driver": "570.153.02",
+  "official_directory": "official/dummy/wm-qf3-reset/cube-double-play-singletask-task2-v0/sd00020261205_102201",
+  "checkpoint_sha256": "fb04e78d3a9d0531a9571ba7e18fd97b852f12a01abca2171b41f1818012cc35",
+  "official_flags_sha256": "abfb1147e9b38bb29185be6d9ed4c1c93918f843dd9a127cbdf8d66a6fb5b750",
+  "late_checkpoint_mean_success": 0.34,
+  "process_seconds": 1342.207947568968,
+  "evaluation_seconds": 309.82096317072865,
+  "non_evaluation_process_seconds": 1032.3869843982393
+}

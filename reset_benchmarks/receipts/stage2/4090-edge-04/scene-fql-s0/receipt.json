@@ -1,0 +1,150 @@
+{
+  "status": "complete",
+  "method": "fql",
+  "task": "scene-play-singletask-task2-v0",
+  "seed": 0,
+  "smoke": false,
+  "upstream": "https://github.com/seohongpark/fql",
+  "revision": "e8cd16eb490332924dfa2492097219f181765933",
+  "hostname": "4090gpu-edge-04",
+  "planned_worker": "4090-edge-04",
+  "flags": [
+    "--env_name=scene-play-singletask-task2-v0",
+    "--seed=0",
+    "--offline_steps=1000000",
+    "--save_dir=/home/agiuser/wm-flow-reset/runs/stage2/scene-fql-s0/official",
+    "--run_group=wm-qf3-reset",
+    "--video_episodes=0",
+    "--eval_interval=100000",
+    "--save_interval=1000000",
+    "--eval_episodes=50",
+    "--online_steps=0",
+    "--agent.alpha=300"
+  ],
+  "dataset_sha256": [
+    "66625e0cd9f2fcf92f5988f4d1bedeb2aa8b1e748316e507e89f4a9afb87c341",
+    "6700c42a1602fa4a9457414395613d9d8ad6350181662a79751ca02dc0423cb2"
+  ],
+  "evaluations": [
+    {
+      "seconds": 64.02870026603341,
+      "transitions": 37500,
+      "episodes": 50,
+      "successes": 0,
+      "success": 0.0,
+      "ms_per_transition": 1.7074320070942244,
+      "updates": 1
+    },
+    {
+      "seconds": 53.830134028568864,
+      "transitions": 33167,
+      "episodes": 50,
+      "successes": 14,
+      "success": 0.28,
+      "ms_per_transition": 1.6230028048532839,
+      "updates": 100000
+    },
+    {
+      "seconds": 30.863924952223897,
+      "transitions": 19333,
+      "episodes": 50,
+      "successes": 48,
+      "success": 0.96,
+      "ms_per_transition": 1.5964374361053069,
+      "updates": 200000
+    },
+    {
+      "seconds": 42.96452837996185,
+      "transitions": 26542,
+      "episodes": 50,
+      "successes": 36,
+      "success": 0.72,
+      "ms_per_transition": 1.6187374116480238,
+      "updates": 300000
+    },
+    {
+      "seconds": 36.34748019464314,
+      "transitions": 22104,
+      "episodes": 50,
+      "successes": 43,
+      "success": 0.86,
+      "ms_per_transition": 1.6443847355520784,
+      "updates": 400000
+    },
+    {
+      "seconds": 29.630343910306692,
+      "transitions": 18105,
+      "episodes": 50,
+      "successes": 46,
+      "success": 0.92,
+      "ms_per_transition": 1.636583480271013,
+      "updates": 500000
+    },
+    {
+      "seconds": 35.00414883159101,
+      "transitions": 21119,
+      "episodes": 50,
+      "successes": 43,
+      "success": 0.86,
+      "ms_per_transition": 1.657471889369336,
+      "updates": 600000
+    },
+    {
+      "seconds": 40.46747209504247,
+      "transitions": 25763,
+      "episodes": 50,
+      "successes": 36,
+      "success": 0.72,
+      "ms_per_transition": 1.5707593096705534,
+      "updates": 700000
+    },
+    {
+      "seconds": 28.052709816023707,
+      "transitions": 17682,
+      "episodes": 50,
+      "successes": 49,
+      "success": 0.98,
+      "ms_per_transition": 1.5865122619626573,
+      "updates": 800000
+    },
+    {
+      "seconds": 34.80015120282769,
+      "transitions": 22271,
+      "episodes": 50,
+      "successes": 46,
+      "success": 0.92,
+      "ms_per_transition": 1.5625769477269853,
+      "updates": 900000
+    },
+    {
+      "seconds": 35.86516657099128,
+      "transitions": 22596,
+      "episodes": 50,
+      "successes": 42,
+      "success": 0.84,
+      "ms_per_transition": 1.587235199636718,
+      "updates": 1000000
+    }
+  ],
+  "device": "NVIDIA GeForce RTX 4090 D",
+  "packages": {
+    "jax": "0.6.0",
+    "jaxlib": "0.6.0",
+    "jax-cuda12-plugin": "0.6.0",
+    "flax": "0.10.5",
+    "ogbench": "1.1.0",
+    "gymnasium": "0.29.1",
+    "mujoco": "3.3.1",
+    "numpy": "1.26.4",
+    "wandb": "0.19.9"
+  },
+  "gpu_uuid": "GPU-7a963201-644b-a3c5-623f-6941d3da66d4",
+  "gpu_driver": "575.57.08",
+  "official_directory": "official/dummy/wm-qf3-reset/sd000_20261205_102033",
+  "checkpoint_sha256": "d26ccf29e36253f9d7b7f15aa329d8b24be8f2ca2b501da6dd9cae8c7043854e",
+  "official_flags_sha256": "98b6839a7954f1362caddb05aee067feccd987f7113242bfd59f650ba5c8b8c0",
+  "late_checkpoint_mean_success": 0.9133333333333332,
+  "process_seconds": 1527.2406415771693,
+  "evaluation_seconds": 431.854760248214,
+  "non_evaluation_process_seconds": 1095.3858813289553
+}

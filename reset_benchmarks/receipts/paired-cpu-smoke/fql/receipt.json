@@ -1,0 +1,66 @@
+{
+  "status": "complete",
+  "method": "fql",
+  "task": "cube-single-play-singletask-task2-v0",
+  "seed": 0,
+  "smoke": true,
+  "upstream": "https://github.com/seohongpark/fql",
+  "revision": "e8cd16eb490332924dfa2492097219f181765933",
+  "hostname": "CY72657RV6",
+  "planned_worker": "4090-edge-04",
+  "flags": [
+    "--env_name=cube-single-play-singletask-task2-v0",
+    "--seed=0",
+    "--offline_steps=2",
+    "--save_dir=/Users/agiuser/Documents/Codex/2026-12-03/zai/work/wm-flow-rl/reset_benchmarks/runs/paired-cpu-preflight/smoke/cube-single-fql-s0/official",
+    "--run_group=wm-qf3-reset",
+    "--video_episodes=0",
+    "--eval_interval=2",
+    "--save_interval=2",
+    "--eval_episodes=1",
+    "--log_interval=2",
+    "--online_steps=0",
+    "--agent.alpha=300"
+  ],
+  "dataset_sha256": [
+    "80f3b6fd27f4f9d9e9eb6f0d07d6951559012f45b1e15ea4046ef8ecd8d3684e",
+    "96d07401bdebdc3f0ea6d56ed1333863e0962f441483adc2c43b83105046eb00"
+  ],
+  "evaluations": [
+    {
+      "seconds": 0.2702272080350667,
+      "transitions": 200,
+      "episodes": 1,
+      "successes": 0,
+      "success": 0.0,
+      "ms_per_transition": 1.3511360401753336,
+      "updates": 1
+    },
+    {
+      "seconds": 0.1607414169702679,
+      "transitions": 200,
+      "episodes": 1,
+      "successes": 0,
+      "success": 0.0,
+      "ms_per_transition": 0.8037070848513395,
+      "updates": 2
+    }
+  ],
+  "device": "cpu",
+  "packages": {
+    "jax": "0.6.0",
+    "jaxlib": "0.6.0",
+    "flax": "0.10.5",
+    "ogbench": "1.1.0",
+    "gymnasium": "0.29.1",
+    "mujoco": "3.3.1",
+    "numpy": "1.26.4",
+    "wandb": "0.19.9"
+  },
+  "official_directory": "official/dummy/wm-qf3-reset/sd000_20261205_112000",
+  "checkpoint_sha256": "5deeae699b9e1f44415d7a7c4f57b45db47f070b75a02552d297c8f727572acd",
+  "official_flags_sha256": "d6f9dafb6d39a8add505e64f8381296ac2525d0f8be0a0aeb95349557fc8c895",
+  "process_seconds": 10.875119749922305,
+  "evaluation_seconds": 0.4309686250053346,
+  "non_evaluation_process_seconds": 10.44415112491697
+}

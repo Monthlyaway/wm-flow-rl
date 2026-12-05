@@ -1,0 +1,19 @@
+{
+  "arm": "cube-single/qc-fql",
+  "worker": "4090-edge-04",
+  "receipt": "stage2/4090-edge-04/cube-single-qc-fql-s0/receipt.json",
+  "receipt_sha256": "8634a6a9780389b8b9949692118844f42b8435c07f69518b129bd3ecc3d0b2ab",
+  "disposition": "verified matched-scope comparator",
+  "review": "Seed 0 scored 98.0%; reviewed: Verified the pinned method and 49/50 at one million updates on fixed task 2. The QC-FQL release has no exact Cube Single row, so this is a matched-scope comparator.",
+  "dry_run": {
+    "train_seeds": [
+      1,
+      2
+    ],
+    "replay_seeds": [
+      0,
+      1,
+      2
+    ]
+  }
+}
